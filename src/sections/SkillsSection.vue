@@ -53,7 +53,7 @@ import { Icon } from '@/components'
 
 <style scoped>
 .skills {
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .title-icon {

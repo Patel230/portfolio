@@ -51,7 +51,7 @@ import { stackItems } from '@/data/portfolioStack.js'
 
 <style scoped>
 .portfolio-stack {
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .title-icon {

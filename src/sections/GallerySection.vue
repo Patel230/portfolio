@@ -71,7 +71,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 <style scoped>
 .gallery-section {
   padding: 88px 0 96px;
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .gallery-head {

@@ -147,7 +147,9 @@ onMounted(async () => {
 
 <style scoped>
 .footer {
-  background-color: var(--bg-primary);
+  position: relative;
+  z-index: 1;
+  background-color: transparent;
   padding-top: 72px;
   position: relative;
   overflow: hidden;

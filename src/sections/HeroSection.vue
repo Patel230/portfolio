@@ -105,7 +105,6 @@
         @focusout="startHeroTimer"
       >
         <div class="scene-grid" aria-hidden="true"></div>
-        <PixelCubes />
         <svg class="scene-sun" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <rect x="30" y="6" width="8" height="16" fill="#fdd70d" />
           <rect x="30" y="78" width="8" height="16" fill="#fdd70d" />
@@ -219,7 +218,6 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ArrowDown as LucideArrowDown } from 'lucide-vue-next'
 import { Icon } from '@/components'
-import PixelCubes from '@/components/three/PixelCubes.vue'
 import { handleImageError } from '@/utils/galleryImages.js'
 import { prefersReducedMotion } from '@/utils/motion.js'
 
@@ -316,7 +314,7 @@ function onSceneLeave() {
 
 <style scoped>
 .hero {
-  background-color: var(--bg-primary);
+  background-color: transparent;
   overflow: hidden;
   position: relative;
 }
@@ -566,6 +564,16 @@ function onSceneLeave() {
   }
 }
 
+/* Soft blue spotlight behind the screenshot card */
+.hero-scene::before {
+  content: '';
+  position: absolute;
+  inset: -6% -4%;
+  background: radial-gradient(circle at 55% 42%, var(--accent-glow), transparent 62%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
 .scene-grid {
   position: absolute;
   inset: 0;
@@ -752,13 +760,29 @@ function onSceneLeave() {
   padding: 6px 12px;
   white-space: nowrap;
   border-radius: 2px;
-  transform: rotate(var(--r, -2deg));
   box-shadow: -3px 3px 0 #11182a;
-  transition: transform 0.15s ease-out;
+  animation: tagFloat 2.8s ease-in-out infinite alternate;
 }
 
-.scene-tag:hover {
-  transform: rotate(var(--r, -2deg)) translateY(-2px);
+@keyframes tagFloat {
+  from {
+    transform: rotate(var(--r, -2deg)) translateY(0);
+  }
+  to {
+    transform: rotate(var(--r, -2deg)) translateY(-6px);
+  }
+}
+
+.tag-relay {
+  animation-delay: 0.5s;
+}
+
+.tag-trace {
+  animation-delay: 1s;
+}
+
+.tag-vaultly {
+  animation-delay: 1.5s;
 }
 
 .tag-reflect {

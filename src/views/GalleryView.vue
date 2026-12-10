@@ -69,7 +69,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .gallery-page {
   min-height: 100vh;
   padding-top: 70px;
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .creations-hero {
@@ -107,7 +107,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .gallery-section {
-  background-color: var(--bg-primary);
+  background-color: transparent;
   padding: 72px 0 88px;
 }
 

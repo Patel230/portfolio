@@ -80,7 +80,7 @@ const posts = rawPosts.map(post => ({
 }
 
 .blog-content {
-  background-color: var(--bg-primary);
+  background-color: transparent;
   padding: 80px 0;
 }
 

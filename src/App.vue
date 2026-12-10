@@ -1,6 +1,7 @@
 <template>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <div id="app">
+    <SiteBackground />
     <NavBar />
     <main id="main-content" tabindex="-1">
       <ErrorBoundary>
@@ -35,6 +36,7 @@ import LoadingSpinner from './components/ui/LoadingSpinner.vue'
 import ErrorBoundary from './components/ui/ErrorBoundary.vue'
 import ScrollToTop from './components/ui/ScrollToTop.vue'
 import UpdatePrompt from './components/ui/UpdatePrompt.vue'
+import SiteBackground from './components/three/SiteBackground.vue'
 import { useScrollReveal } from './composables/useScrollReveal.js'
 
 useScrollReveal('[data-reveal]')
@@ -70,6 +72,12 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* Content sits above the fixed Three.js background canvas (z-index 0). */
+main {
+  position: relative;
+  z-index: 1;
+}
+
 .cursor-glow {
   position: fixed;
   left: 0;

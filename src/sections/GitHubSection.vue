@@ -218,7 +218,7 @@ const linkIcons = {
 
 <style scoped>
 .github {
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .title-icon {

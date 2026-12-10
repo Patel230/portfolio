@@ -158,7 +158,7 @@ const filteredPocs = computed(() => {
 }
 
 .pocs-grid-section {
-  background-color: var(--bg-primary);
+  background-color: transparent;
   padding: 80px 0;
 }
 

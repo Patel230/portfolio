@@ -153,7 +153,7 @@ const pillFg = index => PILLS[index % PILLS.length].fg
 
 <style scoped>
 .projects {
-  background-color: var(--bg-primary);
+  background-color: transparent;
 }
 
 .projects-head {
