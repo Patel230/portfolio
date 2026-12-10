@@ -80,24 +80,22 @@ onUnmounted(() => {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: rgba(18, 18, 24, 0.85);
-  backdrop-filter: blur(12px);
-  color: var(--text-primary);
-  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: -3px 3px 0 var(--pink);
   transition: all 0.3s var(--ease-spring);
   z-index: 100;
 }
 
 .scroll-to-top:hover {
-  transform: translateY(-4px) scale(1.05);
-  border-color: var(--accent);
+  transform: translate(-3px, 3px);
   color: var(--accent);
-  box-shadow: 0 8px 30px rgba(255, 215, 0, 0.3);
+  box-shadow: 0 0 0 var(--pink);
 }
 
 .progress-ring {
@@ -124,7 +122,7 @@ onUnmounted(() => {
 }
 
 .scroll-to-top:focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -154,8 +152,8 @@ onUnmounted(() => {
   .scroll-to-top {
     bottom: 12px;
     right: 12px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 }
 

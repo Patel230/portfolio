@@ -12,6 +12,18 @@
         <span class="logo-name">Lakshman Patel</span>
       </router-link>
 
+      <!-- Theme toggle (mobile bar; desktop uses the one in the link row) -->
+      <button
+        type="button"
+        class="theme-toggle theme-toggle--bar"
+        :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        :title="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        @click="toggleTheme"
+      >
+        <Sun v-if="theme === 'dark'" :size="18" aria-hidden="true" />
+        <Moon v-else :size="18" aria-hidden="true" />
+      </button>
+
       <!-- Mobile Menu Button -->
       <button
         ref="menuButtonRef"
@@ -42,13 +54,19 @@
           Home
         </router-link>
 
-        <div v-for="group in navGroups" :key="group.label" class="nav-group">
+        <div
+          v-for="group in navGroups"
+          :key="group.label"
+          class="nav-group"
+          @mouseenter="openGroup(group.label)"
+          @mouseleave="leaveGroup(group.label)"
+        >
           <button
             class="nav-link nav-group-trigger"
             :class="{ active: groupActive(group.label), 'is-open': openGroups[group.label] }"
             :aria-expanded="openGroups[group.label]"
             :aria-haspopup="true"
-            @click="toggleGroup(group.label)"
+            @click="toggleGroup(group.label, $event)"
           >
             {{ group.label }}
             <ChevronDown class="group-chevron" aria-hidden="true" />
@@ -196,7 +214,22 @@ const closeAllGroups = () => {
   for (const key of Object.keys(openGroups)) openGroups[key] = false
 }
 
-const toggleGroup = label => {
+const finePointer =
+  typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
+
+// Desktop: hover opens/closes (click keeps it open); keyboard/touch
+// (click detail === 0 or coarse pointer) toggles as before.
+const openGroup = label => {
+  if (finePointer) openGroups[label] = true
+}
+const leaveGroup = label => {
+  if (finePointer) openGroups[label] = false
+}
+const toggleGroup = (label, event) => {
+  if (finePointer && event && event.detail > 0) {
+    openGroups[label] = true
+    return
+  }
   openGroups[label] = !openGroups[label]
 }
 
@@ -517,6 +550,10 @@ watch(isMenuOpen, open => {
   outline-offset: 2px;
 }
 
+.theme-toggle--bar {
+  display: none;
+}
+
 /* ── Dropdown groups ── */
 .nav-group {
   position: relative;
@@ -731,9 +768,13 @@ watch(isMenuOpen, open => {
     margin-left: 0;
   }
 
-  .theme-toggle {
-    margin: 14px 0 0;
-    align-self: flex-start;
+  .theme-toggle--bar {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .nav-links .theme-toggle {
+    display: none;
   }
 
   .nav-group {

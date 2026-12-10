@@ -217,10 +217,10 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
 
 .promo-starburst {
   position: absolute;
-  top: -16px;
-  right: -12px;
-  width: 96px;
-  height: 96px;
+  top: 12px;
+  right: 14px;
+  width: 84px;
+  height: 84px;
   transform: rotate(12deg);
 }
 

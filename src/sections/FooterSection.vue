@@ -109,11 +109,11 @@
           <circle cx="219" cy="93" r="4" fill="#ffbedc" />
         </g>
         <g>
-          <rect x="760" y="34" width="40" height="48" rx="19" fill="#ffffff" />
-          <circle cx="774" cy="54" r="3" fill="#11182a" />
-          <circle cx="788" cy="54" r="3" fill="#11182a" />
-          <circle cx="768" cy="62" r="3.5" fill="#ffbedc" />
-          <circle cx="794" cy="62" r="3.5" fill="#ffbedc" />
+          <rect x="760" y="56" width="40" height="48" rx="19" fill="#ffffff" />
+          <circle cx="774" cy="76" r="3" fill="#11182a" />
+          <circle cx="788" cy="76" r="3" fill="#11182a" />
+          <circle cx="768" cy="84" r="3.5" fill="#ffbedc" />
+          <circle cx="794" cy="84" r="3.5" fill="#ffbedc" />
         </g>
         <rect x="420" y="46" width="10" height="10" fill="#fdd70d" />
         <rect x="1080" y="30" width="10" height="10" fill="#ffbedc" />

@@ -159,7 +159,7 @@ const filteredPocs = computed(() => {
 
 .pocs-grid-section {
   background-color: transparent;
-  padding: 80px 0;
+  padding: 72px 0 88px;
 }
 
 .filter-tabs {

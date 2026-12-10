@@ -705,18 +705,30 @@ function onSceneLeave() {
   z-index: 4;
 }
 
+/* 28px hit area with an 11px diamond drawn inside (touch-friendly). */
 .scene-dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-dot::before {
+  content: '';
   width: 11px;
   height: 11px;
-  padding: 0;
   transform: rotate(45deg);
   border: 1.5px solid var(--ink);
   background: transparent;
-  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
-.scene-dot.is-active {
+.scene-dot.is-active::before {
   background: var(--accent);
 }
 

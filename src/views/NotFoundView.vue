@@ -3,7 +3,7 @@
     <div class="container">
       <div class="not-found-content">
         <h1 class="not-found-code">404<span class="sr-only"> Page Not Found</span></h1>
-        <p class="not-found-title">Page Not Found</p>
+        <h2 class="not-found-title">Page Not Found</h2>
         <p class="not-found-description">
           The page you're looking for doesn't exist or has been moved.
         </p>

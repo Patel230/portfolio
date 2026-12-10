@@ -62,7 +62,7 @@ const dismissPrompt = () => {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 6px 6px 0 var(--shadow-hard);
   z-index: 10000;
   max-width: 90vw;
   width: auto;
@@ -92,7 +92,7 @@ const dismissPrompt = () => {
 .btn-update {
   padding: 8px 16px;
   background: var(--accent);
-  color: var(--bg-primary);
+  color: #ffffff;
   border: none;
   border-radius: 6px;
   font-weight: 600;
@@ -107,7 +107,7 @@ const dismissPrompt = () => {
 }
 
 .btn-update:focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

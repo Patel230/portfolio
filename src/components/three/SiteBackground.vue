@@ -73,7 +73,7 @@ onMounted(async () => {
     const edgeMat = new THREE.LineBasicMaterial({
       color: edgeColor(),
       transparent: true,
-      opacity: 0.45
+      opacity: 0.3
     })
     edgeMats.push(edgeMat)
     mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat))
@@ -109,17 +109,14 @@ onMounted(async () => {
 
   for (let i = 0; i < 16; i++) {
     const angle = (i / 16) * Math.PI * 2 + rand() * 0.3
-    const p = screenPos(0.88 + rand() * 0.12, angle)
-    addCube(p.x, p.y, p.z, 0.28 + rand() * 0.3, 0.7 + rand() * 0.25)
+    const p = screenPos(0.94 + rand() * 0.08, angle)
+    addCube(p.x, p.y, p.z, 0.22 + rand() * 0.24, 0.55 + rand() * 0.25)
   }
-  // A few tiny, distant cubes toward the middle for depth (never dominant).
-  for (let i = 0; i < 6; i++) {
-    const p = screenPos(0.25 + rand() * 0.25, rand() * Math.PI * 2)
-    addCube(p.x, p.y, -8 + rand() * 2, 0.12 + rand() * 0.15, 0.5)
-  }
+  // No center cubes at all — sparkles alone provide mid-screen depth,
+  // so nothing solid ever sits behind body text.
 
   // Twinkling pixel sparkles (square points in the palette colors).
-  const sparkCount = 170
+  const sparkCount = 120
   const sparkPos = new Float32Array(sparkCount * 3)
   const sparkCol = new Float32Array(sparkCount * 3)
   const tmpColor = new THREE.Color()
@@ -136,10 +133,10 @@ onMounted(async () => {
   sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3))
   sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkCol, 3))
   const sparkMat = new THREE.PointsMaterial({
-    size: 0.13,
+    size: 0.09,
     vertexColors: true,
     transparent: true,
-    opacity: 0.75,
+    opacity: 0.45,
     sizeAttenuation: true
   })
   group.add(new THREE.Points(sparkGeo, sparkMat))
@@ -167,7 +164,7 @@ onMounted(async () => {
       c.mesh.rotation.y += c.rotSpeed * 0.016
       c.mesh.rotation.x += c.rotSpeed * 0.6 * 0.016
     }
-    sparkMat.opacity = 0.55 + Math.sin(t * 1.4) * 0.18
+    sparkMat.opacity = 0.38 + Math.sin(t * 1.4) * 0.14
     group.rotation.y += (target.x * 0.06 - group.rotation.y) * 0.045
     group.rotation.x += (target.y * 0.04 - group.rotation.x) * 0.045
     group.position.y = Math.sin(t * 0.25) * 0.08

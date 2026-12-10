@@ -81,7 +81,7 @@ const posts = rawPosts.map(post => ({
 
 .blog-content {
   background-color: transparent;
-  padding: 80px 0;
+  padding: 72px 0 88px;
 }
 
 .posts-list {

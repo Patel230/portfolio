@@ -144,7 +144,7 @@ const PILLS = [
   { bg: '#ffbedc', fg: '#11182a' },
   { bg: '#fdd70d', fg: '#11182a' },
   { bg: '#86efac', fg: '#11182a' },
-  { bg: '#e17e1b', fg: '#ffffff' },
+  { bg: '#b45309', fg: '#ffffff' },
   { bg: '#bfdbfe', fg: '#11182a' }
 ]
 const pillBg = index => PILLS[index % PILLS.length].bg

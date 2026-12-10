@@ -88,7 +88,7 @@ main {
   pointer-events: none;
   z-index: 2;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
-  opacity: 0.28;
+  opacity: var(--glow-opacity, 0.28);
   transform: translate(-50%, -50%);
   transition: opacity 0.3s ease;
 }
