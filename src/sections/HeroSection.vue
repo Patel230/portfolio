@@ -40,8 +40,7 @@
             ><span class="inline-chip chip-pink" aria-hidden="true"
               ><Icon name="bot" :size="15" /></span
             >GrayCodeAI</a
-          >
-          and
+          >,
           <a
             class="inline-link"
             href="https://gateandtech.in/"
@@ -50,6 +49,34 @@
             ><span class="inline-chip chip-yellow" aria-hidden="true"
               ><Icon name="graduation-cap" :size="15" /></span
             >GATEAndTech</a
+          >,
+          <a
+            class="inline-link"
+            href="https://usetrace.si/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-orange" aria-hidden="true"
+              ><Icon name="activity" :size="15" /></span
+            >Trace</a
+          >,
+          <a
+            class="inline-link"
+            href="https://postlysocial.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-blue" aria-hidden="true"
+              ><Icon name="send" :size="15" /></span
+            >Postly</a
+          >
+          and
+          <a
+            class="inline-link"
+            href="https://usevaultly.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-yellow" aria-hidden="true"
+              ><Icon name="lock" :size="15" /></span
+            >Vaultly</a
           >.
         </p>
         <div class="hero-links">
