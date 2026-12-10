@@ -60,8 +60,7 @@
             ><span class="inline-chip chip-orange" aria-hidden="true"
               ><Icon name="cpu" :size="15" /></span
             >Reflect</a
-          >
-          at
+          >, a GrayCodeAI product, at
           <a
             class="inline-link"
             href="https://riverraftlabs.com/"
