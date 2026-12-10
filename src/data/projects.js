@@ -3,7 +3,7 @@ export const projects = [
     title: 'Monarch Tractor',
     description: 'APIs and cloud infrastructure for autonomous farming systems.',
     tech: ['Python', 'AWS', 'ROS', 'IoT', 'MySQL', 'Flask', 'InfluxDB'],
-    link: 'https://www.monarchone.ai/',
+    link: 'https://www.monarchtractor.com/',
     icon: 'tractor',
     color: '#db2777'
   },
@@ -104,6 +104,7 @@ export const projects = [
   {
     title: 'Trace',
     thumb: '/images/fresh/trace-thumb.webp',
+    stars: 1,
     description:
       'Local history for coding agents — every turn captured locally, with rewrite-proof line blame, rewind/fork per turn, and verified project memory in one fast Go CLI.',
     tech: ['Go', 'SQLite', 'CLI', 'MCP'],
