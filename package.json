@@ -41,7 +41,7 @@
     "@vitest/ui": "^4.1.8",
     "@vue/test-utils": "^2.4.11",
     "eslint": "^8.57.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-vue": "^9.22.0",
     "jsdom": "^29.1.1",
     "playwright": "^1.65.1",
