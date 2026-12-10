@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { getPageMetadata, notFoundMetadata, pageMetadata } from '@/data/pageMetadata.js'
 import { scrollBehavior as motionScrollBehavior } from '@/utils/motion.js'
 
 // Prevent browser from interfering with Vue Router's scroll management
@@ -10,44 +11,22 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/views/HomeView.vue'),
-    meta: {
-      title: 'Lakshman Patel | Full Stack AI Engineer',
-      description:
-        'Full Stack AI Engineer building intelligent applications with AI — Python, TypeScript and Go.'
-    }
+    component: () => import('@/views/HomeView.vue')
   },
   {
     path: '/gallery',
     name: 'Gallery',
-    component: () => import('@/views/GalleryView.vue'),
-    meta: {
-      title: 'Project Gallery | Lakshman Patel',
-      description: 'Explore all 30+ projects with detailed image galleries and screenshots.',
-      ogImage: '/og-gallery.png'
-    }
+    component: () => import('@/views/GalleryView.vue')
   },
   {
     path: '/creations',
     name: 'Creations',
-    component: () => import('@/views/PocsView.vue'),
-    meta: {
-      title: 'Projects & Creations | Lakshman Patel',
-      description:
-        'Explore 30+ open source projects and proof-of-concept implementations by Lakshman Patel.',
-      ogImage: '/og-creations.png'
-    }
+    component: () => import('@/views/PocsView.vue')
   },
   {
     path: '/blog',
     name: 'Blog',
-    component: () => import('@/views/BlogView.vue'),
-    meta: {
-      title: 'Journey | Lakshman Patel',
-      description:
-        'From Monarch Tractor to a layoff on Nov 12, 2025 — and the AI-powered building sprint that followed. The real story.',
-      ogImage: '/og-blog.png'
-    }
+    component: () => import('@/views/BlogView.vue')
   },
   {
     path: '/pocs',
@@ -56,11 +35,7 @@ const routes = [
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    component: () => import('@/views/NotFoundView.vue'),
-    meta: {
-      title: '404 - Page Not Found | Lakshman Patel',
-      description: 'The page you are looking for does not exist.'
-    }
+    component: () => import('@/views/NotFoundView.vue')
   }
 ]
 
@@ -73,6 +48,7 @@ const router = createRouter({
     } else if (to.hash) {
       return {
         el: to.hash,
+        top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
         behavior: motionScrollBehavior()
       }
     } else {
@@ -81,61 +57,32 @@ const router = createRouter({
   }
 })
 
-// Keep per-route meta tags in sync and manage focus
-router.afterEach(to => {
-  const title = /** @type {string | undefined} */ (to.meta.title)
-  const description = /** @type {string | undefined} */ (to.meta.description)
+// Keep per-route meta tags in sync after client navigation
+router.afterEach((to, _from, failure) => {
+  if (failure) return
 
-  // Update title
-  if (title) {
-    document.title = title
-  }
-
-  // Update meta description
-  if (description) {
-    const metaDescription = document.querySelector('meta[name="description"]')
-    if (metaDescription) {
-      metaDescription.setAttribute('content', description)
-    }
-  }
-
-  // Canonical and social URLs must reflect the current route, not the homepage
-  const pageUrl = window.location.origin + to.path
+  const path = to.path.replace(/\/$/, '') || '/'
+  const { title, description, url, image, imageAlt } = getPageMetadata(
+    path,
+    Object.hasOwn(pageMetadata, path) ? pageMetadata[path] : notFoundMetadata
+  )
   const setMeta = (selector, attr, value) => {
-    const el = document.querySelector(selector)
-    if (el) el.setAttribute(attr, value)
+    document.querySelector(selector)?.setAttribute(attr, value)
   }
 
-  setMeta('link[rel="canonical"]', 'href', pageUrl)
-  setMeta('meta[property="og:url"]', 'content', pageUrl)
-  setMeta('meta[name="twitter:url"]', 'content', pageUrl)
-
-  // Social crawlers do not run JS, but keeping these in sync ensures any
-  // client-side scraper and the static HTML share consistent values.
-  if (title) {
-    setMeta('meta[property="og:title"]', 'content', title)
-    setMeta('meta[name="twitter:title"]', 'content', title)
+  document.title = title
+  setMeta('link[rel="canonical"]', 'href', url)
+  setMeta('meta[name="description"]', 'content', description)
+  for (const [field, value] of Object.entries({
+    title,
+    description,
+    url,
+    image,
+    'image:alt': imageAlt
+  })) {
+    setMeta(`meta[property="og:${field}"]`, 'content', value)
+    setMeta(`meta[name="twitter:${field}"]`, 'content', value)
   }
-  if (description) {
-    setMeta('meta[property="og:description"]', 'content', description)
-    setMeta('meta[name="twitter:description"]', 'content', description)
-  }
-
-  // Per-route social share image (falls back to the homepage og-image in HTML)
-  if (to.meta.ogImage) {
-    const ogImageUrl = window.location.origin + to.meta.ogImage
-    setMeta('meta[property="og:image"]', 'content', ogImageUrl)
-    setMeta('meta[name="twitter:image"]', 'content', ogImageUrl)
-  }
-
-  // Move focus to main content for keyboard/AT users after page transition
-  setTimeout(() => {
-    const main = document.getElementById('main-content')
-    if (main && !main.contains(document.activeElement)) {
-      main.setAttribute('tabindex', '-1')
-      main.focus({ preventScroll: true })
-    }
-  }, 100)
 })
 
 export default router

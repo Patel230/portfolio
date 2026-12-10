@@ -31,6 +31,7 @@
             :is="project.link ? 'a' : 'article'"
             v-tilt="4"
             class="project-row"
+            :style="{ '--project-color': project.color }"
             :href="project.link || undefined"
             :target="project.link ? '_blank' : undefined"
             :rel="project.link ? 'noopener noreferrer' : undefined"
@@ -65,6 +66,7 @@
                   aria-hidden="true"
                 />
                 {{ project.title }}
+                <small v-if="project.release" class="row-version">{{ project.release }}</small>
               </span>
               <span class="row-desc">{{ project.description }}</span>
             </span>
@@ -225,10 +227,13 @@ const pillFg = index => PILLS[index % PILLS.length].fg
 
 .project-row {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 28px;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-areas: 'preview details action';
   align-items: center;
   column-gap: 16px;
-  padding: 20px 0;
+  padding: 20px 12px;
+  background-color: color-mix(in srgb, var(--project-color) 9%, var(--bg-card));
+  box-shadow: inset 4px 0 var(--project-color);
   border-top: 1px solid var(--border);
   color: inherit;
 }
@@ -238,6 +243,7 @@ a.project-row:hover {
 }
 
 .row-thumb {
+  grid-area: preview;
   position: relative;
   width: 64px;
   height: 48px;
@@ -277,12 +283,14 @@ a.project-row:hover {
 }
 
 .row-main {
+  grid-area: details;
   min-width: 0;
 }
 
 .row-title {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   font-family: var(--font-display);
   font-size: 21px;
@@ -290,6 +298,11 @@ a.project-row:hover {
   font-weight: 700;
   color: var(--text-primary);
   transition: color 0.15s ease-out;
+}
+
+.row-version {
+  color: var(--text-secondary);
+  font: 600 0.68em var(--font-mono);
 }
 
 .project-row:hover .row-title {
@@ -311,10 +324,12 @@ a.project-row:hover {
 }
 
 .row-meta {
+  grid-area: metadata;
   display: none;
 }
 
 .row-arrow {
+  grid-area: action;
   color: var(--accent);
   transition: transform 0.2s var(--ease-spring);
 }
@@ -325,9 +340,13 @@ a.project-row:hover {
 
 @media (min-width: 640px) {
   .project-row {
-    grid-template-columns: 112px minmax(0, 1fr) 260px 28px;
-    column-gap: 32px;
-    padding: 24px 0;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'preview details action'
+      'preview metadata action';
+    column-gap: 24px;
+    row-gap: 10px;
+    padding: 24px 16px;
   }
 
   .row-thumb {
@@ -347,8 +366,19 @@ a.project-row:hover {
   .row-meta {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-row {
+    grid-template-columns: 112px minmax(0, 1fr) max-content auto;
+    grid-template-areas: 'preview details metadata action';
+  }
+
+  .row-meta {
     justify-content: flex-end;
-    gap: 18px;
   }
 }
 

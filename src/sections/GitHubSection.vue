@@ -8,9 +8,9 @@
 
       <div class="github-grid">
         <!-- Stats Card -->
-        <div v-tilt="5" class="gh-card stats-card fade-in-up stagger-1" data-reveal>
+        <div v-tilt="5" class="gh-card depth-card stats-card fade-in-up stagger-1" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: #045df3; color: #ffffff">
+            <span class="card-icon">
               <LucideBarChart2 :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">GitHub Stats</span>
@@ -35,7 +35,7 @@
               v-if="!statsError"
               v-show="statsLoaded"
               src="/github/stats.svg"
-              alt="GitHub stats for Patel230"
+              alt="Public repositories, followers, following, and repository stars for Patel230"
               class="stats-img"
               decoding="async"
               @load="handleStatsLoad"
@@ -46,9 +46,9 @@
         </div>
 
         <!-- Streak Card -->
-        <div v-tilt="5" class="gh-card streak-card fade-in-up stagger-2" data-reveal>
+        <div v-tilt="5" class="gh-card depth-card streak-card fade-in-up stagger-2" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: #ea580c; color: #ffffff">
+            <span class="card-icon">
               <LucideFlame :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Contribution Streak</span>
@@ -75,18 +75,20 @@
         </div>
 
         <!-- Organizations Card -->
-        <div v-tilt="5" class="gh-card orgs-card fade-in-up stagger-4" data-reveal>
+        <div v-tilt="5" class="gh-card depth-card orgs-card fade-in-up stagger-4" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: #2563eb; color: #ffffff">
+            <span class="card-icon">
               <LucideBuilding2 :size="18" aria-hidden="true" />
             </span>
-            <span class="card-title">Organizations</span>
+            <span class="card-title"
+              >Organizations &amp; collaborators ({{ githubOrgs.length }})</span
+            >
             <a
               href="https://github.com/Patel230?tab=overview"
               target="_blank"
               rel="noopener noreferrer"
               class="card-action"
-              aria-label="View all organizations"
+              aria-label="View GitHub profile"
             >
               <LucideExternalLink :size="14" aria-hidden="true" />
             </a>
@@ -98,7 +100,8 @@
               :href="org.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="org-item"
+              class="org-item depth-card depth-card--compact"
+              :style="{ '--depth-accent': org.color }"
             >
               <img
                 :src="org.avatar"
@@ -118,9 +121,9 @@
         </div>
 
         <!-- Quick Links Card -->
-        <div v-tilt="5" class="gh-card links-card fade-in-up stagger-5" data-reveal>
+        <div v-tilt="5" class="gh-card depth-card links-card fade-in-up stagger-5" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: #16a34a; color: #ffffff">
+            <span class="card-icon">
               <LucideLink :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Quick Links</span>
@@ -132,10 +135,10 @@
               :href="link.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="quick-link"
+              class="quick-link depth-card depth-card--compact"
               :style="{ '--link-color': link.color }"
             >
-              <span class="ql-icon" :style="{ background: link.color, color: '#ffffff' }">
+              <span class="ql-icon">
                 <component :is="linkIcons[link.icon]" :size="16" aria-hidden="true" />
               </span>
               <span class="ql-text">{{ link.label }}</span>
@@ -145,9 +148,9 @@
         </div>
 
         <!-- Top Languages Card -->
-        <div v-tilt="5" class="gh-card langs-card fade-in-up stagger-3" data-reveal>
+        <div v-tilt="5" class="gh-card depth-card langs-card fade-in-up stagger-3" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: #7c3aed; color: #ffffff">
+            <span class="card-icon">
               <LucideCode2 :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Top Languages</span>
@@ -163,7 +166,7 @@
               v-if="!langsError"
               v-show="langsLoaded"
               src="/github/top-langs.svg"
-              alt="Top languages for Patel230"
+              alt="Primary languages across original public repositories for Patel230"
               class="stats-img"
               decoding="async"
               @load="langsLoaded = true"
@@ -235,31 +238,35 @@ const linkIcons = {
 }
 
 .stats-card {
+  --depth-accent: #045df3;
   grid-column: span 1;
 }
 .streak-card {
+  --depth-accent: #ea580c;
   grid-column: span 1;
 }
 .orgs-card {
+  --depth-accent: #0e7490;
   grid-column: span 2;
 }
 .links-card {
+  --depth-accent: #16a34a;
   grid-column: span 2;
 }
 .langs-card {
+  --depth-accent: #7c3aed;
   grid-column: span 2;
 }
 
 /* ── Shared card base ── */
 .gh-card {
-  background-color: var(--bg-card);
+  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
   padding: 24px;
-  box-shadow: var(--card-shadow);
   transition:
     border-color 0.25s ease,
-    transform 0.25s var(--ease-spring),
+    translate 0.25s var(--ease-spring),
     box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
@@ -278,11 +285,6 @@ const linkIcons = {
   transition: transform 0.25s var(--ease-spring);
 }
 
-.gh-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
-}
-
 .gh-card:hover::after {
   transform: scaleX(1);
 }
@@ -296,6 +298,8 @@ const linkIcons = {
 }
 
 .card-icon {
+  background-color: color-mix(in srgb, var(--depth-accent) 24%, var(--bg-card));
+  color: var(--text-primary);
   border: 1.5px solid var(--ink);
   box-shadow: 3px 3px 0 var(--shadow-hard);
   width: 32px;
@@ -328,9 +332,7 @@ const linkIcons = {
 }
 
 /* ── Stats images ── */
-/* Committed stat snapshots are dark-themed SVGs (upstream services are
-   currently unavailable for light variants), so they sit on a permanent
-   dark inset that reads correctly in both themes. */
+/* GitHub snapshots use a dark inset for contrast in both themes. */
 .stats-img-link {
   display: block;
   background: #0f1115;
@@ -372,7 +374,7 @@ const linkIcons = {
 .fallback-msg {
   padding: 20px;
   text-align: center;
-  color: var(--text-secondary);
+  color: #e5e7eb;
   font-size: 0.875rem;
   margin: 0;
 }
@@ -385,16 +387,16 @@ const linkIcons = {
 }
 
 .quick-link {
+  --depth-accent: var(--link-color);
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: var(--bg-card);
+  background-color: color-mix(in srgb, var(--depth-accent) 13%, var(--bg-card));
   border: var(--card-border);
   border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--shadow-hard);
   transition:
-    transform 0.2s var(--ease-spring),
+    translate 0.2s var(--ease-spring),
     box-shadow 0.2s ease-out,
     background-color 0.2s ease,
     border-color 0.2s ease;
@@ -402,13 +404,13 @@ const linkIcons = {
 }
 
 .quick-link:hover {
-  background: var(--bg-card-hover);
+  background-color: var(--bg-card-hover);
   border-color: var(--link-color);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
 }
 
 .ql-icon {
+  background-color: color-mix(in srgb, var(--depth-accent) 28%, var(--bg-card));
+  color: var(--text-primary);
   border: 1.5px solid var(--ink);
   box-shadow: 2px 2px 0 var(--shadow-hard);
   transform: rotate(-3deg);
@@ -444,25 +446,22 @@ const linkIcons = {
 }
 
 .org-item {
+  background-color: color-mix(in srgb, var(--depth-accent) 13%, var(--bg-card));
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: var(--bg-card);
   border: var(--card-border);
   border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--shadow-hard);
   transition:
-    transform 0.2s var(--ease-spring),
+    translate 0.2s var(--ease-spring),
     box-shadow 0.2s ease-out,
     background-color 0.2s ease;
   color: var(--text-primary);
 }
 
 .org-item:hover {
-  background: var(--bg-card-hover);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  background-color: var(--bg-card-hover);
 }
 
 .org-avatar {
@@ -554,17 +553,10 @@ const linkIcons = {
   .gh-card,
   .gh-card::after,
   .quick-link,
+  .org-item,
   .img-shimmer {
     transition: none;
     animation: none;
-  }
-
-  .gh-card:hover {
-    transform: none;
-  }
-
-  .quick-link:hover {
-    transform: none;
   }
 }
 </style>

@@ -4,7 +4,7 @@ export const contactItems = [
     value: 'lakshmanp230@gmail.com',
     href: 'mailto:lakshmanp230@gmail.com',
     external: false,
-    color: '#ea4335',
+    color: '#c77700',
     icon: 'mail'
   },
   {
@@ -12,7 +12,7 @@ export const contactItems = [
     value: '@Patel230',
     href: 'https://github.com/Patel230',
     external: true,
-    color: '#e5e5e5',
+    color: '#8354d2',
     icon: 'github'
   },
   {
@@ -36,7 +36,7 @@ export const contactItems = [
     value: '@Lakshman2302',
     href: 'https://x.com/Lakshman2302',
     external: true,
-    color: '#e5e5e5',
+    color: '#c8347e',
     icon: 'x'
   },
   {

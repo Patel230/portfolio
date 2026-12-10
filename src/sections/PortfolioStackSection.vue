@@ -14,10 +14,11 @@
         <div
           v-for="(item, index) in stackItems"
           :key="item.name"
-          v-tilt="7"
-          class="stack-card fade-in-up"
+          v-tilt="6"
+          class="stack-card depth-card fade-in-up"
           :class="`stagger-${Math.min(index + 1, 6)}`"
           data-reveal
+          :style="{ '--stack-color': item.color }"
         >
           <div
             class="stack-icon"
@@ -68,11 +69,11 @@ import { stackItems } from '@/data/portfolioStack.js'
 }
 
 .stack-card {
+  --depth-accent: var(--stack-color);
   padding: 28px;
-  background-color: color-mix(in srgb, var(--accent) 10%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--stack-color) 12%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
   transition: all var(--transition-base);
   text-align: center;
   position: relative;
@@ -86,7 +87,7 @@ import { stackItems } from '@/data/portfolioStack.js'
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--stack-color);
   transform: scaleX(0);
   transition: transform var(--transition-base);
   transform-origin: left;
@@ -94,8 +95,6 @@ import { stackItems } from '@/data/portfolioStack.js'
 
 .stack-card:hover {
   border-color: var(--accent);
-  transform: translateY(-3px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .stack-card:hover::after {
@@ -232,10 +231,6 @@ import { stackItems } from '@/data/portfolioStack.js'
   .stack-card,
   .stack-card::after {
     transition: none;
-  }
-
-  .stack-card:hover {
-    transform: none;
   }
 
   .stack-card:hover::after {

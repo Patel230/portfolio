@@ -112,7 +112,7 @@ export const pocs = [
     tech: ['Vue.js', 'Vercel', 'Open Source'],
     link: 'https://awesome-horizon.vercel.app/',
     icon: 'compass',
-    color: '#f59e0b',
+    color: '#fb7185',
     status: 'Live'
   },
   {
@@ -121,7 +121,7 @@ export const pocs = [
     tech: ['TypeScript', 'Next.js', 'Vercel'],
     link: 'https://awesome-skills-eight.vercel.app/',
     icon: 'book-open',
-    color: '#eab308',
+    color: '#a16207',
     status: 'Live'
   },
   {
@@ -157,7 +157,7 @@ export const pocs = [
     tech: ['Vue', 'Nuxt.js', 'FastAPI'],
     link: null,
     icon: 'file-text',
-    color: '#14b8a6',
+    color: '#0f766e',
     status: 'In Development'
   },
   {
@@ -175,7 +175,7 @@ export const pocs = [
     tech: ['TypeScript', 'Next.js', 'NestJS'],
     link: null,
     icon: 'file-code',
-    color: '#0ea5e9',
+    color: '#0369a1',
     status: 'In Development'
   },
   {
@@ -218,7 +218,7 @@ export const pocs = [
     name: 'GraphDone',
     description:
       'One graph of work where people and AI agents collaborate as peers — dependency-based coordination over a shared graph.',
-    tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Neo4j', 'Cloudflare'],
+    tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'D1'],
     link: 'https://graphdone.com/',
     icon: 'git-branch',
     color: '#d946ef',
@@ -320,7 +320,7 @@ export const pocs = [
     tech: ['TypeScript', 'React', 'GraphQL', 'Neo4j'],
     link: null,
     icon: 'refresh-cw',
-    color: '#06b6d4',
+    color: '#0e7490',
     status: 'In Development'
   },
   {
@@ -339,7 +339,7 @@ export const pocs = [
     tech: ['TypeScript', 'AI', 'Cross-browser'],
     link: null,
     icon: 'flask-conical',
-    color: '#e11d48',
+    color: '#9f1239',
     status: 'In Development'
   },
   {

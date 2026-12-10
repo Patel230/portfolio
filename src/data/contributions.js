@@ -20,7 +20,7 @@ export const contributions = [
   {
     title: 'Kilo',
     description:
-      'All-in-one agentic engineering platform — VS Code extension for AI-driven development. 1M+ users, #1 on OpenRouter.',
+      'Open-source coding agent available in the terminal and IDEs, with cloud and team workflows.',
     tech: ['TypeScript', 'Kotlin', 'CSS', 'JavaScript', 'Shell'],
     link: 'https://github.com/Kilo-Org/kilocode',
     icon: 'kilocode',
@@ -29,10 +29,10 @@ export const contributions = [
   {
     title: 'Sim Studio',
     description:
-      'Build and deploy AI agent workflows visually. Self-hosted platform with vector database integration.',
+      'Collaborative workspace for building, deploying, and monitoring AI agents and workflows.',
     tech: ['TypeScript', 'MDX', 'Python', 'CSS', 'JavaScript', 'Shell'],
     link: 'https://github.com/simstudioai/sim',
     icon: 'sim',
-    color: '#6F3DFA'
+    color: '#16a34a'
   }
 ]

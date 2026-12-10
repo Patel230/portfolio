@@ -11,7 +11,6 @@
 
 [![Version](https://img.shields.io/badge/version-0.3.0-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
-[![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Patel230.portfolio)](https://github.com/Patel230/portfolio)
 
 **`#VueJS`** **`#TypeScript`** **`#Python`** **`#AI`** **`#FullStack`** **`#OpenSource`** **`#GraphDone`** **`#WebDeveloper`**
 
@@ -34,7 +33,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 
 | Project | Tech Stack | Live |
 |---------|-----------|------|
-| **GraphDone** | TypeScript, React, GraphQL, MCP, Neo4j, Cloudflare | [View](https://graphdone.com/) |
+| **GraphDone** | TypeScript, React, GraphQL, MCP, Cloudflare, D1 | [View](https://graphdone.com/) |
 | **Reflect** | Go, AI Agents, MCP, CLI | [View](https://github.com/GrayCodeAI/reflect) |
 | **Relay** | Go, LLM Gateway, Streaming | [View](https://github.com/GrayCodeAI/relay) |
 | **Tracker** | React, Hono, Cloudflare Workers, D1 | [View](https://tracker.lakshmanp.com/) |
@@ -76,7 +75,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 
 <div align="center">
 
-[![GitHub Stats](https://github-readme-stats-sigma-five.vercel.app/api?username=Patel230&show_icons=true&theme=tokyonight&hide_border=true)](https://github.com/Patel230)
+[![GitHub Stats](public/github/stats.svg)](https://github.com/Patel230)
 
 </div>
 
@@ -87,7 +86,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 Contributing to innovative open-source projects in the AI and developer tools space.
 
 ### [Kilo](https://github.com/Kilo-Org/kilocode)
-All-in-one agentic engineering platform — VS Code extension for AI-driven development. 1M+ users, #1 on OpenRouter.
+Open-source coding agent available in the terminal and IDEs, with cloud and team workflows.
 
 **Tech Stack:** TypeScript · Kotlin · CSS · JavaScript · Shell · VS Code API
 
@@ -99,7 +98,7 @@ All-in-one agentic engineering platform — VS Code extension for AI-driven deve
 ---
 
 ### [Sim Studio](https://github.com/simstudioai/sim)
-Build and deploy AI agent workflows visually. Self-hosted platform with vector database integration.
+Collaborative workspace for building, deploying, and monitoring AI agents and workflows.
 
 **Tech Stack:** TypeScript · MDX · Python · CSS · JavaScript · Shell · Next.js · PostgreSQL · Drizzle ORM
 
@@ -150,7 +149,6 @@ src/
 ├── 📂 router/              # Vue router
 ├── 📂 composables/         # Vue composables
 ├── 📂 utils/               # Motion, gallery images, service worker
-├── 📂 functions/           # Cloudflare Pages Functions (/api/visit)
 └── 📂 scripts/             # GitHub stats snapshots, gallery image generators
 ```
 

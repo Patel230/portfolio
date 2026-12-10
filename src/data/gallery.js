@@ -205,7 +205,7 @@ export const galleryProjects = [
     name: 'CleanupDone',
     description: 'AI-powered code quality automation',
     tech: ['TypeScript', 'AI', 'Code Analysis'],
-    color: '#06b6d4',
+    color: '#0284c7',
     thumbnail: '/images/gallery/cleanupdone/01.webp',
     images: [
       { src: '/images/gallery/cleanupdone/01.webp', caption: 'Landing Page - Hero Section' },
@@ -217,7 +217,7 @@ export const galleryProjects = [
     name: 'LangDone',
     description: 'Gamified language learning with XP progression',
     tech: ['TypeScript', 'Next.js', 'Gamification'],
-    color: '#22c55e',
+    color: '#65a30d',
     thumbnail: '/images/gallery/langdone/01.webp',
     images: [
       { src: '/images/gallery/langdone/01.webp', caption: 'Landing Page - Hero Section' },
@@ -513,7 +513,7 @@ export const galleryProjects = [
     name: 'VideoDone',
     description: 'Video management with intelligent quota and analytics',
     tech: ['TypeScript', 'Next.js', 'NestJS'],
-    color: '#ef4444',
+    color: '#be123c',
     thumbnail: '/images/gallery/videodone/01.webp',
     images: [
       { src: '/images/gallery/videodone/01.webp', caption: 'Landing Page - Hero Section' },
@@ -646,7 +646,7 @@ export const galleryProjects = [
     name: 'Awesome Skills',
     description: 'A curated collection of awesome skills and resources for developers',
     tech: ['TypeScript', 'Next.js', 'Vercel'],
-    color: '#f97316',
+    color: '#c2410c',
     thumbnail: '/images/gallery/awesomeskills/01.webp',
     images: [
       {
@@ -795,7 +795,7 @@ export const galleryProjects = [
     description:
       'Open source project management for cognitive diversity - where humans and AI collaborate as equals',
     tech: ['TypeScript', 'Neo4j', 'React', 'GraphQL', 'MCP', 'Cloudflare'],
-    color: '#10b981',
+    color: '#047857',
     thumbnail: '/images/gallery/graphdone/01.webp',
     images: [
       {
@@ -845,7 +845,7 @@ export const galleryProjects = [
     name: 'MathDone',
     description: 'Interactive math learning with gamification',
     tech: ['TypeScript', 'Next.js', 'SQLite', 'PWA'],
-    color: '#ec4899',
+    color: '#b45309',
     thumbnail: '/images/gallery/mathdone/01.webp',
     images: [{ src: '/images/gallery/mathdone/01.webp', caption: 'Landing Page - Hero Section' }]
   },
@@ -854,7 +854,7 @@ export const galleryProjects = [
     name: 'PhotoDone',
     description: 'Smart photo DAM with auto-tagging and organization',
     tech: ['TypeScript', 'Analytics', 'Self-hosted'],
-    color: '#f97316',
+    color: '#f472b6',
     thumbnail: '/images/gallery/photodone/01.webp',
     images: [
       { src: '/images/gallery/photodone/01.webp', caption: 'Landing Page - Hero Section' },
@@ -899,7 +899,7 @@ export const galleryProjects = [
     name: 'TestDone',
     description: 'Test automation with AI generation and self-healing tests',
     tech: ['TypeScript', 'AI', 'Cross-browser'],
-    color: '#a855f7',
+    color: '#fb923c',
     thumbnail: '/images/gallery/testdone/01.webp',
     images: [
       {
@@ -943,7 +943,7 @@ export const galleryProjects = [
     name: 'TypeDone',
     description: 'Gamified typing test with multiplayer racing and achievements',
     tech: ['TypeScript', 'React', 'Socket.io', 'PostgreSQL'],
-    color: '#8b5cf6',
+    color: '#7e22ce',
     thumbnail: '/images/gallery/typedone/13.webp',
     images: [
       {
@@ -1002,7 +1002,7 @@ export const galleryProjects = [
     name: 'EnergyDone',
     description: 'Energy management for solar, battery, and grid with real-time monitoring',
     tech: ['Python', 'IoT', 'AI'],
-    color: '#f59e0b',
+    color: '#4f46e5',
     thumbnail: '/images/gallery/energydone/01.webp',
     images: [
       { src: '/images/gallery/energydone/01.webp', caption: 'Landing Page - Hero Section' },
@@ -1094,7 +1094,7 @@ export const galleryProjects = [
     name: 'Growth',
     description: 'Personal growth tracker with habit building, journaling, and progress analytics',
     tech: ['TypeScript', 'Next.js', 'Analytics', 'Gamification'],
-    color: '#10b981',
+    color: '#d97706',
     thumbnail: '/images/gallery/growth/01.webp',
     images: [
       {
@@ -1121,7 +1121,7 @@ export const galleryProjects = [
     name: 'MindShift',
     description: 'Book summary platform with 1000+ titles, audio summaries, and key takeaways',
     tech: ['TypeScript', 'Next.js', 'Audio', 'Education'],
-    color: '#8b5cf6',
+    color: '#15803d',
     thumbnail: '/images/gallery/mindshift/01.webp',
     images: [
       {
@@ -1148,7 +1148,7 @@ export const galleryProjects = [
     name: 'Iterate',
     description: 'Self-evolving coding agent that reads, improves, tests, and commits autonomously',
     tech: ['Go', 'AI', 'Open Source', 'Automation'],
-    color: '#06b6d4',
+    color: '#a78bfa',
     thumbnail: '/images/gallery/iterate/01.webp',
     images: [
       {
@@ -1172,7 +1172,7 @@ export const galleryProjects = [
     name: 'GATE And Tech',
     description: 'Exam preparation platform for GATE, PGEE with practice questions and test series',
     tech: ['TypeScript', 'Next.js', 'Education', 'Analytics'],
-    color: '#f59e0b',
+    color: '#0e7490',
     thumbnail: '/images/gallery/gateandtech/01.webp',
     images: [
       {
@@ -1202,7 +1202,7 @@ export const galleryProjects = [
     name: 'Postly',
     description: 'One post, every platform — multi-channel publishing, scheduling, and automation',
     tech: ['React', 'Node.js', 'MongoDB', 'AI Agents'],
-    color: '#0ea5e9',
+    color: '#fde047',
     thumbnail: '/images/gallery/postly/01.webp',
     images: [
       {
@@ -1271,7 +1271,7 @@ export const galleryProjects = [
     name: 'Tracker',
     description: 'Track and manage job applications with statuses, notes, and reminders',
     tech: ['TypeScript', 'Next.js', 'CRUD', 'Analytics'],
-    color: '#eab308',
+    color: '#0369a1',
     thumbnail: '/images/gallery/tracker/01.webp',
     images: [
       {

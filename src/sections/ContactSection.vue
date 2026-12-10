@@ -9,24 +9,17 @@
         <a
           v-for="(item, index) in contactItems"
           :key="item.label"
-          v-tilt="7"
+          v-tilt="6"
           :href="item.href"
           :target="item.external ? '_blank' : undefined"
           :rel="item.external ? 'noopener noreferrer' : undefined"
-          class="contact-item fade-in-scale"
+          class="contact-item depth-card fade-in-scale"
           :class="`stagger-${Math.min(index + 1, 6)}`"
           role="listitem"
           data-reveal
           :style="{ '--item-color': item.color }"
         >
-          <span
-            class="contact-icon"
-            aria-hidden="true"
-            :style="{
-              backgroundColor: `color-mix(in srgb, ${item.color} 15%, transparent)`,
-              color: item.color
-            }"
-          >
+          <span class="contact-icon" :data-icon="item.icon" aria-hidden="true">
             <Icon :name="item.icon" :size="20" />
           </span>
           <span class="contact-info">
@@ -62,6 +55,7 @@ import { contactItems } from '@/data/contact.js'
 }
 
 .contact-item {
+  --depth-accent: var(--item-color);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -69,7 +63,6 @@ import { contactItems } from '@/data/contact.js'
   background-color: color-mix(in srgb, var(--item-color, var(--accent)) 14%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   will-change: transform;
   position: relative;
@@ -91,8 +84,6 @@ import { contactItems } from '@/data/contact.js'
 
 .contact-item:hover {
   border-color: color-mix(in srgb, var(--item-color, var(--accent)) 40%, transparent);
-  transform: translateY(-2px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .contact-item:hover::after {
@@ -113,6 +104,12 @@ import { contactItems } from '@/data/contact.js'
   justify-content: center;
   border-radius: 6px;
   flex-shrink: 0;
+  background-color: color-mix(in srgb, var(--item-color) 15%, transparent);
+  color: color-mix(in srgb, var(--item-color) 65%, var(--text-primary));
+}
+
+.contact-icon:is([data-icon='github'], [data-icon='x']) {
+  color: var(--text-primary);
 }
 
 .contact-info {
@@ -212,10 +209,6 @@ import { contactItems } from '@/data/contact.js'
 @media (prefers-reduced-motion: reduce) {
   .contact-item {
     transition: none;
-  }
-
-  .contact-item:hover {
-    transform: none;
   }
 }
 </style>

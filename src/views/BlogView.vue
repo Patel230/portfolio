@@ -1,11 +1,12 @@
 <template>
   <div class="blog">
-    <section class="blog-hero">
+    <section class="page-intro">
       <div class="container">
-        <router-link to="/" class="back-link"> ← Back </router-link>
-        <p class="blog-pill">Story</p>
-        <h1 class="blog-title">Journey</h1>
-        <p class="blog-subtitle">
+        <router-link to="/" class="page-home-link"
+          ><span aria-hidden="true">←</span> Home</router-link
+        >
+        <h1 class="page-title">Journey</h1>
+        <p class="page-subtitle">
           A poor boy from a farming village. A folk singing dream. And a very long road to
           Bengaluru.
         </p>
@@ -15,12 +16,25 @@
     <section class="blog-content section">
       <div class="container">
         <div class="posts-list">
-          <article v-for="post in [...posts].reverse()" :key="post.id" class="post-card">
+          <details class="journey-index">
+            <summary>Jump to a chapter</summary>
+            <ol>
+              <li v-for="post in posts" :key="post.id">
+                <a :href="`#chapter-${post.id}`">{{ post.title }}</a>
+              </li>
+            </ol>
+          </details>
+          <article
+            v-for="post in posts"
+            :key="post.id"
+            class="post-card depth-card"
+            :style="{ '--depth-accent': post.color }"
+          >
             <div class="post-meta">
-              <span class="post-tag" :style="{ '--tag-color': post.color }">{{ post.tag }}</span>
+              <span class="post-tag">{{ post.tag }}</span>
               <time :datetime="post.dateISO" class="post-date">{{ post.date }}</time>
             </div>
-            <h2 class="post-title">
+            <h2 :id="`chapter-${post.id}`" class="post-title" tabindex="-1">
               {{ post.title }}
             </h2>
             <!-- eslint-disable-next-line vue/no-v-html -- safeBody is sanitized with DOMPurify below -->
@@ -36,7 +50,7 @@
 import DOMPurify from 'dompurify'
 import { posts as rawPosts } from '@/data/posts.js'
 
-const posts = rawPosts.map(post => ({
+const posts = [...rawPosts].reverse().map(post => ({
   ...post,
   safeBody: DOMPurify.sanitize(post.body, { USE_PROFILES: { html: true } })
 }))
@@ -45,68 +59,11 @@ const posts = rawPosts.map(post => ({
 <style scoped>
 .blog {
   min-height: 100vh;
-  padding-top: 70px;
-}
-
-.blog-hero {
-  padding: 50px 0 60px;
-  background-color: var(--bg-secondary);
-}
-
-.back-link {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-  display: inline-block;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.back-link:hover {
-  color: var(--accent);
-  transform: translateX(-4px);
-}
-
-.blog-pill {
-  display: inline-block;
-  background: var(--orange);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 6px 16px;
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--shadow-hard);
-  margin-bottom: 20px;
-  letter-spacing: 0.02em;
-}
-
-.blog-title {
-  text-align: center;
-}
-
-.blog-subtitle {
-  max-width: 560px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.blog-title {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.blog-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-muted);
 }
 
 .blog-content {
   background-color: transparent;
-  padding: 72px 0 88px;
+  padding: 40px 0 72px;
 }
 
 .posts-list {
@@ -117,11 +74,36 @@ const posts = rawPosts.map(post => ({
   gap: 28px;
 }
 
-.post-card {
+.journey-index {
+  padding: 14px 20px;
   background: var(--bg-card);
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
+}
+
+.journey-index summary {
+  min-height: 24px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.journey-index ol {
+  margin: 12px 0 0;
+  padding-inline-start: 24px;
+}
+
+.journey-index a {
+  display: inline-block;
+  padding-block: 5px;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-card {
+  background-color: color-mix(in srgb, var(--depth-accent) 10%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   padding: 28px;
 }
 
@@ -139,8 +121,8 @@ const posts = rawPosts.map(post => ({
   letter-spacing: 0.1em;
   padding: 4px 12px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--tag-color) 15%, transparent);
-  color: var(--tag-color);
+  background: color-mix(in srgb, var(--depth-accent) 15%, transparent);
+  color: var(--text-primary);
   border: 1.5px solid var(--ink);
 }
 
@@ -151,6 +133,7 @@ const posts = rawPosts.map(post => ({
 }
 
 .post-title {
+  scroll-margin-top: 16px;
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 700;
@@ -176,19 +159,18 @@ const posts = rawPosts.map(post => ({
 }
 
 .post-body :deep(em) {
-  color: var(--accent);
+  color: var(--text-primary);
   font-style: italic;
 }
 
 .post-body :deep(a) {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 70%, var(--text-primary));
   text-decoration: underline;
   text-underline-offset: 2px;
-  transition: opacity var(--transition-fast);
 }
 
 .post-body :deep(a:hover) {
-  opacity: 0.8;
+  color: var(--accent-hover);
 }
 
 /* Stagger entrance animation for timeline posts */
@@ -244,14 +226,6 @@ const posts = rawPosts.map(post => ({
 
 /* Mobile */
 @media (max-width: 767px) {
-  .blog-hero {
-    padding: 40px 0 50px;
-  }
-
-  .blog-title {
-    font-size: 1.5rem;
-  }
-
   .blog-content {
     padding: 50px 0;
   }
@@ -274,10 +248,6 @@ const posts = rawPosts.map(post => ({
 }
 
 @media (max-width: 479px) {
-  .blog-title {
-    font-size: 1.25rem;
-  }
-
   .blog-content {
     padding: 40px 0;
   }
@@ -296,14 +266,6 @@ const posts = rawPosts.map(post => ({
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .back-link {
-    transition: none;
-  }
-
-  .back-link:hover {
-    transform: none;
-  }
-
   .post-card {
     animation: none;
     opacity: 1;

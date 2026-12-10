@@ -51,9 +51,6 @@
             ><LucideArrowRight :size="14"
           /></span>
         </a>
-        <p class="promo-ribbon promo-ribbon--cream" aria-hidden="true">
-          Go + TypeScript + MCP + Cloudflare
-        </p>
         <p class="promo-ribbon" aria-hidden="true">Go + TypeScript + MCP + Cloudflare</p>
       </div>
     </div>
@@ -138,7 +135,7 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
 }
 
 .promo-card--blue {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   transition:
     transform 0.2s var(--ease-spring),
@@ -187,7 +184,7 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   font-size: 15px;
   line-height: 22px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
   max-width: 400px;
 }
 
@@ -195,7 +192,7 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--orange);
+  background: var(--orange-fill);
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -304,14 +301,8 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   text-align: center;
   white-space: nowrap;
   padding: 9px 0;
+  box-shadow: 10px 16px 0 var(--cream);
   z-index: 1;
-}
-
-.promo-ribbon--cream {
-  background: var(--cream);
-  color: #11182a;
-  transform: rotate(-11deg) translate(10px, 16px);
-  z-index: 0;
 }
 
 @media (min-width: 860px) {

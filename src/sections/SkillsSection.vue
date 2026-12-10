@@ -13,8 +13,8 @@
         <article
           v-for="(category, index) in skillCategories"
           :key="category.name"
-          v-tilt="9"
-          class="skill-category fade-in-up"
+          v-tilt="6"
+          class="skill-category depth-card fade-in-up"
           :class="[`category-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"
           data-reveal
@@ -70,11 +70,11 @@ import { Icon } from '@/components'
 }
 
 .skill-category {
+  --depth-accent: var(--category-color);
   padding: 24px;
   background-color: color-mix(in srgb, var(--category-color) 12%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: visible;
@@ -97,8 +97,6 @@ import { Icon } from '@/components'
 
 .skill-category:hover {
   border-color: color-mix(in srgb, var(--category-color) 40%, transparent);
-  transform: translateY(-3px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .skill-category:hover::after {
@@ -158,7 +156,7 @@ import { Icon } from '@/components'
 }
 
 .skill-tag:hover {
-  color: var(--tag-hover-color);
+  color: var(--text-primary);
   background-color: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--tag-hover-color);
 }
@@ -248,10 +246,6 @@ import { Icon } from '@/components'
   .skill-tag,
   .category-icon {
     transition: none;
-  }
-
-  .skill-category:hover {
-    transform: none;
   }
 
   .skill-category:hover .category-icon {

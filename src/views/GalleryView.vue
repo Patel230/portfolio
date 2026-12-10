@@ -1,54 +1,60 @@
 <template>
   <div class="gallery-page">
-    <section class="creations-hero">
+    <section class="page-intro">
       <div class="container">
-        <router-link to="/" class="back-link"> ← Back </router-link>
-        <h1 class="creations-title">Project Gallery</h1>
-        <p class="creations-subtitle">Explore all 30+ projects with detailed image galleries</p>
+        <router-link to="/" class="page-home-link"
+          ><span aria-hidden="true">←</span> Home</router-link
+        >
+        <h1 class="page-title">Project Gallery</h1>
+        <p class="page-subtitle">Screenshots from {{ galleryProjects.length }} projects.</p>
       </div>
     </section>
 
     <section class="gallery-section">
       <div class="container">
-        <TransitionGroup
-          name="gallery-grid"
-          tag="div"
-          class="gallery-grid"
-          role="list"
-          aria-label="All gallery projects"
-        >
-          <button
-            v-for="project in galleryProjects"
-            :key="project.id"
-            v-tilt="6"
-            class="gallery-item"
-            role="listitem"
-            :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
-            @click="lightbox?.open(project, $event.currentTarget)"
-          >
-            <span class="image-wrapper">
-              <img
-                :src="thumbSrc(project.thumbnail)"
-                :alt="`${project.name} project screenshot`"
-                loading="lazy"
-                decoding="async"
-                class="gallery-image"
-                @error="handleImageError"
-              />
-              <span class="image-count-badge">
-                <LucideImages :size="13" aria-hidden="true" />
-                {{ project.images.length }}
+        <ProjectSearch
+          id="gallery-search"
+          v-model="query"
+          label="Search the gallery"
+          results-id="gallery-results"
+          :count="filteredProjects.length"
+        />
+        <p v-if="!filteredProjects.length" class="project-empty">
+          No projects match your search. Try a different name or technology.
+        </p>
+        <ul id="gallery-results" class="gallery-grid" role="list" aria-label="Gallery projects">
+          <li v-for="project in filteredProjects" :key="project.id">
+            <button
+              v-tilt="6"
+              class="gallery-item depth-card"
+              :style="{ '--depth-accent': project.color }"
+              :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
+              @click="lightbox?.open(project, $event.currentTarget)"
+            >
+              <span class="image-wrapper">
+                <img
+                  :src="thumbSrc(project.thumbnail)"
+                  :alt="`${project.name} project screenshot`"
+                  loading="lazy"
+                  decoding="async"
+                  class="gallery-image"
+                  @error="handleImageError"
+                />
+                <span class="image-count-badge">
+                  <LucideImages :size="13" aria-hidden="true" />
+                  {{ project.images.length }}
+                </span>
               </span>
-            </span>
-            <span class="gallery-name">{{ project.name }}</span>
-            <span class="gallery-desc">{{ project.description }}</span>
-            <span class="gallery-tech">
-              <span v-for="tech in project.tech.slice(0, 3)" :key="tech" class="tech-tag">
-                {{ tech }}
+              <span class="gallery-name">{{ project.name }}</span>
+              <span class="gallery-desc">{{ project.description }}</span>
+              <span class="gallery-tech">
+                <span v-for="tech in project.tech.slice(0, 3)" :key="tech" class="tech-tag">
+                  {{ tech }}
+                </span>
               </span>
-            </span>
-          </button>
-        </TransitionGroup>
+            </button>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -57,11 +63,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { galleryProjects } from '@/data/gallery.js'
 import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
+import { filterProjects } from '@/utils/projectSearch.js'
+import ProjectSearch from '@/components/ui/ProjectSearch.vue'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
 import { Images as LucideImages } from 'lucide-vue-next'
+
+const query = ref('')
+const filteredProjects = computed(() => filterProjects(galleryProjects, query.value))
 
 const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ (null))
 </script>
@@ -69,61 +80,28 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 <style scoped>
 .gallery-page {
   min-height: 100vh;
-  padding-top: 70px;
   background-color: transparent;
-}
-
-.creations-hero {
-  padding: 50px 0 60px;
-  background-color: var(--bg-secondary);
-}
-
-.back-link {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-  display: inline-block;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.back-link:hover {
-  color: var(--accent);
-  transform: translateX(-4px);
-}
-
-.creations-title {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-  color: var(--text-primary);
-}
-
-.creations-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin-bottom: 0;
 }
 
 .gallery-section {
   background-color: transparent;
-  padding: 72px 0 88px;
+  padding: 40px 0 72px;
 }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 40px 24px;
 }
 
 .gallery-item {
   display: block;
   width: 100%;
-  padding: 0;
-  background: none;
-  border: none;
+  padding: 10px 10px 12px;
+  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -137,7 +115,6 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   border-radius: var(--card-radius);
   overflow: hidden;
   border: var(--card-border);
-  box-shadow: var(--card-shadow);
   background: var(--bg-tertiary);
 }
 
@@ -179,7 +156,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .gallery-item:hover .gallery-name {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .gallery-desc {
@@ -215,18 +192,6 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--card-radius);
-}
-
-.gallery-grid-enter-active,
-.gallery-grid-leave-active {
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s var(--ease-spring);
-}
-
-.gallery-grid-enter-from {
-  opacity: 0;
-  transform: translateY(14px) scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {

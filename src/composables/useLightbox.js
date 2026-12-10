@@ -41,31 +41,39 @@ export function useLightbox(projectList) {
     carouselIndex.value = index
   }
 
-  let _triggerEl = null
-  let _trapTimer = null
+  let trigger = null
+  let previousOverflow = null
 
   const openLightbox = (project, triggerEl) => {
-    const list = resolveList()
-    currentProjectIndex.value = list.findIndex(p => p.id === project.id)
+    const index = resolveList().findIndex(p => p.id === project.id)
+    if (index < 0) return
+
+    currentProjectIndex.value = index
     carouselIndex.value = 0
-    lightboxOpen.value = true
     thumbnailRefs.value = []
-    document.body.style.overflow = 'hidden'
-    _triggerEl = triggerEl || null
-    // Focus trap activated after DOM updates; the timer must be cancellable so
-    // a fast close doesn't arm the trap after release (leaking the listener)
-    clearTimeout(_trapTimer)
-    _trapTimer = setTimeout(() => {
-      if (lightboxRef.value) trapFocus(lightboxRef.value, _triggerEl)
-    }, 60)
+    if (!lightboxOpen.value) {
+      trigger = triggerEl ?? document.activeElement
+      previousOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      lightboxOpen.value = true
+    }
   }
 
   const closeLightbox = () => {
-    clearTimeout(_trapTimer)
+    if (!lightboxOpen.value) return
     lightboxOpen.value = false
-    document.body.style.overflow = ''
+    document.body.style.overflow = previousOverflow ?? ''
     releaseFocus()
+    trigger = null
   }
+
+  watch(
+    lightboxRef,
+    dialog => {
+      if (dialog && lightboxOpen.value) trapFocus(dialog, trigger)
+    },
+    { flush: 'post' }
+  )
 
   const navigateCarousel = direction => {
     if (!currentProject.value) return
@@ -75,16 +83,21 @@ export function useLightbox(projectList) {
     }
   }
 
-  // Touch swipe: horizontal swipe >50px advances/retreats the carousel.
-  let _touchStartX = null
-  const onTouchStart = e => {
-    _touchStartX = e.changedTouches?.[0]?.clientX ?? null
+  let touchStart = null
+  const onTouchStart = event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null
   }
-  const onTouchEnd = e => {
-    if (_touchStartX === null) return
-    const dx = (e.changedTouches?.[0]?.clientX ?? _touchStartX) - _touchStartX
-    _touchStartX = null
-    if (Math.abs(dx) > 50) navigateCarousel(dx < 0 ? 1 : -1)
+  const onTouchEnd = event => {
+    const start = touchStart
+    const end = event.changedTouches[0]
+    touchStart = null
+    if (!start || !end || event.touches.length) return
+
+    const dx = end.clientX - start.clientX
+    const dy = end.clientY - start.clientY
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      navigateCarousel(dx < 0 ? 1 : -1)
+    }
   }
 
   const handleKeydown = e => {
@@ -99,9 +112,7 @@ export function useLightbox(projectList) {
   onMounted(() => window.addEventListener('keydown', handleKeydown))
   onUnmounted(() => {
     window.removeEventListener('keydown', handleKeydown)
-    clearTimeout(_trapTimer)
-    document.body.style.overflow = ''
-    releaseFocus()
+    closeLightbox()
   })
 
   return {

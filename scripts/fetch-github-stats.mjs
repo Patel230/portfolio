@@ -1,12 +1,6 @@
-// Snapshot the GitHub stat SVGs into public/github/ at build time.
-//
-// Why: the live third-party services (github-readme-stats, streak-stats) are
-// rate-limited and occasionally down. Serving same-origin snapshots means the
-// cards render instantly and never depend on a live request.
-//
-// Resilient by design: if a service is down/rate-limited at build time, we keep the
-// previously committed snapshot (or skip) instead of failing the build or writing
-// an error SVG.
+// Refresh the committed GitHub cards without adding network requests to the site.
+// Profile and language data come from GitHub's public REST API. The streak card
+// comes from Streak Stats. Failed refreshes leave the previous snapshots in place.
 import { writeFile, mkdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -14,20 +8,8 @@ import { dirname, join } from 'node:path'
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'github')
 
 const USER = 'Patel230'
-const SOURCES = [
-  {
-    file: 'stats.svg',
-    url: `https://github-readme-stats-sigma-five.vercel.app/api?username=${USER}&show_icons=true&theme=dark&hide_border=true&bg_color=00000000&title_color=ffd700&text_color=e5e5e5&icon_color=ffd700&count_private=true`
-  },
-  {
-    file: 'streak.svg',
-    url: `https://streak-stats.demolab.com/?user=${USER}&theme=dark&hide_border=true&background=00000000&ring=ffd700&fire=f97316&currStreakLabel=ffd700&sideLabels=b3b3b3`
-  },
-  {
-    file: 'top-langs.svg',
-    url: `https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=${USER}&layout=compact&theme=dark&hide_border=true&bg_color=00000000&title_color=8b5cf6&text_color=e5e5e5&langs_count=6`
-  }
-]
+const PROFILE_URL = `https://api.github.com/users/${USER}`
+const STREAK_URL = `https://streak-stats.demolab.com/?user=${USER}&theme=dark&hide_border=true&background=00000000&ring=ffd700&fire=f97316&currStreakLabel=ffd700&sideLabels=b3b3b3`
 
 // A response is only "good" if it's an SVG that isn't the service's error card.
 function isValidSvg(text) {
@@ -74,51 +56,138 @@ async function exists(path) {
   }
 }
 
-async function fetchWithTimeout(url, ms = 15000) {
-  const controller = new AbortController()
-  const t = setTimeout(() => controller.abort(), ms)
-  try {
-    return await fetch(url, { signal: controller.signal, headers: { Accept: 'image/svg+xml' } })
-  } finally {
-    clearTimeout(t)
+function escapeXml(value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }
+  return String(value).replace(/[&<>"']/g, char => entities[char])
+}
+
+function svgCard(title, summary, content, date) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title summary" font-family="system-ui, sans-serif">
+  <title id="title">${escapeXml(title)}</title>
+  <desc id="summary">${escapeXml(summary)}</desc>
+  <text x="16" y="28" font-size="17" font-weight="650" fill="#fdd70d">${escapeXml(title)}</text>
+  ${content}
+  <text x="16" y="179" font-size="11" fill="#a7adb8">GitHub public data · ${date}</text>
+</svg>
+`
+}
+
+function profileCard(profile, originalRepos, date) {
+  const originalStars = originalRepos.reduce((total, repo) => total + repo.stargazers_count, 0)
+  const metrics = [
+    ['Public repositories', profile.public_repos],
+    ['Followers', profile.followers],
+    ['Following', profile.following],
+    ['Stars on original repos', originalStars]
+  ]
+  const rows = metrics
+    .map(([label, count], index) => {
+      const y = 58 + index * 29
+      return `<text x="16" y="${y}" font-size="15" fill="#e5e7eb">${label}</text>
+  <text x="479" y="${y}" text-anchor="end" font-size="15" font-weight="650" fill="#f9fafb">${count}</text>`
+    })
+    .join('\n  ')
+  return svgCard(
+    `${USER} · Public profile`,
+    metrics.map(([label, count]) => `${label}: ${count}`).join('. '),
+    rows,
+    date
+  )
+}
+
+function languageCard(originalRepos, date) {
+  const counts = new Map()
+  for (const { language } of originalRepos) {
+    if (language) counts.set(language, (counts.get(language) ?? 0) + 1)
   }
+  const languages = [...counts]
+    .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
+    .slice(0, 6)
+  const colors = ['#818cf8', '#38bdf8', '#2dd4bf', '#fbbf24', '#fb7185', '#c084fc']
+  const maximum = languages[0]?.[1] ?? 1
+  const rows = languages
+    .map(([language, count], index) => {
+      const y = 55 + index * 20
+      return `<text x="16" y="${y}" font-size="13" fill="#e5e7eb">${escapeXml(language)}</text>
+  <rect x="135" y="${y - 10}" width="300" height="8" rx="3" fill="#282d37"/>
+  <rect x="135" y="${y - 10}" width="${Math.round((count / maximum) * 300)}" height="8" rx="3" fill="${colors[index]}"/>
+  <text x="479" y="${y}" text-anchor="end" font-size="13" fill="#f9fafb">${count}</text>`
+    })
+    .join('\n  ')
+  return svgCard(
+    'Primary language by original public repository',
+    languages.map(([language, count]) => `${language}: ${count}`).join('. '),
+    rows,
+    date
+  )
+}
+
+async function fetchPublic(url, accept) {
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(15000),
+    headers: { Accept: accept }
+  })
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  return response
+}
+
+async function githubJson(url) {
+  const response = await fetchPublic(url, 'application/vnd.github+json')
+  return response.json()
+}
+
+async function originalPublicRepositories() {
+  const originals = []
+  for (let page = 1; ; page++) {
+    const repos = await githubJson(`${PROFILE_URL}/repos?type=owner&per_page=100&page=${page}`)
+    if (!Array.isArray(repos)) throw new Error('Unexpected GitHub repositories response')
+    originals.push(...repos.filter(repo => !repo.fork))
+    if (repos.length < 100) return originals
+  }
+}
+
+async function refreshProfileCards() {
+  const [profile, repos] = await Promise.all([
+    githubJson(PROFILE_URL),
+    originalPublicRepositories()
+  ])
+  if (profile.login !== USER) throw new Error('Unexpected GitHub profile response')
+
+  const date = new Date().toISOString().slice(0, 10)
+  await Promise.all([
+    writeFile(join(OUT_DIR, 'stats.svg'), profileCard(profile, repos, date)),
+    writeFile(join(OUT_DIR, 'top-langs.svg'), languageCard(repos, date))
+  ])
+  console.log('✓ GitHub profile and language snapshots refreshed')
+}
+
+async function refreshStreakCard() {
+  const response = await fetchPublic(STREAK_URL, 'image/svg+xml')
+  const svg = await response.text()
+  if (!isValidSvg(svg)) throw new Error('Invalid streak SVG')
+  await writeFile(join(OUT_DIR, 'streak.svg'), sanitizeSvg(svg), 'utf8')
+  console.log('✓ Contribution streak snapshot refreshed')
 }
 
 async function main() {
   await mkdir(OUT_DIR, { recursive: true })
-  let ok = 0
-  let kept = 0
-
-  for (const { file, url } of SOURCES) {
-    const dest = join(OUT_DIR, file)
-    try {
-      const res = await fetchWithTimeout(url)
-      const text = res.ok ? await res.text() : ''
-      if (res.ok && isValidSvg(text)) {
-        await writeFile(dest, sanitizeSvg(text), 'utf8')
-        ok++
-        console.log(`  ✓ ${file} (${text.length} bytes)`)
-      } else if (await exists(dest)) {
-        kept++
-        console.log(
-          `  ~ ${file}: service returned ${res.status || 'invalid SVG'} — kept existing snapshot`
-        )
-      } else {
-        console.log(
-          `  ✖ ${file}: service unavailable and no existing snapshot — card will fall back`
-        )
-      }
-    } catch (err) {
-      if (await exists(dest)) {
-        kept++
-        console.log(`  ~ ${file}: fetch failed (${err.message}) — kept existing snapshot`)
-      } else {
-        console.log(`  ✖ ${file}: fetch failed (${err.message}) — no snapshot available`)
-      }
-    }
-  }
-
-  console.log(`GitHub stats snapshot: ${ok} fetched, ${kept} kept. Output: public/github/`)
+  await Promise.all([
+    refreshProfileCards().catch(async error => {
+      const haveSnapshots =
+        (await exists(join(OUT_DIR, 'stats.svg'))) && (await exists(join(OUT_DIR, 'top-langs.svg')))
+      console.warn(
+        `GitHub profile refresh failed (${error.message}).${haveSnapshots ? ' Kept existing snapshots.' : ''}`
+      )
+      if (!haveSnapshots) process.exitCode = 1
+    }),
+    refreshStreakCard().catch(async error => {
+      const haveSnapshot = await exists(join(OUT_DIR, 'streak.svg'))
+      console.warn(
+        `Streak refresh failed (${error.message}).${haveSnapshot ? ' Kept existing snapshot.' : ''}`
+      )
+      if (!haveSnapshot) process.exitCode = 1
+    })
+  ])
 }
 
 main()

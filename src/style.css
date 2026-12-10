@@ -1,3 +1,14 @@
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url('/fonts/pixelify-sans-v3-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,6 +16,7 @@
 }
 
 :root {
+  --header-height: 74px;
   /* Light design system (ansubkhan.com-style): warm off-white paper,
      near-black ink, vivid blue primary, pastel sticker accents. */
   --bg-primary: #ffffff;
@@ -14,13 +26,15 @@
   --bg-card-hover: #fef8e5;
   --text-primary: #141414;
   --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --text-muted: #555f70;
   --ink: #141414;
   --accent: #045df3;
   --accent-hover: #0348c9;
+  --accent-fill: var(--accent);
   --accent-glow: rgba(4, 93, 243, 0.35);
   --pink: #ffbedc;
   --orange: #b45309;
+  --orange-fill: #b45309;
   --yellow: #fdd70d;
   --cream: #fef8e5;
   --border: rgba(17, 24, 42, 0.15);
@@ -64,12 +78,13 @@
   --bg-card-hover: #1e222c;
   --text-primary: #f3f2ee;
   --text-secondary: #a7adb8;
-  --text-muted: #8a919e;
+  --text-muted: #a3adbc;
   --ink: #f3f2ee;
   --orange: #d97706;
   --glow-opacity: 0.3;
-  --accent: #2f7bff;
-  --accent-hover: #5b95ff;
+  --accent: #5b95ff;
+  --accent-hover: #80abff;
+  --accent-fill: #205bc7;
   --border: rgba(255, 255, 255, 0.14);
   --border-hover: rgba(255, 255, 255, 0.32);
   --glass-bg: #171a21;
@@ -86,6 +101,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,7 +138,7 @@ body {
   top: -100%;
   left: 50%;
   transform: translateX(-50%);
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: #ffffff;
   padding: 12px 24px;
   border-radius: 0 0 8px 8px;
@@ -172,12 +188,12 @@ button {
 }
 
 main {
-  padding-top: 73px;
+  padding-top: var(--header-height);
 }
 
-@media (max-width: 767px) {
-  main {
-    padding-top: 65px;
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 70px;
   }
 }
 
@@ -204,6 +220,51 @@ img {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 32px;
+}
+
+.page-intro {
+  padding-block: clamp(20px, 3.5vw, 48px) clamp(32px, 4vw, 60px);
+  background-color: var(--bg-secondary);
+}
+
+.page-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.page-home-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-title {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.page-subtitle {
+  max-width: 56ch;
+  margin-bottom: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.project-empty {
+  color: var(--text-secondary);
+  padding: 24px;
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--card-radius);
 }
 
 .section {
@@ -298,14 +359,14 @@ img {
 
 /* Hard pink offset shadow that collapses on press (ansubkhan.com .bk-btn) */
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   border: 2px solid var(--ink);
   box-shadow: -5px 4px 0 var(--pink);
 }
 
 .btn-primary:hover {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   transform: translate(-5px, 4px);
   box-shadow: 0 0 0 var(--pink);
@@ -349,6 +410,56 @@ img {
   background: var(--bg-card-hover);
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--shadow-hard);
+}
+
+/* Raised surfaces keep a visible edge on touch and under reduced motion. */
+.depth-card {
+  --depth-size: 7px;
+  --depth-offset: 4px;
+  --depth-edge: color-mix(in srgb, var(--depth-accent, var(--accent)) 56%, var(--bg-card));
+  --depth-outline: color-mix(in srgb, var(--depth-accent, var(--accent)) 25%, var(--shadow-hard));
+  --depth-detail: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--depth-accent, var(--accent)) 12%, transparent),
+    transparent 58%
+  );
+  background-image: var(--depth-detail);
+  box-shadow:
+    var(--depth-offset) var(--depth-size) 0 -1px var(--depth-edge),
+    var(--depth-offset) calc(var(--depth-size) + 1px) 0 var(--depth-outline),
+    0 calc(var(--depth-size) + 7px) 16px -9px var(--shadow-hard);
+}
+
+.depth-card--compact {
+  --depth-size: 4px;
+  --depth-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .depth-card:not(.depth-card--compact) {
+    --depth-size: 5px;
+    --depth-offset: 3px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .depth-card:hover {
+    translate: 0 -2px;
+  }
+
+  .depth-card.tilt-card:hover {
+    background-image:
+      radial-gradient(
+        320px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--depth-accent, var(--accent)) 17%, transparent),
+        transparent 72%
+      ),
+      var(--depth-detail);
+  }
+
+  a.depth-card:active {
+    translate: 0 2px;
+  }
 }
 
 .tag {

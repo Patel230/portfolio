@@ -9,9 +9,10 @@ export const projects = [
   },
   {
     title: 'Reflect',
+    release: 'v1.1.0',
     stars: 7,
     description:
-      'Model-agnostic AI coding agent for the terminal — reads code, edits files, runs tests and manages git. By GrayCodeAI.',
+      'Model-agnostic terminal coding agent from GrayCodeAI. Version 1.1 adds configurable plugin profiles and live service management.',
     tech: ['Go', 'AI Agents', 'MCP', 'CLI'],
     featured: true,
     link: 'https://github.com/GrayCodeAI/reflect',
@@ -20,12 +21,13 @@ export const projects = [
   },
   {
     title: 'GraphDone',
+    release: 'v0.4.4-alpha',
     thumb: '/images/gallery/graphdone/01-thumb.webp',
     galleryId: 'graphdone',
     stars: 2,
     description:
-      'One graph of work where people and AI agents collaborate as peers — open-source Core (React, GraphQL API, MCP server) hosted at graphdone.com.',
-    tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Neo4j', 'Cloudflare'],
+      'One graph of work where people and AI agents collaborate as peers — self-host the open-source React, GraphQL, and MCP core or use the Cloudflare-hosted app.',
+    tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'D1'],
     featured: true,
     link: 'https://graphdone.com/',
     icon: 'git-branch',
@@ -93,6 +95,7 @@ export const projects = [
   },
   {
     title: 'Relay',
+    release: 'v1.0.1',
     stars: 4,
     description:
       'Universal LLM provider runtime — one interface for every model: authentication, routing, streaming, retries, and caching. By GrayCodeAI.',
@@ -103,6 +106,7 @@ export const projects = [
   },
   {
     title: 'Trace',
+    release: 'v0.0.1',
     thumb: '/images/fresh/trace-thumb.webp',
     stars: 1,
     description:

@@ -121,7 +121,7 @@ export const posts = [
     tag: 'Layoff',
     date: '12 November 2025',
     dateISO: '2025-11-12',
-    color: '#f97316',
+    color: '#0f766e',
     title: 'The Morning Everything Stopped',
     body: `
       <p>It was a Tuesday.</p>

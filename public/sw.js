@@ -1,83 +1,57 @@
-// __APP_VERSION__ is replaced at build time so each deploy gets a fresh cache
-const CACHE_NAME = 'portfolio-__APP_VERSION__'
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/icons/favicon.svg',
-  '/lakshman.jpg'
-]
+const CACHE_PREFIX = 'portfolio-'
+const CACHE_NAME = CACHE_PREFIX + '__BUILD_ID__'
+const PRECACHE_URLS = '__PRECACHE_URLS__'
 
-// Install event - cache static assets. skipWaiting so a new deploy takes
-// over on the next navigation instead of lingering in "waiting" behind an
-// UpdatePrompt click (clients auto-reload once via controllerchange).
-self.addEventListener('install', (event) => {
+self.addEventListener('install', event => {
   event.waitUntil(
-    Promise.all([
-      caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)),
-      self.skipWaiting()
-    ])
+    (async () => {
+      const cache = await caches.open(CACHE_NAME)
+      await cache.addAll(PRECACHE_URLS.map(url => new Request(url, { cache: 'reload' })))
+      await self.skipWaiting()
+    })()
   )
 })
 
-// Activate event - clean up old caches
-self.addEventListener('activate', (event) => {
+self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
+    (async () => {
+      const names = await caches.keys()
+      await Promise.all(
+        names
+          .filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+          .map(name => caches.delete(name))
       )
-    }).then(() => self.clients.claim())
+      await self.clients.claim()
+    })()
   )
 })
 
-// Handle messages from clients
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting()
-  }
-})
+self.addEventListener('fetch', event => {
+  const { request } = event
+  if (request.method !== 'GET') return
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return
-  if (!event.request.url.startsWith(self.location.origin)) return
+  const url = new URL(request.url)
+  if (url.origin !== self.location.origin) return
 
-  const url = new URL(event.request.url)
-
-  // API responses must never be cached (the visit counter would go stale and
-  // double-count), and full-size gallery images would bloat Cache Storage.
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/images/gallery/')) {
-    return
-  }
-
-  // HTML navigations: network-first with offline fallback
-  if (event.request.mode === 'navigate') {
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          const cache = response.clone()
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, cache))
-          return response
-        })
-        .catch(() => caches.match('/index.html'))
+      (async () => {
+        try {
+          return await fetch(request, { cache: 'no-cache' })
+        } catch {
+          const cache = await caches.open(CACHE_NAME)
+          const path = url.pathname.replace(/\/$/, '') || '/'
+          return (await cache.match(path)) ?? (await cache.match('/')) ?? Response.error()
+        }
+      })()
     )
-    return
+  } else if (PRECACHE_URLS.includes(url.pathname)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE_NAME)
+        // These paths are fixed build files, independent of the request's Origin header.
+        return (await cache.match(url.pathname, { ignoreVary: true })) ?? fetch(request)
+      })()
+    )
   }
-
-  // Static assets: stale-while-revalidate
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const cache = response.clone()
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, cache))
-          }
-          return response
-        })
-        .catch(() => cached)
-      return cached || fetchPromise
-    })
-  )
 })

@@ -44,8 +44,7 @@ src/
 │   └── ui/             # UI primitives
 │       ├── ErrorBoundary.vue
 │       ├── LoadingSpinner.vue
-│       ├── ScrollToTop.vue
-│       └── UpdatePrompt.vue
+│       └── ScrollToTop.vue
 │
 ├── composables/        # Vue composables (shared logic)
 │   ├── useAnalytics.js

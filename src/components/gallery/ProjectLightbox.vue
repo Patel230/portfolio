@@ -10,8 +10,6 @@
         :aria-label="currentProject ? `${currentProject.name} gallery` : 'Project gallery'"
         tabindex="-1"
         @click.self="closeLightbox"
-        @touchstart.passive="onTouchStart"
-        @touchend.passive="onTouchEnd"
       >
         <button class="lightbox-close" aria-label="Close gallery" @click="closeLightbox">
           <LucideX />
@@ -42,7 +40,11 @@
               <LucideChevronLeft />
             </button>
 
-            <div class="carousel-viewport">
+            <div
+              class="carousel-viewport"
+              @touchstart.passive="onTouchStart"
+              @touchend.passive="onTouchEnd"
+            >
               <Transition name="carousel" mode="out-in">
                 <img
                   :key="carouselIndex"
@@ -65,15 +67,12 @@
             >
               <LucideChevronRight />
             </button>
-          </div>
-
-          <div class="carousel-footer" role="status" aria-live="polite" aria-atomic="true">
-            <span class="image-counter">
-              {{ carouselIndex + 1 }} / {{ currentProject.images.length }}
-            </span>
-            <p class="image-caption">
-              {{ currentProject.images[carouselIndex].caption }}
-            </p>
+            <div class="carousel-footer" role="status" aria-live="polite" aria-atomic="true">
+              <span class="image-counter">
+                {{ carouselIndex + 1 }} / {{ currentProject.images.length }}
+              </span>
+              <p class="image-caption">{{ currentProject.images[carouselIndex].caption }}</p>
+            </div>
           </div>
 
           <div ref="thumbnailStripRef" class="thumbnail-strip">
@@ -83,6 +82,7 @@
               :ref="el => setThumbnailRef(el, index)"
               :class="['thumbnail', { active: carouselIndex === index }]"
               :aria-label="`View image ${Number(index) + 1}: ${img.caption}`"
+              :aria-current="carouselIndex === index ? 'true' : undefined"
               @click="selectThumbnail(index)"
             >
               <img
@@ -101,15 +101,12 @@
 
 <script setup>
 import { useLightbox } from '@/composables/useLightbox.js'
-import { thumbSrc, mediumSrc } from '@/utils/galleryImages.js'
+import { carouselSrcset, thumbSrc } from '@/utils/galleryImages.js'
 import {
   X as LucideX,
   ChevronLeft as LucideChevronLeft,
   ChevronRight as LucideChevronRight
 } from 'lucide-vue-next'
-
-// Serve the ~900px derivative for narrower viewports, the 1600px full image otherwise.
-const carouselSrcset = src => `${mediumSrc(src)} 900w, ${src} 1600w`
 
 const props = defineProps({
   projects: {
@@ -143,14 +140,14 @@ defineExpose({ open: openLightbox })
   inset: 0;
   background: rgba(0, 0, 0, 0.95);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 9999;
   backdrop-filter: blur(20px);
 }
 
 .lightbox-close {
-  position: absolute;
+  position: fixed;
   top: 1.5rem;
   right: 1.5rem;
   padding: 0.875rem;
@@ -172,7 +169,8 @@ defineExpose({ open: openLightbox })
 .lightbox-content {
   width: 100%;
   max-width: 900px;
-  padding: 0 1rem;
+  margin: auto;
+  padding: 5rem 1rem 2rem;
 }
 
 .lightbox-header {
@@ -213,13 +211,29 @@ defineExpose({ open: openLightbox })
 }
 
 .image-carousel {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'previous image next'
+    '. caption .';
   align-items: center;
-  gap: 1rem;
+  gap: 12px 16px;
+}
+
+.carousel-prev {
+  grid-area: previous;
+}
+
+.carousel-next {
+  grid-area: next;
 }
 
 .carousel-nav {
-  padding: 0.875rem;
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 8px;
   background: #ffffff;
   border: 2px solid #11182a;
   border-radius: 6px;
@@ -239,8 +253,9 @@ defineExpose({ open: openLightbox })
 }
 
 .carousel-viewport {
-  flex: 1;
+  grid-area: image;
   aspect-ratio: 16/9;
+  touch-action: pan-y pinch-zoom;
   overflow: hidden;
   border-radius: 6px;
   background: #0f1115;
@@ -265,13 +280,13 @@ defineExpose({ open: openLightbox })
 }
 
 .carousel-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 1rem;
+  grid-area: caption;
+  min-width: 0;
+  text-align: center;
 }
 
 .image-counter {
+  display: block;
   font-size: 0.875rem;
   color: #a7adb8;
   margin-bottom: 0.25rem;
@@ -352,19 +367,36 @@ defineExpose({ open: openLightbox })
   }
 }
 
-/* Mobile Large (480px - 767px) */
-@media (max-width: 767px) and (min-width: 480px) {
-  .lightbox-content {
-    max-width: 100%;
-    padding: 0 0.5rem;
+@media (max-width: 767px) {
+  .lightbox-close {
+    min-width: 44px;
+    min-height: 44px;
   }
 
-  .lightbox-title {
-    font-size: 1.5rem;
+  .lightbox-content {
+    padding-inline: 12px;
+  }
+
+  .lightbox-header {
+    margin-bottom: 1rem;
   }
 
   .image-carousel {
-    padding: 0 0.5rem;
+    grid-template-areas:
+      'image image image'
+      'previous caption next';
+    gap: 10px;
+  }
+
+  .thumbnail-strip {
+    margin-top: 1rem;
+  }
+}
+
+/* Mobile Large (480px - 767px) */
+@media (max-width: 767px) and (min-width: 480px) {
+  .lightbox-title {
+    font-size: 1.5rem;
   }
 
   .thumbnail {
@@ -386,21 +418,12 @@ defineExpose({ open: openLightbox })
     padding: 0.5rem;
   }
 
-  .lightbox-content {
-    max-width: 100%;
-    padding: 0 0.5rem;
-  }
-
   .lightbox-title {
     font-size: 1.25rem;
   }
 
   .lightbox-description {
     font-size: 0.875rem;
-  }
-
-  .carousel-nav {
-    padding: 0.5rem;
   }
 
   .thumbnail {

@@ -16,33 +16,32 @@
 
       <TransitionGroup
         name="gallery-grid"
-        tag="div"
+        tag="ul"
         class="gallery-grid"
         role="list"
         :aria-label="`${featuredProjects.length} gallery projects`"
       >
-        <button
-          v-for="project in featuredProjects"
-          :key="project.id"
-          v-tilt="6"
-          class="gallery-item fade-in-up"
-          role="listitem"
-          data-reveal
-          :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
-          @click="lightbox?.open(project, $event.currentTarget)"
-        >
-          <span class="image-wrapper">
-            <img
-              :src="thumbSrc(project.thumbnail)"
-              :alt="`${project.name} project screenshot`"
-              loading="lazy"
-              decoding="async"
-              class="gallery-image"
-              @error="handleImageError"
-            />
-          </span>
-          <span class="gallery-name">{{ project.name }}</span>
-        </button>
+        <li v-for="project in featuredProjects" :key="project.id" class="fade-in-up" data-reveal>
+          <button
+            v-tilt="6"
+            class="gallery-item depth-card"
+            :style="{ '--depth-accent': project.color }"
+            :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
+            @click="lightbox?.open(project, $event.currentTarget)"
+          >
+            <span class="image-wrapper">
+              <img
+                :src="thumbSrc(project.thumbnail)"
+                :alt="`${project.name} project screenshot`"
+                loading="lazy"
+                decoding="async"
+                class="gallery-image"
+                @error="handleImageError"
+              />
+            </span>
+            <span class="gallery-name">{{ project.name }}</span>
+          </button>
+        </li>
       </TransitionGroup>
 
       <ProjectLightbox ref="lightbox" :projects="featuredProjects" />
@@ -119,6 +118,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 
 .gallery-grid {
   display: grid;
+  list-style: none;
   grid-template-columns: 1fr;
   gap: 36px 24px;
 }
@@ -138,9 +138,10 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .gallery-item {
   display: block;
   width: 100%;
-  padding: 0;
-  background: none;
-  border: none;
+  padding: 10px 10px 12px;
+  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -153,7 +154,6 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   border-radius: var(--card-radius);
   overflow: hidden;
   border: var(--card-border);
-  box-shadow: var(--card-shadow);
   background: var(--bg-tertiary);
 }
 
@@ -180,7 +180,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .gallery-item:hover .gallery-name {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .gallery-item:focus-visible {

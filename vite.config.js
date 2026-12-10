@@ -1,52 +1,115 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
-import { execSync } from 'child_process'
-import { existsSync, readFileSync, writeFileSync } from 'fs'
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { getPageMetadata, pageMetadata } from './src/data/pageMetadata.js'
 
 const now = new Date()
+const { version: appVersion } = JSON.parse(
+  readFileSync(new URL('./package.json', import.meta.url), 'utf-8')
+)
 
-// Auto-version: major.minor from package.json, patch = git commit count.
-// Falls back to the plain package.json version when git is unavailable
-// (e.g. a Docker build context without .git).
-let appVersion
-try {
-  const gitCount = execSync('git rev-list --count HEAD', { encoding: 'utf-8' }).trim()
-  const pkgVersion = JSON.parse(
-    execSync('git show HEAD:package.json', { encoding: 'utf-8' })
-  ).version
-  const [major, minor] = pkgVersion.split('.').slice(0, 2)
-  appVersion = `${major}.${minor}.${gitCount}`
-} catch {
-  appVersion = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf-8')).version
+const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+const escapeHtml = value => value.replace(/[&<>"']/g, char => htmlEntities[char])
+
+function renderMetadata(html, path) {
+  const { title, description, url, image, imageAlt } = getPageMetadata(path, pageMetadata[path])
+  const values = {
+    TITLE: title,
+    DESCRIPTION: description,
+    URL: url,
+    IMAGE: image,
+    IMAGE_ALT: imageAlt
+  }
+  return html.replace(/__PAGE_(TITLE|DESCRIPTION|URL|IMAGE|IMAGE_ALT)__/g, (_, field) =>
+    escapeHtml(values[field])
+  )
+}
+
+function publishStaticPages() {
+  let config
+
+  return {
+    name: 'portfolio-static-pages',
+    configResolved(resolvedConfig) {
+      config = resolvedConfig
+    },
+    transformIndexHtml(html, context) {
+      if (config.command === 'build') return html
+      const path = (context.originalUrl ?? '/').split('?')[0].replace(/\/$/, '') || '/'
+      return renderMetadata(html, Object.hasOwn(pageMetadata, path) ? path : '/')
+    },
+    writeBundle: {
+      order: 'post',
+      handler(output, bundle) {
+        const directory = resolve(config.root, output.dir ?? config.build.outDir)
+        const shell = readFileSync(resolve(directory, 'index.html'), 'utf-8')
+        const hash = createHash('sha256')
+        const precache = Object.keys(pageMetadata)
+
+        for (const path of Object.keys(pageMetadata)) {
+          const html = renderMetadata(shell, path)
+          const file = path === '/' ? 'index.html' : `${path.slice(1)}.html`
+          writeFileSync(resolve(directory, file), html)
+          hash.update(html)
+        }
+
+        for (const [file, entry] of Object.entries(bundle).sort(([a], [b]) => a.localeCompare(b))) {
+          if (entry.type === 'chunk') {
+            // Leave the optional WebGL renderer out of offline downloads.
+            if (entry.moduleIds.some(id => id.includes('/node_modules/three/'))) continue
+          } else if (!file.endsWith('.css')) {
+            continue
+          }
+          precache.push(`/${file}`)
+          hash.update(file)
+        }
+
+        for (const file of [
+          'theme-init.js',
+          'font-loader.js',
+          'icons/favicon.svg',
+          'lakshman.jpg'
+        ]) {
+          precache.push(`/${file}`)
+          hash.update(readFileSync(resolve(directory, file)))
+        }
+
+        const workerPath = resolve(directory, 'sw.js')
+        const worker = readFileSync(workerPath, 'utf-8')
+        const manifestPath = resolve(directory, 'manifest.json')
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'))
+
+        hash.update(worker)
+        hash.update(JSON.stringify(manifest))
+        const buildId = hash.digest('hex').slice(0, 16)
+        writeFileSync(
+          workerPath,
+          worker
+            .replace('__BUILD_ID__', buildId)
+            .replace("'__PRECACHE_URLS__'", JSON.stringify(precache))
+        )
+        writeFileSync(
+          manifestPath,
+          JSON.stringify({ ...manifest, version: appVersion }, null, 2) + '\n'
+        )
+      }
+    }
+  }
 }
 
 // Human date/time
-const timeFmt = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })
+const timeFmt = now.toLocaleTimeString('en-US', {
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true
+})
 const dateFmt = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 const buildLabel = `${dateFmt} ${timeFmt}`
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    {
-      name: 'version-injector',
-      enforce: 'pre',
-      transformIndexHtml(html) {
-        return html.replace(/__APP_VERSION__/g, appVersion)
-      },
-      // sw.js and manifest.json live in public/ and are copied verbatim, so
-      // their __APP_VERSION__ placeholders must be rewritten after the build.
-      closeBundle() {
-        for (const file of ['dist/sw.js', 'dist/manifest.json']) {
-          const path = resolve(import.meta.dirname, file)
-          if (existsSync(path)) {
-            writeFileSync(path, readFileSync(path, 'utf-8').replace(/__APP_VERSION__/g, appVersion))
-          }
-        }
-      }
-    }
-  ],
+  plugins: [vue(), publishStaticPages()],
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),
     __BUILD_DATE__: JSON.stringify(buildLabel)
@@ -60,9 +123,6 @@ export default defineConfig({
     port: 3686,
     host: true,
     open: false
-  },
-  optimizeDeps: {
-    include: ['url']
   },
   build: {
     target: 'esnext',

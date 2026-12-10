@@ -1,16 +1,16 @@
 <template>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <div id="app">
-    <SiteBackground />
+    <SiteBackground v-if="showBackground" />
     <CursorTrail />
     <NavBar />
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" ref="mainContent" tabindex="-1">
       <ErrorBoundary>
         <router-view v-slot="{ Component }">
           <template v-if="Component">
             <Suspense>
               <template #default>
-                <transition name="page" mode="out-in">
+                <transition name="page" mode="out-in" @after-enter="focusMainContent">
                   <component :is="Component" :key="$route.path" />
                 </transition>
               </template>
@@ -24,22 +24,66 @@
     </main>
     <FooterSection />
     <ScrollToTop />
-    <UpdatePrompt />
     <div ref="cursorGlowRef" class="cursor-glow" aria-hidden="true" />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { defineAsyncComponent, ref, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { NavBar } from './layout'
 import { FooterSection } from './sections'
 import LoadingSpinner from './components/ui/LoadingSpinner.vue'
 import ErrorBoundary from './components/ui/ErrorBoundary.vue'
 import ScrollToTop from './components/ui/ScrollToTop.vue'
-import UpdatePrompt from './components/ui/UpdatePrompt.vue'
-import SiteBackground from './components/three/SiteBackground.vue'
 import CursorTrail from './components/CursorTrail.vue'
 import { useScrollReveal } from './composables/useScrollReveal.js'
+
+const SiteBackground = defineAsyncComponent(() => import('./components/three/SiteBackground.vue'))
+const route = useRoute()
+const mainContent = ref(/** @type {HTMLElement | null} */ (null))
+
+function focusMainContent() {
+  const main = mainContent.value
+  if (main && !main.contains(document.activeElement)) main.focus({ preventScroll: true })
+}
+
+const showBackground = ref(false)
+let stopBackgroundWatch
+let cancelBackgroundLoad
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+function scheduleBackground() {
+  cancelBackgroundLoad?.()
+  if (route.name !== 'Home' || motionPreference.matches) {
+    showBackground.value = false
+    return
+  }
+  if (showBackground.value) return
+
+  const show = () => {
+    showBackground.value = true
+    cancelBackgroundLoad = undefined
+  }
+  if ('requestIdleCallback' in window) {
+    const task = window.requestIdleCallback(show, { timeout: 2000 })
+    cancelBackgroundLoad = () => window.cancelIdleCallback(task)
+  } else {
+    const task = setTimeout(show, 750)
+    cancelBackgroundLoad = () => clearTimeout(task)
+  }
+}
+
+onMounted(() => {
+  stopBackgroundWatch = watch(() => route.name, scheduleBackground, { immediate: true })
+  motionPreference.addEventListener('change', scheduleBackground)
+})
+
+onUnmounted(() => {
+  stopBackgroundWatch?.()
+  cancelBackgroundLoad?.()
+  motionPreference.removeEventListener('change', scheduleBackground)
+})
 
 useScrollReveal('[data-reveal]')
 

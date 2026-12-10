@@ -2,16 +2,14 @@
 
 This document explains how to deploy the portfolio to various platforms.
 
-> Production (`lakshmanp.com`) is served from **Cloudflare Pages**:
-> `public/_headers`, `public/_redirects`, and the visitor-counter
-> Page Function (`functions/api/visit.js`) are Cloudflare-format and only
-> work there. Vercel (`vercel.json`) and Docker (`nginx.conf`) are
-> supported alternatives — the visitor counter does not run on them.
+> Production (`lakshmanp.com`) is served from **Cloudflare Pages**. The
+> portfolio builds as a static site with route-specific metadata. Vercel
+> (`vercel.json`) and Docker (`nginx.conf`) also serve those pages.
 
 ## Vercel (Alternative)
 
 Vercel deployment is supported via `vercel.json` (security headers +
-SPA rewrites mirroring `public/_headers`).
+SPA fallback and extensionless HTML routes).
 
 ### Automatic Deployment (Git Integration)
 

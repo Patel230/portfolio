@@ -89,19 +89,11 @@
         <p class="hero-stats-line">
           <strong>3+</strong> years experience <span aria-hidden="true">·</span>
           <strong>30+</strong> projects shipped <span aria-hidden="true">·</span>
-          <strong>13K+</strong> GitHub contributions
+          <strong>17K+</strong> GitHub contributions in 2026
         </p>
       </div>
 
-      <div
-        class="hero-scene fade-in-up"
-        data-reveal
-        @mousemove="onSceneMove"
-        @mouseleave="onSceneLeave"
-        @mouseenter="stopSlideTimer"
-        @focusin="stopSlideTimer"
-        @focusout="startSlideTimer"
-      >
+      <div class="hero-scene fade-in-up" data-reveal>
         <div class="scene-grid" aria-hidden="true"></div>
         <svg
           class="scene-graph"
@@ -134,8 +126,8 @@
           <circle cx="700" cy="150" r="12" class="gn-pulse" style="animation-delay: 1.6s" />
         </svg>
 
-        <div ref="sceneCardRef" class="raft-panel" aria-hidden="true">
-          <svg class="raft-deco deco-tl" viewBox="0 0 48 48" focusable="false">
+        <div class="raft-panel">
+          <svg aria-hidden="true" class="raft-deco deco-tl" viewBox="0 0 48 48" focusable="false">
             <polygon
               points="24,3 43,24 24,45 5,24"
               fill="#38bdf8"
@@ -153,43 +145,62 @@
             <rect x="10" y="10" width="7" height="7" fill="#bae6fd" />
           </svg>
           <div class="raft-head">
-            <span class="raft-hash">#</span>
-            <span class="raft-channel">building</span>
-            <span class="raft-window"><i class="on"></i><i></i><i></i></span>
-            <span class="raft-members"
-              ><LucideUsers :size="15" aria-hidden="true" />{{ visitorCount ?? '—' }}</span
-            >
+            <span class="raft-hash" aria-hidden="true">#</span>
+            <span class="raft-channel">Featured work</span>
+            <div class="raft-window" role="group" aria-label="Select featured projects">
+              <button
+                v-for="(group, index) in MESSAGE_SETS"
+                :key="group[0].name"
+                type="button"
+                :aria-label="groupLabel(group)"
+                :aria-pressed="slideSet === index"
+                aria-controls="hero-projects"
+                @click="selectProjectSet(index)"
+              />
+            </div>
           </div>
-          <div :key="slideSet" class="raft-body">
-            <div v-for="msg in currentMessages" :key="msg.name" class="raft-msg">
-              <span class="raft-avatar" :class="msg.avatarClass"
-                ><svg viewBox="0 0 24 24" focusable="false">
-                  <rect
-                    x="4"
-                    y="7"
-                    width="16"
-                    height="12"
-                    rx="3"
-                    fill="#ffffff"
-                    stroke="#11182a"
-                    stroke-width="1.6"
-                  />
-                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
-                  <circle cx="10" cy="12.5" r="1.4" :fill="msg.eye" />
-                  <circle cx="14" cy="12.5" r="1.4" :fill="msg.eye" />
-                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
-                  <circle cx="12" cy="3" r="2" :fill="msg.ball" /></svg
-              ></span>
-              <div>
-                <p class="raft-meta">
-                  <strong>{{ msg.name }}</strong
-                  ><time>{{ msg.time }}</time>
-                </p>
-                <p class="raft-msgtext">{{ msg.text }}</p>
+          <div id="hero-projects" class="raft-body" aria-live="polite" aria-atomic="true">
+            <div
+              :key="slideSet"
+              class="raft-messages"
+              :class="{ 'is-switching': slideDirection !== 0 }"
+              :style="{ '--project-enter-x': `${slideDirection * 16}px` }"
+            >
+              <div
+                v-for="(msg, index) in currentMessages"
+                :key="msg.name"
+                class="raft-msg"
+                :style="{ '--project-delay': `${index * 55}ms` }"
+              >
+                <span class="raft-avatar" :class="msg.avatarClass" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" focusable="false">
+                    <rect
+                      x="4"
+                      y="7"
+                      width="16"
+                      height="12"
+                      rx="3"
+                      fill="#ffffff"
+                      stroke="#11182a"
+                      stroke-width="1.6"
+                    />
+                    <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
+                    <circle cx="10" cy="12.5" r="1.4" :fill="msg.eye" />
+                    <circle cx="14" cy="12.5" r="1.4" :fill="msg.eye" />
+                    <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
+                    <circle cx="12" cy="3" r="2" :fill="msg.ball" /></svg
+                ></span>
+                <div>
+                  <p class="raft-meta">
+                    <strong>{{ msg.name }}</strong
+                    ><time>{{ msg.time }}</time>
+                  </p>
+                  <p class="raft-msgtext">{{ msg.text }}</p>
+                </div>
               </div>
             </div>
           </div>
-          <svg class="raft-deco deco-bl" viewBox="0 0 48 48" focusable="false">
+          <svg aria-hidden="true" class="raft-deco deco-bl" viewBox="0 0 48 48" focusable="false">
             <rect x="22" y="2" width="4" height="8" fill="#11182a" />
             <circle cx="24" cy="4" r="4" fill="#8b5cf6" stroke="#11182a" stroke-width="2" />
             <rect
@@ -216,7 +227,7 @@
               stroke-width="2.5"
             />
           </svg>
-          <svg class="raft-deco deco-br" viewBox="0 0 48 48" focusable="false">
+          <svg aria-hidden="true" class="raft-deco deco-br" viewBox="0 0 48 48" focusable="false">
             <rect
               x="10"
               y="8"
@@ -249,17 +260,10 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import { ArrowDown as LucideArrowDown, Users as LucideUsers } from 'lucide-vue-next'
+import { ref, computed } from 'vue'
+import { ArrowDown as LucideArrowDown } from 'lucide-vue-next'
 import { Icon } from '@/components'
-import { prefersReducedMotion } from '@/utils/motion.js'
-import { fetchVisitorCount } from '@/utils/visitorCount.js'
 
-const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
-
-// Panel messages slide-change every 10s between two sets (paused on
-// hover/focus, hidden tab, or reduced motion). Pill shows the live
-// visitor count from /api/visit (shared fetch, no double-count).
 const MESSAGE_SETS = [
   [
     {
@@ -285,7 +289,9 @@ const MESSAGE_SETS = [
       avatarClass: 'av-cyan',
       eye: '#f472b6',
       ball: '#06b6d4'
-    },
+    }
+  ],
+  [
     {
       name: 'Vaultly',
       time: '10:33 AM',
@@ -293,9 +299,7 @@ const MESSAGE_SETS = [
       avatarClass: 'av-yellow',
       eye: '#fdd70d',
       ball: '#e17e1b'
-    }
-  ],
-  [
+    },
     {
       name: 'Trace',
       time: '10:34 AM',
@@ -311,9 +315,11 @@ const MESSAGE_SETS = [
       avatarClass: 'av-pink',
       eye: '#f472b6',
       ball: '#ec4899'
-    },
+    }
+  ],
+  [
     {
-      name: 'GATEAndTech',
+      name: 'GATE 2027',
       time: '10:35 AM',
       text: 'Daily practice. 54 full tests.',
       avatarClass: 'av-yellow',
@@ -327,63 +333,29 @@ const MESSAGE_SETS = [
       avatarClass: 'av-violet',
       eye: '#c4b5fd',
       ball: '#8b5cf6'
+    },
+    {
+      name: 'Tracker',
+      time: '10:36 AM',
+      text: 'Organize job applications, interviews, and reminders.',
+      avatarClass: 'av-cyan',
+      eye: '#67e8f9',
+      ball: '#06b6d4'
     }
   ]
 ]
 const slideSet = ref(0)
+const slideDirection = ref(0)
 const currentMessages = computed(() => MESSAGE_SETS[slideSet.value])
-const visitorCount = ref(/** @type {string | null} */ (null))
 
-let slideTimer = null
+function selectProjectSet(index) {
+  if (index === slideSet.value) return
 
-function stopSlideTimer() {
-  if (slideTimer) {
-    clearInterval(slideTimer)
-    slideTimer = null
-  }
+  slideDirection.value = Math.sign(index - slideSet.value)
+  slideSet.value = index
 }
 
-function startSlideTimer() {
-  stopSlideTimer()
-  if (prefersReducedMotion()) return
-  slideTimer = setInterval(() => {
-    if (!document.hidden) slideSet.value = (slideSet.value + 1) % MESSAGE_SETS.length
-  }, 10000)
-}
-
-function onSlideVisibility() {
-  if (document.hidden) stopSlideTimer()
-  else startSlideTimer()
-}
-
-onMounted(() => {
-  startSlideTimer()
-  document.addEventListener('visibilitychange', onSlideVisibility)
-  fetchVisitorCount().then(count => {
-    visitorCount.value = count
-  })
-})
-
-onBeforeUnmount(() => {
-  stopSlideTimer()
-  document.removeEventListener('visibilitychange', onSlideVisibility)
-})
-const finePointer =
-  typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
-
-// Subtle 3D tilt of the panel as the pointer crosses the scene.
-function onSceneMove(e) {
-  if (!finePointer || prefersReducedMotion() || !sceneCardRef.value) return
-  const rect = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect()
-  const px = (e.clientX - rect.left) / rect.width - 0.5
-  const py = (e.clientY - rect.top) / rect.height - 0.5
-  sceneCardRef.value.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg)`
-}
-
-function onSceneLeave() {
-  if (sceneCardRef.value) sceneCardRef.value.style.transform = ''
-  startSlideTimer()
-}
+const groupLabel = group => 'Show ' + group.map(project => project.name).join(', ')
 </script>
 
 <style scoped>
@@ -430,7 +402,7 @@ function onSceneLeave() {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--orange);
+  background: var(--orange-fill);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -544,7 +516,7 @@ function onSceneLeave() {
 }
 
 .chip-blue {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
 }
 
@@ -559,7 +531,7 @@ function onSceneLeave() {
 }
 
 .chip-orange {
-  background: var(--orange);
+  background: var(--orange-fill);
   color: #ffffff;
 }
 
@@ -583,7 +555,7 @@ function onSceneLeave() {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #6b7280;
+  color: var(--text-secondary);
   padding: 6px 2px;
 }
 
@@ -755,7 +727,6 @@ function onSceneLeave() {
   border: var(--card-border);
   border-radius: 6px;
   box-shadow: 10px 10px 0 var(--shadow-hard);
-  will-change: transform;
 }
 
 .raft-head {
@@ -790,37 +761,55 @@ function onSceneLeave() {
 .raft-window {
   margin-left: auto;
   display: flex;
-  gap: 6px;
   align-items: center;
 }
 
-.raft-window i {
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid var(--ink);
-  display: block;
+.raft-window button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  color: var(--ink);
+  background: transparent;
 }
 
-.raft-window i.on {
-  background: var(--ink);
+.raft-window button::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
 }
 
-.raft-members {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 2px solid var(--ink);
-  padding: 4px 10px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-primary);
-  background: var(--bg-card);
-  box-shadow: 3px 3px 0 var(--shadow-hard);
+.raft-window button:hover {
+  color: var(--accent);
+}
+
+.raft-window button[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+.raft-window button[aria-pressed='true']::before {
+  background: currentColor;
+  transform: scale(1.18);
+}
+
+.raft-window button:focus-visible {
+  outline-offset: 0;
+}
+
+@media (pointer: coarse) {
+  .raft-window button {
+    width: 40px;
+    height: 44px;
+  }
 }
 
 .raft-body {
-  animation: raftIn 0.45s var(--ease-spring);
   padding: 22px 24px 26px;
+  overflow: hidden;
+}
+
+.raft-messages {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -833,14 +822,35 @@ function onSceneLeave() {
   text-align: left;
 }
 
-@keyframes raftIn {
+@media (prefers-reduced-motion: no-preference) {
+  .raft-window button {
+    transition: color 160ms ease;
+  }
+
+  .raft-window button::before {
+    transition:
+      background-color 160ms ease,
+      transform 260ms var(--ease-spring);
+  }
+
+  .raft-window button:active::before {
+    transform: scale(0.8);
+  }
+
+  .raft-messages.is-switching .raft-msg {
+    animation: project-in 320ms var(--ease-out-expo) var(--project-delay) backwards;
+  }
+}
+
+@keyframes project-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(var(--project-enter-x));
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
@@ -932,6 +942,9 @@ function onSceneLeave() {
 @media (max-width: 767px) {
   .raft-body {
     padding: 16px 16px 20px;
+  }
+
+  .raft-messages {
     gap: 16px;
   }
 
@@ -939,8 +952,13 @@ function onSceneLeave() {
     font-size: 15px;
   }
 
+  .raft-head {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
   .raft-channel {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .deco-tl {

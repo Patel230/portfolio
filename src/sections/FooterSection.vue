@@ -27,30 +27,14 @@
             >Opencode</a
           >
         </p>
-        <p v-if="visitorCount !== null" class="footer-visitors" aria-live="polite">
-          <span class="eye-icon" aria-hidden="true">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11-8-11-8z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </span>
-          {{ visitorCount }} visitors
-        </p>
         <p class="footer-version">v{{ APP_VERSION }} · built {{ BUILD_DATE }}</p>
       </div>
 
       <nav class="footer-links-col" aria-label="Site">
         <h3 class="footer-col-title">Site</h3>
-        <a href="#projects">Projects</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#about">About</a>
+        <router-link to="/#projects">Projects</router-link>
+        <router-link to="/#gallery">Gallery</router-link>
+        <router-link to="/#about">About</router-link>
         <router-link to="/creations">Creations</router-link>
         <router-link to="/blog">Journey</router-link>
       </nav>
@@ -125,16 +109,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
 import { APP_VERSION, BUILD_DATE } from '@/version.js'
-import { fetchVisitorCount } from '@/utils/visitorCount.js'
 
 const currentYear = new Date().getFullYear()
-const visitorCount = ref(/** @type {string | null} */ (null))
-
-onMounted(async () => {
-  visitorCount.value = await fetchVisitorCount()
-})
 </script>
 
 <style scoped>
@@ -148,17 +125,25 @@ onMounted(async () => {
 }
 
 .footer-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding-bottom: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 20px;
+  padding-bottom: 48px;
+}
+
+.footer-brandcol {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 768px) {
   .footer-grid {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding-bottom: 56px;
+  }
+
+  .footer-brandcol {
+    grid-column: auto;
   }
 }
 
@@ -215,33 +200,10 @@ onMounted(async () => {
   text-underline-offset: 3px;
 }
 
-.footer-visitors {
-  margin-top: 10px;
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  background: var(--bg-card);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--shadow-hard);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.eye-icon {
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.7;
-}
-
 .footer-version {
   margin-top: 4px;
   font-size: 12px;
   color: var(--text-muted);
-  opacity: 0.8;
 }
 
 .footer-links-col {

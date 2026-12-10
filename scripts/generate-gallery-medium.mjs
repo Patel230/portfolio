@@ -25,7 +25,7 @@ async function* walk(dir) {
 let generated = 0
 
 for await (const file of walk(galleryDir)) {
-  if (!file.endsWith('.webp') || file.endsWith('-thumb.webp')) continue
+  if (!file.endsWith('.webp') || /-(thumb|900)\.webp$/.test(file)) continue
   const medium = file.replace(/\.webp$/, '-900.webp')
   try {
     await access(medium)

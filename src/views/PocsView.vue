@@ -1,14 +1,23 @@
 <template>
   <div class="pocs">
-    <section class="pocs-hero">
+    <section class="page-intro">
       <div class="container">
-        <router-link to="/" class="back-link"> ← Back </router-link>
-        <h1 class="pocs-title">Projects & Creations</h1>
-        <p class="pocs-subtitle">Open source projects and proof-of-concept implementations.</p>
+        <router-link to="/" class="page-home-link"
+          ><span aria-hidden="true">←</span> Home</router-link
+        >
+        <h1 class="page-title">Projects & Creations</h1>
+        <p class="page-subtitle">Open source projects and proof-of-concept implementations.</p>
       </div>
     </section>
     <section class="section pocs-grid-section">
       <div class="container">
+        <ProjectSearch
+          id="creations-search"
+          v-model="query"
+          label="Search creations"
+          results-id="creations-results"
+          :count="filteredPocs.length"
+        />
         <!-- Toggle-button group, not ARIA tabs: no tabpanel/arrow-key semantics needed -->
         <div class="filter-tabs" role="group" aria-label="Filter projects by status">
           <button
@@ -33,46 +42,34 @@
             In Development <span class="filter-count">{{ devCount }}</span>
           </button>
         </div>
-        <TransitionGroup
-          name="list"
-          tag="div"
-          class="pocs-grid"
-          role="list"
-          :aria-label="`${filteredPocs.length} projects`"
-        >
+        <p v-if="!filteredPocs.length" class="project-empty">
+          No projects match. Try a different search or status.
+        </p>
+        <div id="creations-results" class="pocs-grid" role="list" aria-label="Creations">
           <article
             v-for="poc in filteredPocs"
             :key="poc.name"
             v-tilt="7"
-            class="poc-card"
+            class="poc-card depth-card"
             role="listitem"
             :style="{ '--poc-color': poc.color }"
           >
             <div class="poc-header">
-              <div
-                class="poc-icon"
-                aria-hidden="true"
-                :style="{ backgroundColor: poc.color, color: '#ffffff' }"
-              >
+              <div class="poc-icon" aria-hidden="true">
                 <Icon :name="poc.icon" :size="20" />
               </div>
             </div>
             <span class="poc-status" :class="poc.status === 'Live' ? 'status-live' : 'status-dev'">
               {{ poc.status }}
             </span>
-            <h3 class="poc-name">
+            <h2 class="poc-name">
               {{ poc.name }}
-            </h3>
+            </h2>
             <p class="poc-description">
               {{ poc.description }}
             </p>
             <div class="poc-tags">
-              <span
-                v-for="tech in poc.tech"
-                :key="tech"
-                class="tag"
-                :style="{ '--tag-hover-color': poc.color }"
-              >
+              <span v-for="tech in poc.tech" :key="tech" class="tag">
                 {{ tech }}
               </span>
             </div>
@@ -82,6 +79,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="poc-link"
+              :aria-label="`View project: ${poc.name}`"
             >
               View Project
               <svg
@@ -97,7 +95,7 @@
               </svg>
             </a>
           </article>
-        </TransitionGroup>
+        </div>
       </div>
     </section>
   </div>
@@ -107,60 +105,29 @@
 import { ref, computed } from 'vue'
 import { pocs } from '@/data/pocs.js'
 import Icon from '@/components/Icon.vue'
+import ProjectSearch from '@/components/ui/ProjectSearch.vue'
+import { filterProjects } from '@/utils/projectSearch.js'
 
 const activeFilter = ref('all')
+const query = ref('')
 const liveCount = computed(() => pocs.filter(p => p.status === 'Live').length)
 const devCount = computed(() => pocs.filter(p => p.status === 'In Development').length)
 
 const filteredPocs = computed(() => {
-  if (activeFilter.value === 'live') return pocs.filter(p => p.status === 'Live')
-  if (activeFilter.value === 'dev') return pocs.filter(p => p.status === 'In Development')
-  return pocs
+  const status = { live: 'Live', dev: 'In Development' }[activeFilter.value]
+  const projects = status ? pocs.filter(project => project.status === status) : pocs
+  return filterProjects(projects, query.value)
 })
 </script>
 
 <style scoped>
 .pocs {
   min-height: 100vh;
-  padding-top: 70px;
-}
-
-.pocs-hero {
-  padding: 50px 0 60px;
-  background-color: var(--bg-secondary);
-}
-
-.back-link {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-  display: inline-block;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.back-link:hover {
-  color: var(--accent);
-  transform: translateX(-4px);
-}
-
-.pocs-title {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.pocs-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin-bottom: 0;
 }
 
 .pocs-grid-section {
   background-color: transparent;
-  padding: 72px 0 88px;
+  padding: 40px 0 72px;
 }
 
 .filter-tabs {
@@ -194,7 +161,7 @@ const filteredPocs = computed(() => {
 }
 
 .filter-btn.active {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #ffffff;
   box-shadow: 0 0 0 var(--shadow-hard);
   transform: translate(2px, 2px);
@@ -214,7 +181,7 @@ const filteredPocs = computed(() => {
 }
 
 .filter-btn.active .filter-count {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.18);
   color: #ffffff;
 }
 
@@ -226,11 +193,12 @@ const filteredPocs = computed(() => {
 }
 
 .poc-card {
+  --depth-accent: var(--poc-color);
+  position: relative;
   padding: 24px;
   background-color: color-mix(in srgb, var(--poc-color) 12%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   display: flex;
   flex-direction: column;
@@ -253,7 +221,6 @@ const filteredPocs = computed(() => {
 .poc-card:hover {
   border-color: color-mix(in srgb, var(--poc-color) 40%, transparent);
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .poc-card:hover::after {
@@ -274,6 +241,8 @@ const filteredPocs = computed(() => {
 }
 
 .poc-icon {
+  background-color: color-mix(in srgb, var(--poc-color) 24%, var(--bg-card));
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -288,10 +257,6 @@ const filteredPocs = computed(() => {
 
 .poc-card:hover .poc-icon {
   transform: scale(1.08) rotate(4deg);
-}
-
-.poc-card {
-  position: relative;
 }
 
 .poc-name {
@@ -320,12 +285,12 @@ const filteredPocs = computed(() => {
 
 .status-live {
   background-color: rgba(34, 197, 94, 0.2);
-  color: #22c55e;
+  color: var(--text-primary);
 }
 
 .status-dev {
   background-color: rgba(251, 191, 36, 0.2);
-  color: #fbbf24;
+  color: var(--text-primary);
 }
 
 .poc-description {
@@ -355,7 +320,7 @@ const filteredPocs = computed(() => {
 }
 
 .poc-tags .tag:hover {
-  color: var(--tag-hover-color);
+  color: var(--text-primary);
   background-color: var(--bg-card-hover);
   box-shadow: 2px 2px 0 var(--shadow-hard);
 }
@@ -366,17 +331,13 @@ const filteredPocs = computed(() => {
   gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 70%, var(--text-primary));
   width: fit-content;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .poc-link:hover {
   color: var(--accent-hover);
-}
-
-.poc-link:hover {
-  opacity: 0.8;
   text-decoration: underline;
 }
 
@@ -387,23 +348,6 @@ const filteredPocs = computed(() => {
 }
 
 /* TransitionGroup animations */
-.list-move,
-.list-enter-active,
-.list-leave-active {
-  transition: all 0.3s ease;
-}
-
-.list-enter-from,
-.list-leave-to {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.list-leave-active {
-  position: absolute;
-  width: 100%;
-}
-
 /* Tablet (768px - 1023px) */
 @media (max-width: 1023px) and (min-width: 768px) {
   .pocs-grid {
@@ -417,18 +361,6 @@ const filteredPocs = computed(() => {
 
 /* Mobile Large (480px - 767px) */
 @media (max-width: 767px) and (min-width: 480px) {
-  .pocs-hero {
-    padding: 40px 0 50px;
-  }
-
-  .pocs-title {
-    font-size: 1.5rem;
-  }
-
-  .pocs-subtitle {
-    font-size: 0.9rem;
-  }
-
   .pocs-grid {
     grid-template-columns: 1fr;
   }
@@ -442,31 +374,14 @@ const filteredPocs = computed(() => {
   }
 
   .poc-description {
-    font-size: 0.8rem;
+    font-size: 0.875rem;
   }
 }
 
 /* Mobile Small (< 480px) */
 @media (max-width: 479px) {
-  .pocs-hero {
-    padding: 30px 0 40px;
-  }
-
-  .back-link {
-    font-size: 0.8rem;
-    margin-bottom: 16px;
-  }
-
-  .pocs-title {
-    font-size: 1.25rem;
-  }
-
-  .pocs-subtitle {
-    font-size: 0.85rem;
-  }
-
   .pocs-grid-section {
-    padding: 50px 0;
+    padding: 32px 0 50px;
   }
 
   .pocs-grid {
@@ -488,7 +403,7 @@ const filteredPocs = computed(() => {
   }
 
   .poc-description {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .poc-tags .tag {
@@ -503,10 +418,7 @@ const filteredPocs = computed(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .poc-card,
-  .list-move,
-  .list-enter-active,
-  .list-leave-active {
+  .poc-card {
     transition: none;
   }
 
@@ -515,12 +427,6 @@ const filteredPocs = computed(() => {
   }
 
   .poc-card:hover .poc-icon {
-    transform: none;
-  }
-
-  .list-enter-from,
-  .list-leave-to {
-    opacity: 1;
     transform: none;
   }
 }

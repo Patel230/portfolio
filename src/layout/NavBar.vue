@@ -41,7 +41,13 @@
       </button>
 
       <!-- Navigation Links (desktop bar + mobile full-screen) -->
-      <div id="nav-menu" ref="menuRef" class="nav-links" :class="{ 'is-open': isMenuOpen }">
+      <div
+        id="nav-menu"
+        ref="menuRef"
+        tabindex="-1"
+        class="nav-links"
+        :class="{ 'is-open': isMenuOpen }"
+      >
         <router-link
           to="/"
           class="nav-link"
@@ -59,13 +65,13 @@
           :key="group.label"
           class="nav-group"
           @mouseenter="openGroup(group.label)"
-          @mouseleave="leaveGroup(group.label)"
+          @mouseleave="leaveGroup(group.label, $event)"
+          @focusout="handleGroupFocusOut(group.label, $event)"
         >
           <button
             class="nav-link nav-group-trigger"
             :class="{ active: groupActive(group.label), 'is-open': openGroups[group.label] }"
-            :aria-expanded="openGroups[group.label]"
-            :aria-haspopup="true"
+            :aria-expanded="Boolean(openGroups[group.label])"
             @click="toggleGroup(group.label, $event)"
           >
             {{ group.label }}
@@ -76,8 +82,7 @@
               :is="item.type === 'route' ? RouterLink : 'a'"
               v-for="item in group.items"
               :key="item.label"
-              :to="item.type === 'route' ? item.to : undefined"
-              :href="item.type === 'section' ? sectionHref(item.id) : undefined"
+              v-bind="item.type === 'route' ? { to: item.to } : { href: sectionHref(item.id) }"
               class="dropdown-link"
               :class="{ active: itemActive(item) }"
               :aria-current="
@@ -143,7 +148,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { ChevronDown, Moon, Sun } from 'lucide-vue-next'
 import { useFocusTrap } from '@/composables/useFocusTrap.js'
@@ -243,19 +248,26 @@ const closeAllGroups = () => {
   for (const key of Object.keys(openGroups)) openGroups[key] = false
 }
 
-const finePointer =
-  typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
+const desktopNav = window.matchMedia('(min-width: 1024px)')
+const finePointer = window.matchMedia('(pointer: fine)')
+const useHover = () => desktopNav.matches && finePointer.matches
 
 // Desktop: hover opens/closes (click keeps it open); keyboard/touch
 // (click detail === 0 or coarse pointer) toggles as before.
 const openGroup = label => {
-  if (finePointer) openGroups[label] = true
+  if (useHover()) openGroups[label] = true
 }
-const leaveGroup = label => {
-  if (finePointer) openGroups[label] = false
+const leaveGroup = (label, event) => {
+  const dropdown = event.currentTarget.querySelector('.dropdown')
+  if (useHover() && !dropdown?.contains(document.activeElement)) openGroups[label] = false
+}
+const handleGroupFocusOut = (label, event) => {
+  if (!isMenuOpen.value && !event.currentTarget.contains(event.relatedTarget)) {
+    openGroups[label] = false
+  }
 }
 const toggleGroup = (label, event) => {
-  if (finePointer && event && event.detail > 0) {
+  if (useHover() && event && event.detail > 0) {
     openGroups[label] = true
     return
   }
@@ -362,6 +374,8 @@ const handleEscape = event => {
     closeMenu()
     menuButtonRef.value?.focus()
   } else {
+    const dropdown = event.target instanceof Element && event.target.closest('.dropdown.open')
+    if (dropdown) dropdown.parentElement?.querySelector('.nav-group-trigger')?.focus()
     closeAllGroups()
   }
 }
@@ -379,12 +393,18 @@ const handleScroll = () => {
   scrollProgress.value = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0
 }
 
+const resetMenu = () => {
+  closeMenu()
+  closeAllGroups()
+}
+
 let observerSetupTimer = null
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
   document.addEventListener('keydown', handleEscape)
   window.addEventListener('scroll', handleScroll, { passive: true })
+  desktopNav.addEventListener('change', resetMenu)
   observerSetupTimer = setTimeout(setupSectionObserver, 100)
 })
 
@@ -392,6 +412,7 @@ onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside)
   document.removeEventListener('keydown', handleEscape)
   window.removeEventListener('scroll', handleScroll)
+  desktopNav.removeEventListener('change', resetMenu)
   sectionObserver?.disconnect()
   clearTimeout(observerSetupTimer)
   clearTimeout(scrollLockTimer)
@@ -406,16 +427,18 @@ watch(isHomePage, val => {
 })
 
 // Toggle body scroll and trap focus while the full-screen menu is open
-watch(isMenuOpen, open => {
-  preventBodyScroll(open)
-  if (open) {
-    nextTick(() => {
-      if (menuRef.value) trapMenuFocus(menuRef.value, menuButtonRef.value)
-    })
-  } else {
-    releaseMenuFocus()
-  }
-})
+watch(
+  isMenuOpen,
+  open => {
+    preventBodyScroll(open)
+    if (open) {
+      trapMenuFocus(menuRef.value, menuButtonRef.value)
+    } else {
+      releaseMenuFocus()
+    }
+  },
+  { flush: 'post' }
+)
 </script>
 
 <style scoped>
@@ -429,7 +452,9 @@ watch(isMenuOpen, open => {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 2px solid var(--ink);
   z-index: 1000;
-  padding: 16px 0;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
   transition:
     background-color 0.3s ease,
     box-shadow 0.3s ease;
@@ -457,6 +482,7 @@ watch(isMenuOpen, open => {
   align-items: center;
   /* NavBar spans wider than the 1120px content container (1440px track). */
   max-width: 1440px;
+  width: 100%;
   padding: 0 40px;
 }
 
@@ -647,6 +673,16 @@ watch(isMenuOpen, open => {
   z-index: 20;
 }
 
+/* Keep the pointer inside the menu while it crosses the gap below the trigger. */
+@media (min-width: 1024px) {
+  .dropdown::before {
+    content: '';
+    position: absolute;
+    inset: -14px 0 auto;
+    height: 14px;
+  }
+}
+
 .dropdown.open {
   opacity: 1;
   visibility: visible;
@@ -693,18 +729,17 @@ watch(isMenuOpen, open => {
   text-decoration: none;
   transition:
     background-color 0.15s ease,
-    color 0.15s ease,
-    padding-left 0.2s var(--ease-spring);
-}
-
-.dropdown-link:hover {
-  background: var(--cream);
-  color: var(--text-primary);
-  padding-left: 18px;
+    color 0.15s ease;
 }
 
 .dropdown-link.active {
   color: var(--accent);
+}
+
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  background-color: var(--bg-card-hover);
+  color: var(--text-primary);
 }
 
 /* Mobile Menu Button */
@@ -759,25 +794,10 @@ watch(isMenuOpen, open => {
   background-color: var(--accent);
 }
 
-/* Tablet (768px - 1023px) */
-@media (max-width: 1023px) and (min-width: 768px) {
-  .nav-links {
-    gap: 14px;
-  }
-
-  .nav-link {
-    font-size: 0.8rem;
-  }
-}
-
-/* Mobile Styles (< 768px) */
-@media (max-width: 767px) {
-  .navbar {
-    padding: 12px 0;
-  }
-
+@media (max-width: 1023px) {
   .navbar-content {
     padding: 0 16px;
+    gap: 10px;
   }
 
   .mobile-menu-btn {
@@ -786,7 +806,7 @@ watch(isMenuOpen, open => {
 
   .nav-links {
     position: fixed;
-    top: 64px;
+    top: var(--header-height);
     left: 0;
     right: 0;
     bottom: 0;
@@ -803,7 +823,7 @@ watch(isMenuOpen, open => {
     z-index: 999;
     padding: 24px 24px 30px;
     overflow-y: auto;
-    height: calc(100vh - 64px);
+    height: calc(100dvh - var(--header-height));
   }
 
   .nav-links.is-open {
@@ -828,6 +848,7 @@ watch(isMenuOpen, open => {
 
   .nav-link.active {
     background: color-mix(in srgb, var(--accent) 14%, var(--bg-primary));
+    color: var(--accent-hover);
   }
 
   .contact-nav-link {
@@ -876,6 +897,7 @@ watch(isMenuOpen, open => {
   .dropdown.open {
     visibility: visible;
     height: auto;
+    transform: none;
   }
 
   .dropdown-link {
@@ -886,17 +908,11 @@ watch(isMenuOpen, open => {
 
 /* Mobile Small (< 480px) */
 @media (max-width: 479px) {
-  .navbar {
-    padding: 12px 0;
-  }
-
   .logo-name {
     font-size: 18px;
   }
 
   .nav-links {
-    top: 64px;
-    height: calc(100vh - 64px);
     padding: 20px 20px 30px;
   }
 
@@ -926,10 +942,6 @@ watch(isMenuOpen, open => {
 
   .dropdown.open .dropdown-link {
     animation: none;
-  }
-
-  .dropdown-link:hover {
-    padding-left: 14px;
   }
 }
 </style>

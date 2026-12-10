@@ -10,7 +10,7 @@ export const stackItems = [
   {
     name: 'Vite',
     description: 'Next generation frontend tooling with fast HMR',
-    color: '#646cff',
+    color: '#7c3aed',
     fill: false,
     paths: ['M13 2L3 14h9l-1 8 10-12h-9l1-8z']
   },
@@ -33,7 +33,7 @@ export const stackItems = [
   {
     name: 'Vitest',
     description: 'Blazing fast unit testing powered by Vite',
-    color: '#fcba03',
+    color: '#db2777',
     fill: false,
     paths: ['M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07']
   },

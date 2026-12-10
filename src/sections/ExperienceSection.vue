@@ -12,9 +12,10 @@
           class="timeline-item fade-in-up"
           :class="`stagger-${Math.min(index + 1, 6)}`"
           data-reveal
+          :style="{ '--job-color': job.color }"
         >
-          <div class="timeline-marker" aria-hidden="true" :style="{ '--job-color': job.color }" />
-          <div v-tilt="8" class="timeline-card">
+          <div class="timeline-marker" aria-hidden="true" />
+          <div v-tilt="5" class="timeline-card depth-card">
             <div class="job-head">
               <h3 class="job-role">
                 {{ job.role }} <span class="job-at">@</span>
@@ -24,12 +25,9 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="job-company"
-                  :style="{ color: job.color }"
                   >{{ job.company }}</a
                 >
-                <span v-else class="job-company" :style="{ color: job.color }">{{
-                  job.company
-                }}</span>
+                <span v-else class="job-company">{{ job.company }}</span>
               </h3>
               <span class="job-dates">{{ job.dates }}</span>
             </div>
@@ -66,7 +64,7 @@ const jobs = [
     company: 'RiverRaftLabs · GraphDone · GrayCodeAI',
     url: 'https://riverraftlabs.com/',
     dates: 'Nov 2025 – Present',
-    color: '#e11d48',
+    color: '#0d9488',
     tech: ['Go', 'TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'Neo4j'],
     points: [
       'Co-created GraphDone with Matthew Valancy — a graph of work where people and AI agents collaborate as peers, with an MCP server giving agents the same powers as the UI.',
@@ -152,11 +150,11 @@ const jobs = [
 }
 
 .timeline-card {
+  --depth-accent: var(--job-color);
   padding: 20px 22px;
   background-color: color-mix(in srgb, var(--job-color) 12%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   /* Layered depth for the v-tilt hover (children pop toward viewer) */
   transform-style: preserve-3d;
@@ -176,8 +174,6 @@ const jobs = [
 
 .timeline-card:hover {
   border-color: color-mix(in srgb, var(--job-color) 50%, transparent);
-  transform: translateY(-3px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .job-head {
@@ -203,17 +199,14 @@ const jobs = [
 }
 
 .job-company {
-  text-decoration: none;
+  color: color-mix(in srgb, var(--job-color) 55%, var(--text-primary));
   font-weight: 700;
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color 0.2s ease,
-    filter 0.2s ease;
 }
 
-.job-company:hover {
-  border-bottom-color: currentColor;
-  filter: brightness(1.15);
+a.job-company:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .job-dates {

@@ -13,8 +13,8 @@
         <article
           v-for="(item, index) in contributions"
           :key="item.title"
-          v-tilt="9"
-          class="opensource-card fade-in-up"
+          v-tilt="6"
+          class="opensource-card depth-card fade-in-up"
           :class="[`opensource-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"
           data-reveal
@@ -84,11 +84,11 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .opensource-card {
+  --depth-accent: var(--item-color);
   padding: 24px;
   background-color: color-mix(in srgb, var(--item-color) 13%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   display: flex;
   align-items: flex-start;
@@ -115,8 +115,6 @@ import { contributions } from '@/data/contributions.js'
 
 .opensource-card:hover {
   border-color: color-mix(in srgb, var(--item-color) 40%, transparent);
-  transform: translateY(-3px);
-  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .opensource-card:hover::after {
@@ -192,7 +190,7 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .tag:hover {
-  color: var(--tag-hover-color);
+  color: var(--text-primary);
   background-color: rgba(255, 255, 255, 0.05);
   border-color: var(--tag-hover-color);
 }
@@ -305,10 +303,6 @@ import { contributions } from '@/data/contributions.js'
   .opensource-icon,
   .tag {
     transition: none;
-  }
-
-  .opensource-card:hover {
-    transform: none;
   }
 
   .opensource-card:hover .opensource-icon {
