@@ -98,7 +98,6 @@
         data-reveal
         @mousemove="onSceneMove"
         @mouseleave="onSceneLeave"
-        @mouseenter="stopMonitorTimer"
       >
         <div class="scene-grid" aria-hidden="true"></div>
         <svg
@@ -132,408 +131,180 @@
           <circle cx="700" cy="150" r="12" class="gn-pulse" style="animation-delay: 1.6s" />
         </svg>
 
-        <svg class="scene-sun" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <rect x="30" y="6" width="8" height="16" fill="#fdd70d" />
-          <rect x="30" y="78" width="8" height="16" fill="#fdd70d" />
-          <rect x="6" y="30" width="16" height="8" fill="#fdd70d" />
-          <rect x="78" y="30" width="16" height="8" fill="#fdd70d" />
-          <rect x="14" y="14" width="8" height="8" fill="#fdd70d" />
-          <rect x="78" y="14" width="8" height="8" fill="#fdd70d" />
-          <rect x="14" y="78" width="8" height="8" fill="#fdd70d" />
-          <rect x="78" y="78" width="8" height="8" fill="#fdd70d" />
-          <rect
-            x="26"
-            y="26"
-            width="48"
-            height="48"
-            fill="#fdd70d"
-            stroke="#e17e1b"
-            stroke-width="5"
-          />
-          <rect x="38" y="38" width="24" height="24" fill="#e17e1b" transform="rotate(45 50 50)" />
-        </svg>
-        <svg class="scene-cloud cloud-a" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
-          <rect x="36" y="0" width="48" height="8" fill="#d7e5fd" />
-          <rect x="16" y="8" width="88" height="8" fill="#d7e5fd" />
-          <rect x="0" y="16" width="120" height="8" fill="#d7e5fd" />
-        </svg>
-        <svg class="scene-cloud cloud-b" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
-          <rect x="36" y="0" width="48" height="8" fill="#d7e5fd" />
-          <rect x="16" y="8" width="88" height="8" fill="#d7e5fd" />
-          <rect x="0" y="16" width="120" height="8" fill="#d7e5fd" />
-        </svg>
-        <div class="scene-building building-l" aria-hidden="true"></div>
-        <div class="scene-building building-r" aria-hidden="true"></div>
-        <div
-          ref="sceneCardRef"
-          class="scene-building-wrap"
-          role="img"
-          aria-label="Illustration of a blue pixel building where small mascots build coding agents, products and tools on every floor"
-        >
-          <svg
-            class="scene-building-svg"
-            viewBox="0 0 480 560"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <rect x="236" y="14" width="8" height="34" class="bld-accent" />
-            <circle cx="240" cy="12" r="9" class="bld-pinkdot" />
-            <rect x="24" y="44" width="432" height="26" rx="6" class="bld-main" />
-            <rect x="48" y="70" width="384" height="474" rx="6" class="bld-main" />
-
-            <rect x="68" y="90" width="344" height="104" class="bld-floor" />
-            <text x="78" y="186" class="bld-label">REFLECT</text>
-            <g class="mascot" style="animation-delay: 0s">
-              <rect x="120" y="90" width="6" height="14" fill="#11182a" />
-              <circle cx="123" cy="88" r="6" fill="#ec4899" stroke="#11182a" stroke-width="2.5" />
-              <rect x="88" y="118" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="150" y="118" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="96" y="104" width="54" height="46" rx="10" class="bld-robot" />
-              <rect x="106" y="116" width="34" height="16" rx="8" class="bld-visor" />
-              <circle cx="115" cy="124" r="3.5" fill="#67e8f9" />
-              <circle cx="131" cy="124" r="3.5" fill="#67e8f9" />
-              <rect x="114" y="138" width="18" height="4" rx="2" fill="#67e8f9" />
-              <rect x="104" y="156" width="38" height="26" rx="6" class="bld-robot" />
-              <rect
-                x="140"
-                y="164"
-                width="26"
-                height="9"
-                rx="4.5"
-                class="bld-robot"
-                transform="rotate(18 153 168)"
-              />
-              <g transform="rotate(35 176 162)">
-                <rect
-                  x="166"
-                  y="158"
-                  width="24"
-                  height="7"
-                  rx="3.5"
-                  fill="#64748b"
-                  stroke="#11182a"
-                  stroke-width="2"
-                />
-                <circle cx="194" cy="161" r="8" fill="none" stroke="#64748b" stroke-width="5" />
-                <rect x="190" y="153" width="10" height="8" fill="#fef8e5" />
-              </g>
-            </g>
-            <rect x="196" y="104" width="128" height="72" rx="6" class="bld-term" />
-            <rect x="196" y="104" width="128" height="16" rx="6" class="bld-termbar" />
-            <circle cx="208" cy="112" r="3" fill="#06b6d4" />
-            <circle cx="220" cy="112" r="3" fill="#f9a8d4" />
-            <circle cx="232" cy="112" r="3" fill="#fdd70d" />
-            <rect x="208" y="130" width="70" height="6" fill="#67e8f9" />
-            <rect x="208" y="144" width="92" height="6" fill="#67e8f9" />
-            <rect x="208" y="158" width="54" height="6" fill="#f9a8d4" />
-            <rect x="266" y="156" width="8" height="11" fill="#fdd70d" class="term-cursor" />
-            <rect x="348" y="168" width="52" height="6" class="bld-shelf" />
-            <rect
-              x="352"
-              y="138"
-              width="10"
-              height="30"
-              fill="#fdd70d"
+        <div ref="sceneCardRef" class="raft-panel" aria-hidden="true">
+          <svg class="raft-deco deco-tl" viewBox="0 0 48 48" focusable="false">
+            <polygon
+              points="24,3 43,24 24,45 5,24"
+              fill="#38bdf8"
               stroke="#11182a"
-              stroke-width="2"
+              stroke-width="3"
             />
             <rect
-              x="366"
-              y="132"
+              x="19"
+              y="19"
               width="10"
-              height="36"
-              fill="#f9a8d4"
-              stroke="#11182a"
-              stroke-width="2"
+              height="10"
+              fill="#ffffff"
+              transform="rotate(45 24 24)"
             />
+            <rect x="10" y="10" width="7" height="7" fill="#bae6fd" />
+          </svg>
+          <div class="raft-head">
+            <span class="raft-hash">#</span>
+            <span class="raft-channel">building</span>
+            <span class="raft-window"><i class="on"></i><i></i><i></i></span>
+            <span class="raft-members"><LucideUsers :size="15" aria-hidden="true" />6</span>
+          </div>
+          <div class="raft-body">
+            <div class="raft-msg">
+              <span class="raft-avatar av-pink"
+                ><svg viewBox="0 0 24 24" focusable="false">
+                  <rect
+                    x="4"
+                    y="7"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="#ffffff"
+                    stroke="#11182a"
+                    stroke-width="1.6"
+                  />
+                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
+                  <circle cx="10" cy="12.5" r="1.4" fill="#67e8f9" />
+                  <circle cx="14" cy="12.5" r="1.4" fill="#67e8f9" />
+                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
+                  <circle cx="12" cy="3" r="2" fill="#ec4899" /></svg
+              ></span>
+              <div>
+                <p class="raft-meta"><strong>Reflect</strong><time>10:32 AM</time></p>
+                <p class="raft-msgtext">CI green. Merging 1.0 once tests pass.</p>
+              </div>
+            </div>
+            <div class="raft-msg">
+              <span class="raft-avatar av-violet"
+                ><svg viewBox="0 0 24 24" focusable="false">
+                  <rect
+                    x="4"
+                    y="7"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="#ffffff"
+                    stroke="#11182a"
+                    stroke-width="1.6"
+                  />
+                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
+                  <circle cx="10" cy="12.5" r="1.4" fill="#c4b5fd" />
+                  <circle cx="14" cy="12.5" r="1.4" fill="#c4b5fd" />
+                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
+                  <circle cx="12" cy="3" r="2" fill="#8b5cf6" /></svg
+              ></span>
+              <div>
+                <p class="raft-meta"><strong>Relay</strong><time>10:32 AM</time></p>
+                <p class="raft-msgtext">All providers, one interface. Keys never shown.</p>
+              </div>
+            </div>
+            <div class="raft-msg">
+              <span class="raft-avatar av-cyan"
+                ><svg viewBox="0 0 24 24" focusable="false">
+                  <rect
+                    x="4"
+                    y="7"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="#ffffff"
+                    stroke="#11182a"
+                    stroke-width="1.6"
+                  />
+                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
+                  <circle cx="10" cy="12.5" r="1.4" fill="#f472b6" />
+                  <circle cx="14" cy="12.5" r="1.4" fill="#f472b6" />
+                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
+                  <circle cx="12" cy="3" r="2" fill="#06b6d4" /></svg
+              ></span>
+              <div>
+                <p class="raft-meta"><strong>GraphDone</strong><time>10:33 AM</time></p>
+                <p class="raft-msgtext">Graph updated — agents and humans in sync.</p>
+              </div>
+            </div>
+            <div class="raft-msg">
+              <span class="raft-avatar av-yellow"
+                ><svg viewBox="0 0 24 24" focusable="false">
+                  <rect
+                    x="4"
+                    y="7"
+                    width="16"
+                    height="12"
+                    rx="3"
+                    fill="#ffffff"
+                    stroke="#11182a"
+                    stroke-width="1.6"
+                  />
+                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
+                  <circle cx="10" cy="12.5" r="1.4" fill="#fdd70d" />
+                  <circle cx="14" cy="12.5" r="1.4" fill="#fdd70d" />
+                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
+                  <circle cx="12" cy="3" r="2" fill="#e17e1b" /></svg
+              ></span>
+              <div>
+                <p class="raft-meta"><strong>Vaultly</strong><time>10:33 AM</time></p>
+                <p class="raft-msgtext">Key used. Key never seen. Logged.</p>
+              </div>
+            </div>
+          </div>
+          <svg class="raft-deco deco-bl" viewBox="0 0 48 48" focusable="false">
+            <rect x="22" y="2" width="4" height="8" fill="#11182a" />
+            <circle cx="24" cy="4" r="4" fill="#8b5cf6" stroke="#11182a" stroke-width="2" />
             <rect
-              x="380"
-              y="142"
-              width="10"
+              x="8"
+              y="10"
+              width="32"
               height="26"
-              fill="#67e8f9"
-              stroke="#11182a"
-              stroke-width="2"
-            />
-            <rect x="306" y="96" width="4" height="16" fill="#11182a" />
-            <polygon points="292,116 320,116 314,102 298,102" fill="#11182a" />
-
-            <rect x="68" y="214" width="344" height="104" class="bld-floor" />
-            <text x="78" y="310" class="bld-label">RELAY</text>
-            <g class="mascot" style="animation-delay: 0.6s">
-              <rect x="120" y="212" width="6" height="14" fill="#11182a" />
-              <circle cx="123" cy="210" r="6" fill="#8b5cf6" stroke="#11182a" stroke-width="2.5" />
-              <rect x="88" y="240" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="150" y="240" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="96" y="226" width="54" height="46" rx="10" class="bld-robot" />
-              <rect x="106" y="238" width="34" height="16" rx="8" class="bld-visor" />
-              <circle cx="115" cy="246" r="3.5" fill="#c4b5fd" />
-              <circle cx="131" cy="246" r="3.5" fill="#c4b5fd" />
-              <rect x="114" y="260" width="18" height="4" rx="2" fill="#c4b5fd" />
-              <rect x="104" y="278" width="38" height="26" rx="6" class="bld-robot" />
-              <rect
-                x="140"
-                y="286"
-                width="24"
-                height="9"
-                rx="4.5"
-                class="bld-robot"
-                transform="rotate(18 152 290)"
-              />
-              <path
-                d="M100 242 Q123 214 146 242"
-                fill="none"
-                stroke="#11182a"
-                stroke-width="6"
-                stroke-linecap="round"
-              />
-              <rect
-                x="90"
-                y="242"
-                width="11"
-                height="22"
-                rx="5"
-                fill="#8b5cf6"
-                stroke="#11182a"
-                stroke-width="2.5"
-              />
-              <rect
-                x="145"
-                y="242"
-                width="11"
-                height="22"
-                rx="5"
-                fill="#8b5cf6"
-                stroke="#11182a"
-                stroke-width="2.5"
-              />
-              <path
-                d="M164 254 Q174 266 164 278"
-                fill="none"
-                stroke="#06b6d4"
-                stroke-width="4"
-                stroke-linecap="round"
-              />
-              <path
-                d="M174 246 Q188 266 174 286"
-                fill="none"
-                stroke="#06b6d4"
-                stroke-width="4"
-                stroke-linecap="round"
-              />
-            </g>
-            <rect x="190" y="216" width="186" height="88" rx="8" class="bld-screen" />
-            <image
-              v-for="(shot, i) in monitorShots"
-              :key="shot"
-              :href="shot"
-              x="196"
-              y="222"
-              width="174"
-              height="76"
-              preserveAspectRatio="xMidYMid slice"
-              class="monitor-shot"
-              :class="{ 'is-active': i === monitorIndex }"
-            />
-            <rect x="198" y="296" width="170" height="6" fill="#67e8f9" />
-            <rect x="276" y="304" width="12" height="10" fill="#11182a" />
-            <rect x="254" y="314" width="60" height="6" fill="#11182a" />
-            <rect
-              x="168"
-              y="286"
-              width="34"
-              height="22"
-              rx="4"
+              rx="6"
               fill="#ffffff"
               stroke="#11182a"
               stroke-width="3"
             />
-            <circle cx="185" cy="297" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2" />
-            <ellipse cx="387" cy="262" rx="10" ry="18" fill="#22c55e" />
-            <ellipse
-              cx="368"
-              cy="270"
-              rx="8"
-              ry="14"
-              fill="#22c55e"
-              transform="rotate(-24 352 270)"
-            />
-            <ellipse
-              cx="406"
-              cy="270"
-              rx="8"
-              ry="14"
-              fill="#22c55e"
-              transform="rotate(24 390 270)"
-            />
+            <rect x="14" y="18" width="20" height="10" rx="5" fill="#141a2e" />
+            <circle cx="19" cy="23" r="2.4" fill="#c4b5fd" />
+            <circle cx="29" cy="23" r="2.4" fill="#c4b5fd" />
             <rect
-              x="372"
-              y="282"
-              width="30"
-              height="34"
-              class="bld-accent"
+              x="16"
+              y="36"
+              width="16"
+              height="8"
+              rx="3"
+              fill="#ffffff"
+              stroke="#11182a"
+              stroke-width="2.5"
+            />
+          </svg>
+          <svg class="raft-deco deco-br" viewBox="0 0 48 48" focusable="false">
+            <rect
+              x="10"
+              y="8"
+              width="28"
+              height="28"
+              rx="6"
+              fill="#fdba74"
               stroke="#11182a"
               stroke-width="3"
             />
-
-            <rect x="68" y="338" width="344" height="104" class="bld-floor" />
-            <text x="78" y="434" class="bld-label">GRAPHDONE</text>
-            <g class="mascot" style="animation-delay: 1.2s">
-              <rect x="120" y="336" width="6" height="14" fill="#11182a" />
-              <circle cx="123" cy="334" r="6" fill="#06b6d4" stroke="#11182a" stroke-width="2.5" />
-              <rect x="88" y="364" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="150" y="364" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="96" y="350" width="54" height="46" rx="10" class="bld-robot" />
-              <rect x="106" y="362" width="34" height="16" rx="8" class="bld-visor" />
-              <circle cx="115" cy="370" r="3.5" fill="#f472b6" />
-              <circle cx="131" cy="370" r="3.5" fill="#f472b6" />
-              <rect x="114" y="384" width="18" height="4" rx="2" fill="#f472b6" />
-              <rect x="104" y="402" width="38" height="26" rx="6" class="bld-robot" />
-              <rect
-                x="140"
-                y="410"
-                width="28"
-                height="9"
-                rx="4.5"
-                class="bld-robot"
-                transform="rotate(8 154 414)"
-              />
-            </g>
-            <rect x="190" y="352" width="170" height="80" rx="6" class="bld-board" />
-            <rect x="204" y="406" width="140" height="6" class="bld-accent" />
-            <polyline
-              points="228,398 258,378 292,392 322,372"
-              fill="none"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <circle cx="228" cy="398" r="9" fill="#8b5cf6" stroke="#11182a" stroke-width="2.5" />
-            <circle cx="258" cy="378" r="10" fill="#06b6d4" stroke="#11182a" stroke-width="2.5" />
-            <circle cx="292" cy="392" r="9" fill="#ec4899" stroke="#11182a" stroke-width="2.5" />
-            <circle cx="322" cy="372" r="10" fill="#fdd70d" stroke="#11182a" stroke-width="2.5" />
+            <rect x="16" y="18" width="6" height="10" fill="#11182a" />
+            <rect x="27" y="18" width="6" height="10" fill="#11182a" />
+            <rect x="17" y="31" width="14" height="4" fill="#11182a" />
             <rect
-              x="322"
-              y="380"
-              width="26"
-              height="26"
+              x="20"
+              y="2"
+              width="8"
+              height="6"
               fill="#fdd70d"
               stroke="#11182a"
               stroke-width="2"
-              transform="rotate(8 335 393)"
             />
-            <rect
-              x="376"
-              y="408"
-              width="24"
-              height="20"
-              fill="#f9a8d4"
-              stroke="#11182a"
-              stroke-width="2"
-            />
-
-            <rect x="68" y="462" width="344" height="64" class="bld-floor" />
-            <text x="78" y="518" class="bld-label">ARCHIVE</text>
-            <g class="mascot" style="animation-delay: 1.8s">
-              <rect x="187" y="454" width="6" height="14" fill="#11182a" />
-              <circle cx="190" cy="452" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2.5" />
-              <rect x="160" y="482" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="212" y="482" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="168" y="468" width="44" height="36" rx="10" class="bld-robot" />
-              <rect x="178" y="480" width="24" height="16" rx="8" class="bld-visor" />
-              <circle cx="182" cy="488" r="3.5" fill="#fdd70d" />
-              <circle cx="198" cy="488" r="3.5" fill="#fdd70d" />
-              <rect x="181" y="492" width="18" height="4" rx="2" fill="#fdd70d" />
-              <rect x="176" y="510" width="28" height="20" rx="6" class="bld-robot" />
-              <rect
-                x="202"
-                y="512"
-                width="20"
-                height="8"
-                rx="4"
-                class="bld-robot"
-                transform="rotate(18 212 516)"
-              />
-              <rect
-                x="218"
-                y="492"
-                width="42"
-                height="9"
-                rx="3"
-                fill="#d97706"
-                stroke="#11182a"
-                stroke-width="2.5"
-              />
-              <rect
-                x="222"
-                y="501"
-                width="34"
-                height="23"
-                rx="3"
-                fill="#f9a8d4"
-                stroke="#11182a"
-                stroke-width="2.5"
-              />
-            </g>
-            <rect
-              x="262"
-              y="488"
-              width="64"
-              height="32"
-              fill="#fdd70d"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <rect
-              x="256"
-              y="478"
-              width="76"
-              height="14"
-              fill="#d97706"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <polygon points="294,496 302,504 294,514 286,504" fill="#ec4899" />
-            <rect
-              x="362"
-              y="470"
-              width="38"
-              height="56"
-              rx="4"
-              class="bld-accent"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <circle cx="392" cy="500" r="3.5" fill="#fdd70d" />
           </svg>
         </div>
-        <a
-          class="scene-tag tag-reflect"
-          href="https://github.com/GrayCodeAI/reflect"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Reflect</a
-        >
-        <a
-          class="scene-tag tag-relay"
-          href="https://github.com/GrayCodeAI/relay"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Relay</a
-        >
-        <a
-          class="scene-tag tag-trace"
-          href="https://usetrace.si/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Trace</a
-        >
-        <a
-          class="scene-tag tag-vaultly"
-          href="https://usevaultly.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Vaultly</a
-        >
       </div>
     </div>
     <div class="hero-ground" aria-hidden="true"></div>
@@ -542,68 +313,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { ArrowDown as LucideArrowDown } from 'lucide-vue-next'
+import { ref } from 'vue'
+import { ArrowDown as LucideArrowDown, Users as LucideUsers } from 'lucide-vue-next'
 import { Icon } from '@/components'
 import { prefersReducedMotion } from '@/utils/motion.js'
 
 const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
-
-// Live screenshots rotating inside the building monitor (every 20s, one per project,
-// paused on hover/focus/hidden tab or reduced motion).
-const monitorShots = [
-  '/images/gallery/graycodeai/01-900.webp',
-  '/images/gallery/graphdone/01-900.webp',
-  '/images/gallery/horizon/01-900.webp',
-  '/images/gallery/taskdone/01-900.webp',
-  '/images/gallery/awesomeskills/01-900.webp',
-  '/images/gallery/growth/01-900.webp',
-  '/images/gallery/mindshift/01-900.webp',
-  '/images/fresh/trace-900.webp',
-  '/images/fresh/vaultly-900.webp',
-  '/images/gallery/postly/01-900.webp',
-  '/images/gallery/gate2027/01-900.webp',
-  '/images/gallery/gateandtech/01-900.webp',
-  '/images/gallery/tracker/01-900.webp',
-  '/images/fresh/miles-900.webp',
-  '/images/fresh/duno-900.webp'
-]
-const monitorIndex = ref(0)
-let monitorTimer = null
-
-function stopMonitorTimer() {
-  if (monitorTimer) {
-    clearInterval(monitorTimer)
-    monitorTimer = null
-  }
-}
-
-function startMonitorTimer() {
-  stopMonitorTimer()
-  if (prefersReducedMotion()) return
-  monitorTimer = setInterval(() => {
-    if (!document.hidden) monitorIndex.value = (monitorIndex.value + 1) % monitorShots.length
-  }, 20000)
-}
-
-function onMonitorVisibility() {
-  if (document.hidden) stopMonitorTimer()
-  else startMonitorTimer()
-}
-
-onMounted(() => {
-  startMonitorTimer()
-  document.addEventListener('visibilitychange', onMonitorVisibility)
-})
-
-onBeforeUnmount(() => {
-  stopMonitorTimer()
-  document.removeEventListener('visibilitychange', onMonitorVisibility)
-})
 const finePointer =
   typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
 
-// Subtle 3D tilt of the building illustration as the pointer crosses the scene.
+// Subtle 3D tilt of the panel as the pointer crosses the scene.
 function onSceneMove(e) {
   if (!finePointer || prefersReducedMotion() || !sceneCardRef.value) return
   const rect = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect()
@@ -614,7 +333,6 @@ function onSceneMove(e) {
 
 function onSceneLeave() {
   if (sceneCardRef.value) sceneCardRef.value.style.transform = ''
-  startMonitorTimer()
 }
 </script>
 
@@ -893,35 +611,6 @@ function onSceneLeave() {
     64px 64px;
 }
 
-.scene-sun {
-  position: absolute;
-  top: 1%;
-  right: 4%;
-  width: 13%;
-  height: auto;
-}
-
-.scene-cloud {
-  position: absolute;
-  height: auto;
-  animation: cloudDrift 16s steps(10) infinite alternate;
-}
-
-.cloud-a {
-  left: 4%;
-  top: 18%;
-  width: 14%;
-  --dx: 26px;
-}
-
-.cloud-b {
-  right: 14%;
-  top: 38%;
-  width: 10%;
-  --dx: -22px;
-  animation-duration: 22s;
-}
-
 @keyframes cloudDrift {
   from {
     transform: translateX(0);
@@ -929,33 +618,6 @@ function onSceneLeave() {
   to {
     transform: translateX(var(--dx, 24px));
   }
-}
-
-.scene-building {
-  position: absolute;
-  bottom: 0;
-  width: 11.5%;
-  background: var(--accent);
-}
-
-.scene-building::after {
-  content: '';
-  position: absolute;
-  inset: 20% 12% 8%;
-  background-image: radial-gradient(#ffffff 3px, transparent 3.5px);
-  background-size: 17px 21px;
-}
-
-.building-l {
-  left: 5%;
-  height: 36%;
-  clip-path: polygon(0 14%, 68% 14%, 68% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.building-r {
-  right: 2%;
-  height: 44%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 12%, 32% 12%, 32% 0);
 }
 
 .scene-graph {
@@ -1033,185 +695,204 @@ function onSceneLeave() {
   letter-spacing: 0.08em;
 }
 
-.scene-building-wrap {
+.raft-panel {
   position: absolute;
-  z-index: 1;
-  left: 13%;
-  top: -12%;
-  width: 68%;
-  height: 108%;
+  z-index: 2;
+  left: 7%;
+  top: 2%;
+  width: 86%;
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--shadow-hard);
   will-change: transform;
 }
 
-.scene-building-svg {
-  width: 100%;
-  height: 100%;
+.raft-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.raft-hash {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #11182a;
+  flex: 0 0 auto;
+}
+
+.raft-channel {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.raft-window {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.raft-window i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
   display: block;
-  overflow: visible;
 }
 
-.bld-main {
-  fill: var(--accent);
-  stroke: var(--ink);
-  stroke-width: 5;
+.raft-window i.on {
+  background: var(--ink);
 }
 
-.bld-accent {
-  fill: var(--accent);
+.raft-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--ink);
+  padding: 4px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
 }
 
-.bld-pinkdot {
-  fill: #ffbedc;
-  stroke: var(--ink);
-  stroke-width: 3;
+.raft-body {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.bld-floor {
-  fill: #fef8e5;
-  stroke: var(--ink);
-  stroke-width: 4;
+.raft-msg {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  text-align: left;
 }
 
-.bld-ghost {
-  fill: #ffffff;
-  stroke: var(--ink);
-  stroke-width: 3.5;
+.raft-avatar {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  display: grid;
+  place-items: center;
 }
 
-.bld-eye {
-  fill: #11182a;
+.raft-avatar svg {
+  width: 32px;
+  height: 32px;
 }
 
-.bld-cheek {
-  fill: #ffbedc;
+.av-pink {
+  background: #f9a8d4;
 }
 
-.bld-term {
-  fill: #141a2e;
-  stroke: var(--ink);
-  stroke-width: 3;
+.av-violet {
+  background: #c4b5fd;
 }
 
-.bld-termbar {
-  fill: #232a44;
+.av-cyan {
+  background: #67e8f9;
 }
 
-.bld-screen {
-  fill: #dbeafe;
-  stroke: var(--ink);
-  stroke-width: 4;
+.av-yellow {
+  background: #fdd70d;
 }
 
-.bld-board {
-  fill: #ffffff;
-  stroke: var(--accent);
-  stroke-width: 6;
+.raft-meta {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text-primary);
 }
 
-.bld-shelf {
-  fill: var(--accent);
+.raft-meta strong {
+  font-weight: 700;
 }
 
-.mascot {
-  animation: mascotBob 2.6s ease-in-out infinite alternate;
-  transform-box: fill-box;
-  transform-origin: center;
+.raft-meta time {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
 }
 
-@keyframes mascotBob {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-5px);
-  }
+.raft-msgtext {
+  margin: 3px 0 0;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 
-.term-cursor {
-  animation: cursorBlink 1.1s steps(1) infinite;
-}
-
-@keyframes cursorBlink {
-  0%,
-  55% {
-    opacity: 1;
-  }
-  56%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.scene-tag {
+.raft-deco {
   position: absolute;
   z-index: 3;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 6px 12px;
-  white-space: nowrap;
-  border-radius: 2px;
-  box-shadow: -3px 3px 0 #11182a;
-  animation: tagFloat 2.8s ease-in-out infinite alternate;
+  filter: drop-shadow(4px 4px 0 rgba(17, 24, 42, 0.85));
+  pointer-events: none;
 }
 
-@keyframes tagFloat {
-  from {
-    transform: rotate(var(--r, -2deg)) translateY(0);
-  }
-  to {
-    transform: rotate(var(--r, -2deg)) translateY(-6px);
-  }
+.deco-tl {
+  top: -44px;
+  left: -26px;
+  width: 62px;
+  transform: rotate(-8deg);
 }
 
-.tag-relay {
-  animation-delay: 0.5s;
+.deco-bl {
+  bottom: -26px;
+  left: -20px;
+  width: 56px;
+  transform: rotate(5deg);
 }
 
-.tag-trace {
-  animation-delay: 1s;
-}
-
-.tag-vaultly {
-  animation-delay: 1.5s;
-}
-
-.tag-reflect {
-  --r: 3deg;
-  background: var(--orange);
-  color: #ffffff;
-  top: 13%;
-  right: 1%;
-}
-
-.tag-relay {
-  --r: -3deg;
-  background: var(--pink);
-  color: #11182a;
-  top: 47%;
-  left: 5%;
-}
-
-.tag-trace {
-  --r: -2deg;
-  background: #11182a;
-  color: var(--cream);
-  box-shadow: -3px 3px 0 var(--pink);
-  top: 64%;
-  right: 0;
-}
-
-.tag-vaultly {
-  --r: 2deg;
-  background: var(--yellow);
-  color: #11182a;
-  top: 84%;
-  left: 13%;
+.deco-br {
+  bottom: -30px;
+  right: -16px;
+  width: 60px;
+  transform: rotate(7deg);
 }
 
 @media (max-width: 767px) {
-  .scene-tag {
-    font-size: 12px;
-    padding: 5px 9px;
+  .raft-body {
+    padding: 16px 16px 20px;
+    gap: 16px;
+  }
+
+  .raft-msgtext {
+    font-size: 15px;
+  }
+
+  .raft-channel {
+    font-size: 18px;
+  }
+
+  .deco-tl {
+    width: 46px;
+    top: -32px;
+    left: -10px;
+  }
+
+  .deco-bl {
+    width: 42px;
+  }
+
+  .deco-br {
+    width: 46px;
   }
 }
 
