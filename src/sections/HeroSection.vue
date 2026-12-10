@@ -1010,7 +1010,7 @@ function onSceneLeave() {
   position: absolute;
   z-index: 1;
   left: 13%;
-  top: -4%;
+  top: -12%;
   width: 68%;
   height: 108%;
   will-change: transform;
