@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "dompurify": "^3.4.8",
-    "lucide-vue-next": "^0.330.0",
+    "lucide-vue-next": "^1.0.0",
     "three": "^0.187.0",
     "vue": "^3.4.0",
     "vue-router": "^4.2.0"
