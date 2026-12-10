@@ -168,25 +168,39 @@
             <rect x="68" y="90" width="344" height="104" class="bld-floor" />
             <text x="78" y="186" class="bld-label">REFLECT</text>
             <g class="mascot" style="animation-delay: 0s">
-              <rect x="119" y="92" width="6" height="14" fill="#11182a" />
-              <circle cx="122" cy="90" r="6" fill="#ec4899" stroke="#11182a" stroke-width="2.5" />
+              <rect x="120" y="90" width="6" height="14" fill="#11182a" />
+              <circle cx="123" cy="88" r="6" fill="#ec4899" stroke="#11182a" stroke-width="2.5" />
               <rect x="88" y="118" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="148" y="118" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="96" y="104" width="52" height="44" rx="10" class="bld-robot" />
-              <rect x="105" y="116" width="34" height="16" rx="8" class="bld-visor" />
-              <circle cx="114" cy="124" r="3.5" fill="#67e8f9" />
-              <circle cx="130" cy="124" r="3.5" fill="#67e8f9" />
-              <rect x="113" y="136" width="18" height="4" rx="2" fill="#67e8f9" />
-              <rect x="104" y="154" width="44" height="26" rx="6" class="bld-robot" />
+              <rect x="150" y="118" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="96" y="104" width="54" height="46" rx="10" class="bld-robot" />
+              <rect x="106" y="116" width="34" height="16" rx="8" class="bld-visor" />
+              <circle cx="115" cy="124" r="3.5" fill="#67e8f9" />
+              <circle cx="131" cy="124" r="3.5" fill="#67e8f9" />
+              <rect x="114" y="138" width="18" height="4" rx="2" fill="#67e8f9" />
+              <rect x="104" y="156" width="38" height="26" rx="6" class="bld-robot" />
               <rect
                 x="146"
-                y="146"
-                width="24"
+                y="154"
+                width="26"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(24 158 150)"
+                transform="rotate(28 159 158)"
               />
+              <g transform="rotate(35 176 162)">
+                <rect
+                  x="166"
+                  y="158"
+                  width="24"
+                  height="7"
+                  rx="3.5"
+                  fill="#64748b"
+                  stroke="#11182a"
+                  stroke-width="2"
+                />
+                <circle cx="194" cy="161" r="8" fill="none" stroke="#64748b" stroke-width="5" />
+                <rect x="190" y="153" width="10" height="8" fill="#fef8e5" />
+              </g>
             </g>
             <rect x="196" y="104" width="128" height="72" rx="6" class="bld-term" />
             <rect x="196" y="104" width="128" height="16" rx="6" class="bld-termbar" />
@@ -231,24 +245,65 @@
             <rect x="68" y="214" width="344" height="104" class="bld-floor" />
             <text x="78" y="310" class="bld-label">RELAY</text>
             <g class="mascot" style="animation-delay: 0.6s">
-              <rect x="119" y="216" width="6" height="14" fill="#11182a" />
-              <circle cx="122" cy="214" r="6" fill="#8b5cf6" stroke="#11182a" stroke-width="2.5" />
-              <rect x="88" y="242" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="148" y="242" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="96" y="228" width="52" height="44" rx="10" class="bld-robot" />
-              <rect x="105" y="240" width="34" height="16" rx="8" class="bld-visor" />
-              <circle cx="114" cy="248" r="3.5" fill="#67e8f9" />
-              <circle cx="130" cy="248" r="3.5" fill="#67e8f9" />
-              <rect x="113" y="260" width="18" height="4" rx="2" fill="#67e8f9" />
-              <rect x="104" y="278" width="44" height="26" rx="6" class="bld-robot" />
+              <rect x="120" y="212" width="6" height="14" fill="#11182a" />
+              <circle cx="123" cy="210" r="6" fill="#8b5cf6" stroke="#11182a" stroke-width="2.5" />
+              <rect x="88" y="240" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="150" y="240" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="96" y="226" width="54" height="46" rx="10" class="bld-robot" />
+              <rect x="106" y="238" width="34" height="16" rx="8" class="bld-visor" />
+              <circle cx="115" cy="246" r="3.5" fill="#c4b5fd" />
+              <circle cx="131" cy="246" r="3.5" fill="#c4b5fd" />
+              <rect x="114" y="260" width="18" height="4" rx="2" fill="#c4b5fd" />
+              <rect x="104" y="278" width="38" height="26" rx="6" class="bld-robot" />
               <rect
                 x="146"
-                y="270"
+                y="276"
                 width="24"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(24 158 274)"
+                transform="rotate(24 158 280)"
+              />
+              <path
+                d="M100 242 Q123 214 146 242"
+                fill="none"
+                stroke="#11182a"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <rect
+                x="90"
+                y="242"
+                width="11"
+                height="22"
+                rx="5"
+                fill="#8b5cf6"
+                stroke="#11182a"
+                stroke-width="2.5"
+              />
+              <rect
+                x="145"
+                y="242"
+                width="11"
+                height="22"
+                rx="5"
+                fill="#8b5cf6"
+                stroke="#11182a"
+                stroke-width="2.5"
+              />
+              <path
+                d="M170 254 Q180 266 170 278"
+                fill="none"
+                stroke="#06b6d4"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M180 246 Q194 266 180 286"
+                fill="none"
+                stroke="#06b6d4"
+                stroke-width="4"
+                stroke-linecap="round"
               />
             </g>
             <rect x="196" y="228" width="124" height="68" rx="6" class="bld-screen" />
@@ -309,31 +364,38 @@
             <rect x="68" y="338" width="344" height="104" class="bld-floor" />
             <text x="78" y="434" class="bld-label">GRAPHDONE</text>
             <g class="mascot" style="animation-delay: 1.2s">
-              <rect x="119" y="340" width="6" height="14" fill="#11182a" />
-              <circle cx="122" cy="338" r="6" fill="#06b6d4" stroke="#11182a" stroke-width="2.5" />
-              <rect x="88" y="366" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="148" y="366" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="96" y="352" width="52" height="44" rx="10" class="bld-robot" />
-              <rect x="105" y="364" width="34" height="16" rx="8" class="bld-visor" />
-              <circle cx="114" cy="372" r="3.5" fill="#67e8f9" />
-              <circle cx="130" cy="372" r="3.5" fill="#67e8f9" />
-              <rect x="113" y="384" width="18" height="4" rx="2" fill="#67e8f9" />
-              <rect x="104" y="402" width="44" height="26" rx="6" class="bld-robot" />
+              <rect x="120" y="336" width="6" height="14" fill="#11182a" />
+              <circle cx="123" cy="334" r="6" fill="#06b6d4" stroke="#11182a" stroke-width="2.5" />
+              <rect x="88" y="364" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="150" y="364" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="96" y="350" width="54" height="46" rx="10" class="bld-robot" />
+              <rect x="106" y="362" width="34" height="16" rx="8" class="bld-visor" />
+              <circle cx="115" cy="370" r="3.5" fill="#f472b6" />
+              <circle cx="131" cy="370" r="3.5" fill="#f472b6" />
+              <rect x="114" y="384" width="18" height="4" rx="2" fill="#f472b6" />
+              <rect x="104" y="402" width="38" height="26" rx="6" class="bld-robot" />
               <rect
                 x="146"
-                y="394"
-                width="24"
+                y="398"
+                width="28"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(24 158 398)"
+                transform="rotate(8 160 402)"
               />
             </g>
             <rect x="190" y="352" width="170" height="80" rx="6" class="bld-board" />
             <rect x="204" y="406" width="140" height="6" class="bld-accent" />
-            <rect x="212" y="404" width="16" height="20" fill="#8b5cf6" />
-            <rect x="236" y="392" width="16" height="32" fill="#06b6d4" />
-            <rect x="260" y="382" width="16" height="42" fill="#ec4899" />
+            <polyline
+              points="228,398 258,378 292,392 322,372"
+              fill="none"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <circle cx="228" cy="398" r="9" fill="#8b5cf6" stroke="#11182a" stroke-width="2.5" />
+            <circle cx="258" cy="378" r="10" fill="#06b6d4" stroke="#11182a" stroke-width="2.5" />
+            <circle cx="292" cy="392" r="9" fill="#ec4899" stroke="#11182a" stroke-width="2.5" />
+            <circle cx="322" cy="372" r="10" fill="#fdd70d" stroke="#11182a" stroke-width="2.5" />
             <rect
               x="322"
               y="380"
@@ -357,28 +419,48 @@
             <rect x="68" y="462" width="344" height="64" class="bld-floor" />
             <text x="78" y="518" class="bld-label">ARCHIVE</text>
             <g class="mascot" style="animation-delay: 1.8s">
-              <rect x="111" y="462" width="6" height="14" fill="#11182a" />
-              <circle cx="114" cy="460" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2.5" />
-              <rect x="84" y="488" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="136" y="488" width="8" height="18" rx="3" class="bld-robot" />
-              <rect x="92" y="474" width="44" height="36" rx="10" class="bld-robot" />
-              <rect x="101" y="486" width="26" height="16" rx="8" class="bld-visor" />
-              <circle cx="106" cy="494" r="3.5" fill="#67e8f9" />
-              <circle cx="122" cy="494" r="3.5" fill="#67e8f9" />
-              <rect x="105" y="498" width="18" height="4" rx="2" fill="#67e8f9" />
-              <rect x="100" y="516" width="28" height="18" rx="6" class="bld-robot" />
+              <rect x="187" y="454" width="6" height="14" fill="#11182a" />
+              <circle cx="190" cy="452" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2.5" />
+              <rect x="160" y="482" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="212" y="482" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="168" y="468" width="44" height="36" rx="10" class="bld-robot" />
+              <rect x="178" y="480" width="24" height="16" rx="8" class="bld-visor" />
+              <circle cx="182" cy="488" r="3.5" fill="#fdd70d" />
+              <circle cx="198" cy="488" r="3.5" fill="#fdd70d" />
+              <rect x="181" y="492" width="18" height="4" rx="2" fill="#fdd70d" />
+              <rect x="176" y="510" width="28" height="20" rx="6" class="bld-robot" />
               <rect
-                x="134"
-                y="508"
-                width="24"
+                x="210"
+                y="506"
+                width="20"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(24 146 512)"
+                transform="rotate(18 220 510)"
+              />
+              <rect
+                x="218"
+                y="492"
+                width="42"
+                height="9"
+                rx="3"
+                fill="#d97706"
+                stroke="#11182a"
+                stroke-width="2.5"
+              />
+              <rect
+                x="222"
+                y="501"
+                width="34"
+                height="23"
+                rx="3"
+                fill="#f9a8d4"
+                stroke="#11182a"
+                stroke-width="2.5"
               />
             </g>
             <rect
-              x="210"
+              x="262"
               y="488"
               width="64"
               height="32"
@@ -387,7 +469,7 @@
               stroke-width="3"
             />
             <rect
-              x="204"
+              x="256"
               y="478"
               width="76"
               height="14"
@@ -395,25 +477,7 @@
               stroke="#11182a"
               stroke-width="3"
             />
-            <polygon points="242,496 250,504 242,514 234,504" fill="#ec4899" />
-            <rect
-              x="300"
-              y="492"
-              width="38"
-              height="28"
-              fill="#f9a8d4"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <rect
-              x="306"
-              y="466"
-              width="30"
-              height="26"
-              fill="#67e8f9"
-              stroke="#11182a"
-              stroke-width="3"
-            />
+            <polygon points="294,496 302,504 294,514 286,504" fill="#ec4899" />
             <rect
               x="362"
               y="470"
