@@ -648,7 +648,7 @@ function onSceneLeave() {
   position: absolute;
   z-index: 2;
   left: 15%;
-  top: 5%;
+  top: 1%;
   width: 70%;
   display: block;
   background: var(--cream);
