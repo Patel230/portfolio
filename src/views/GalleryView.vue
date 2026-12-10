@@ -10,43 +10,42 @@
 
     <section class="gallery-section">
       <div class="container">
-        <TransitionGroup name="gallery-grid" tag="div" class="gallery-grid">
+        <TransitionGroup
+          name="gallery-grid"
+          tag="div"
+          class="gallery-grid"
+          role="list"
+          aria-label="All gallery projects"
+        >
           <button
             v-for="project in galleryProjects"
             :key="project.id"
             class="gallery-item"
+            role="listitem"
             :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
             @click="lightbox?.open(project, $event.currentTarget)"
           >
-            <div class="image-wrapper">
+            <span class="image-wrapper">
               <img
                 :src="thumbSrc(project.thumbnail)"
                 :alt="`${project.name} project screenshot`"
                 loading="lazy"
+                decoding="async"
                 class="gallery-image"
                 @error="handleImageError"
               />
-              <div class="image-count-badge">
-                <LucideImages class="badge-icon" aria-hidden="true" />
+              <span class="image-count-badge">
+                <LucideImages :size="13" aria-hidden="true" />
                 {{ project.images.length }}
-              </div>
-              <div class="overlay">
-                <div class="overlay-content">
-                  <span class="overlay-title">
-                    {{ project.name }}
-                  </span>
-                  <p class="overlay-description">
-                    {{ project.description }}
-                  </p>
-                  <div class="tech-tags">
-                    <span v-for="tech in project.tech.slice(0, 3)" :key="tech" class="tech-tag">
-                      {{ tech }}
-                    </span>
-                  </div>
-                  <span class="view-full">View All {{ project.images.length }} Images</span>
-                </div>
-              </div>
-            </div>
+              </span>
+            </span>
+            <span class="gallery-name">{{ project.name }}</span>
+            <span class="gallery-desc">{{ project.description }}</span>
+            <span class="gallery-tech">
+              <span v-for="tech in project.tech.slice(0, 3)" :key="tech" class="tech-tag">
+                {{ tech }}
+              </span>
+            </span>
           </button>
         </TransitionGroup>
       </div>
@@ -70,6 +69,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .gallery-page {
   min-height: 100vh;
   padding-top: 70px;
+  background-color: var(--bg-primary);
 }
 
 .creations-hero {
@@ -93,9 +93,11 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .creations-title {
+  font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 12px;
+  color: var(--text-primary);
 }
 
 .creations-subtitle {
@@ -106,206 +108,128 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 
 .gallery-section {
   background-color: var(--bg-primary);
-  padding: 80px 0;
+  padding: 72px 0 88px;
 }
 
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  gap: 40px 24px;
 }
 
 .gallery-item {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  transition: all 0.2s ease;
   display: block;
   width: 100%;
   padding: 0;
-  text-align: inherit;
-  font: inherit;
+  background: none;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   color: inherit;
-}
-
-.gallery-item:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
-
-.gallery-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.gallery-item:focus-visible .overlay {
-  opacity: 1;
 }
 
 .image-wrapper {
   position: relative;
-  aspect-ratio: 16/10;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
   overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-tertiary);
 }
 
 .gallery-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  display: block;
+  transition: transform 0.35s var(--ease-spring);
 }
 
 .gallery-item:hover .gallery-image {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .image-count-badge {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  display: flex;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.375rem 0.75rem;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-primary);
-  z-index: 2;
+  gap: 5px;
+  background: #11182a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
 }
 
-.badge-icon {
-  width: 1rem;
-  height: 1rem;
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(13, 13, 13, 0.95) 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.gallery-item:hover .overlay {
-  opacity: 1;
-}
-
-.overlay-content {
-  transform: translateY(10px);
-  transition: transform 0.3s ease;
-}
-
-.gallery-item:hover .overlay-content {
-  transform: translateY(0);
-}
-
-.overlay-title {
-  font-size: 1.25rem;
+.gallery-name {
+  display: block;
+  padding-top: 12px;
+  font-size: 18px;
+  line-height: 24px;
   font-weight: 600;
   color: var(--text-primary);
-  margin: 0 0 0.25rem;
+  transition: color 0.15s ease-out;
 }
 
-.overlay-description {
-  font-size: 0.875rem;
+.gallery-item:hover .gallery-name {
+  color: var(--accent);
+}
+
+.gallery-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
   color: var(--text-secondary);
-  margin: 0 0 0.75rem;
 }
 
-.tech-tags {
+.gallery-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-bottom: 0.75rem;
+  gap: 6px;
+  margin-top: 10px;
 }
 
 .tech-tag {
-  padding: 4px 12px;
-  background-color: var(--bg-tertiary);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  font-size: 0.75rem;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-secondary);
-  font-weight: 500;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 6px;
 }
 
-.view-full {
-  font-size: 0.875rem;
-  color: var(--accent);
-  font-weight: 500;
+.gallery-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
 }
 
-.gallery-grid-move,
 .gallery-grid-enter-active,
 .gallery-grid-leave-active {
-  transition: all 0.4s ease;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-spring);
 }
 
-.gallery-grid-enter-from,
-.gallery-grid-leave-to {
+.gallery-grid-enter-from {
   opacity: 0;
-  transform: scale(0.9);
-}
-
-.gallery-grid-leave-active {
-  position: absolute;
-}
-
-@media (max-width: 767px) {
-  .creations-hero {
-    padding: 40px 0 50px;
-  }
-
-  .creations-title {
-    font-size: 1.75rem;
-  }
-
-  .gallery-section {
-    padding: 50px 0;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 479px) {
-  .creations-hero {
-    padding: 30px 0 40px;
-  }
-
-  .creations-title {
-    font-size: 1.25rem;
-  }
-
-  .creations-subtitle {
-    font-size: 0.85rem;
-  }
-
-  .gallery-section {
-    padding: 32px 0;
-  }
-}
-
-@media (max-width: 319px) {
-  .creations-title {
-    font-size: 1.1rem;
-  }
+  transform: translateY(14px) scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-item:hover {
-    transform: none;
+  .gallery-image {
+    transition: none;
   }
 
   .gallery-item:hover .gallery-image {

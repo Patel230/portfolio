@@ -1,17 +1,16 @@
 <template>
   <section id="github" class="section github" aria-labelledby="github-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal><span class="num">07</span> GitHub</span>
+      <span class="section-label fade-in-up" data-reveal>GitHub</span>
       <h2 id="github-heading" class="section-title fade-in-up" data-reveal>
-        <LucideGithub class="title-icon" aria-hidden="true" />
-        Stats &amp; Activity
+        Stats &amp; <span class="text-blue">activity.</span>
       </h2>
 
       <div class="github-grid">
         <!-- Stats Card -->
         <div class="gh-card stats-card fade-in-up stagger-1" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: rgba(255, 215, 0, 0.12); color: #ffd700">
+            <span class="card-icon" style="background: rgba(4, 93, 243, 0.12); color: #045df3">
               <LucideBarChart2 :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">GitHub Stats</span>
@@ -38,7 +37,7 @@
               src="/github/stats.svg"
               alt="GitHub stats for Patel230"
               class="stats-img"
-              loading="lazy"
+              decoding="async"
               @load="handleStatsLoad"
               @error="handleStatsError"
             />
@@ -67,7 +66,7 @@
               src="/github/streak.svg"
               alt="GitHub streak for Patel230"
               class="stats-img"
-              loading="lazy"
+              decoding="async"
               @load="streakLoaded = true"
               @error="streakError = true"
             />
@@ -107,7 +106,7 @@
                 class="org-avatar"
                 width="36"
                 height="36"
-                loading="lazy"
+                decoding="async"
               />
               <div class="org-info">
                 <span class="org-name">{{ org.login }}</span>
@@ -166,7 +165,7 @@
               src="/github/top-langs.svg"
               alt="Top languages for Patel230"
               class="stats-img"
-              loading="lazy"
+              decoding="async"
               @load="langsLoaded = true"
               @error="langsError = true"
             />
@@ -181,7 +180,6 @@
 <script setup>
 import { ref } from 'vue'
 import {
-  Github as LucideGithub,
   BarChart2 as LucideBarChart2,
   Flame as LucideFlame,
   Code2 as LucideCode2,
@@ -227,10 +225,6 @@ const linkIcons = {
   color: #9ca3af;
   width: 28px;
   height: 28px;
-}
-
-.section-label {
-  color: #9ca3af;
 }
 
 /* ── Grid layout ── */
@@ -331,8 +325,14 @@ const linkIcons = {
 }
 
 /* ── Stats images ── */
+/* Committed stat snapshots are dark-themed SVGs (upstream services are
+   currently unavailable for light variants), so they sit on a permanent
+   dark inset that reads correctly in both themes. */
 .stats-img-link {
   display: block;
+  background: #0f1115;
+  border-radius: 8px;
+  padding: 10px;
 }
 
 .stats-img {

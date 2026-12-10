@@ -155,9 +155,10 @@ defineExpose({ open: openLightbox })
   right: 1.5rem;
   padding: 0.875rem;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
-  color: var(--text-primary);
+  /* Overlay is always dark — keep text light in both themes. */
+  color: #ffffff;
   cursor: pointer;
   transition: all 0.2s;
   z-index: 10;
@@ -183,12 +184,12 @@ defineExpose({ open: openLightbox })
   font-family: var(--font-display);
   font-size: 1.875rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #ffffff;
   margin: 0 0 0.5rem;
 }
 
 .lightbox-description {
-  color: var(--text-secondary);
+  color: #a7adb8;
   margin: 0 0 1rem;
   line-height: 1.6;
 }
@@ -202,11 +203,11 @@ defineExpose({ open: openLightbox })
 
 .tech-tag {
   padding: 5px 12px;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid rgba(255, 215, 0, 0.25);
+  background: rgba(47, 123, 255, 0.18);
+  border: 1px solid rgba(47, 123, 255, 0.45);
   border-radius: 4px;
   font-size: 0.75rem;
-  color: var(--accent);
+  color: #7db4ff;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -220,16 +221,16 @@ defineExpose({ open: openLightbox })
 .carousel-nav {
   padding: 0.875rem;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
-  color: var(--text-primary);
+  color: #ffffff;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .carousel-nav:hover:not(:disabled) {
-  background: rgba(255, 215, 0, 0.2);
-  border-color: rgba(255, 215, 0, 0.4);
+  background: rgba(4, 93, 243, 0.4);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .carousel-nav:disabled {
@@ -242,8 +243,8 @@ defineExpose({ open: openLightbox })
   aspect-ratio: 16/9;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: #0f1115;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .carousel-image {
@@ -271,14 +272,14 @@ defineExpose({ open: openLightbox })
 
 .image-counter {
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: #a7adb8;
   margin-bottom: 0.25rem;
   font-weight: 500;
 }
 
 .image-caption {
   font-size: 1rem;
-  color: var(--text-primary);
+  color: #ffffff;
   margin: 0;
 }
 

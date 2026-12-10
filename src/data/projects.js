@@ -9,6 +9,7 @@ export const projects = [
   },
   {
     title: 'Reflect',
+    stars: 7,
     description:
       'Model-agnostic AI coding agent for the terminal — reads code, edits files, runs tests and manages git. By GrayCodeAI.',
     tech: ['Go', 'AI Agents', 'MCP', 'CLI'],
@@ -19,6 +20,9 @@ export const projects = [
   },
   {
     title: 'GraphDone',
+    thumb: '/images/gallery/graphdone/01-thumb.webp',
+    galleryId: 'graphdone',
+    stars: 2,
     description:
       'One graph of work where people and AI agents collaborate as peers — open-source Core (React, GraphQL API, MCP server) hosted at graphdone.com.',
     tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Neo4j', 'Cloudflare'],
@@ -37,6 +41,8 @@ export const projects = [
   },
   {
     title: 'Awesome Horizon',
+    thumb: '/images/gallery/horizon/01-thumb.webp',
+    galleryId: 'horizon',
     description: 'Curated collection of 140,000+ STEAM educational resources.',
     tech: ['Vue.js', 'Vercel', 'Open Source'],
     featured: true,
@@ -46,6 +52,8 @@ export const projects = [
   },
   {
     title: 'TaskDone',
+    thumb: '/images/gallery/taskdone/01-thumb.webp',
+    galleryId: 'taskdone',
     description:
       'Gamified task manager with projects, focus sessions, companions, and co-op challenges.',
     tech: ['TypeScript', 'Next.js', 'SQLite', 'Drizzle', 'Cloudflare'],
@@ -55,6 +63,8 @@ export const projects = [
   },
   {
     title: 'Awesome Skills',
+    thumb: '/images/gallery/awesomeskills/01-thumb.webp',
+    galleryId: 'awesomeskills',
     description: '5,100+ AI development resources for Systems, Kits, Intelligence.',
     tech: ['TypeScript', 'Next.js', 'Vercel'],
     link: 'https://awesome-skills-eight.vercel.app/',
@@ -63,6 +73,8 @@ export const projects = [
   },
   {
     title: 'Growth',
+    thumb: '/images/gallery/growth/01-thumb.webp',
+    galleryId: 'growth',
     description: 'Personal growth tracker with habit building, journaling, and progress analytics.',
     tech: ['TypeScript', 'Next.js', 'Analytics'],
     link: null,
@@ -71,6 +83,8 @@ export const projects = [
   },
   {
     title: 'MindShift',
+    thumb: '/images/gallery/mindshift/01-thumb.webp',
+    galleryId: 'mindshift',
     description: 'Book summary platform with 1000+ titles, audio summaries, and key takeaways.',
     tech: ['TypeScript', 'Next.js', 'Audio'],
     link: null,
@@ -79,6 +93,7 @@ export const projects = [
   },
   {
     title: 'Relay',
+    stars: 4,
     description:
       'Universal LLM provider runtime — one interface for every model: authentication, routing, streaming, retries, and caching. By GrayCodeAI.',
     tech: ['Go', 'LLM Gateway', 'Streaming', 'Open Source'],
@@ -88,6 +103,7 @@ export const projects = [
   },
   {
     title: 'Trace',
+    thumb: '/images/fresh/trace-thumb.webp',
     description:
       'Local history for coding agents — every turn captured locally, with rewrite-proof line blame, rewind/fork per turn, and verified project memory in one fast Go CLI.',
     tech: ['Go', 'SQLite', 'CLI', 'MCP'],
@@ -98,6 +114,7 @@ export const projects = [
   },
   {
     title: 'Vaultly',
+    thumb: '/images/fresh/vaultly-thumb.webp',
     description:
       'Credential infrastructure for AI agents — agents can use your keys through approved MCP tools without ever seeing them. Local encrypted vaults, Cloudflare deploys, tamper-evident audit log.',
     tech: ['Rust', 'MCP', 'Cloudflare Workers', 'Encryption'],
@@ -107,6 +124,8 @@ export const projects = [
   },
   {
     title: 'Postly',
+    thumb: '/images/gallery/postly/01-thumb.webp',
+    galleryId: 'postly',
     description: 'One post, every platform — multi-channel publishing, scheduling, and automation.',
     tech: ['React', 'Node.js', 'MongoDB', 'AI Agents'],
     featured: true,
@@ -116,6 +135,8 @@ export const projects = [
   },
   {
     title: 'GATE 2027',
+    thumb: '/images/gallery/gate2027/01-thumb.webp',
+    galleryId: 'gate2027',
     description:
       'Daily General Aptitude and Engineering Mathematics practice with 54 full tests for GATE 2027.',
     tech: ['Next.js', 'TypeScript', 'Analytics', 'Gamification'],
@@ -125,7 +146,21 @@ export const projects = [
     color: '#2563eb'
   },
   {
+    title: 'GATE And Tech',
+    description:
+      'Exam preparation platform for GATE and PGEE with practice questions and test series.',
+    tech: ['TypeScript', 'Next.js', 'Education'],
+    thumb: '/images/gallery/gateandtech/01-thumb.webp',
+    galleryId: 'gateandtech',
+    link: 'https://gateandtech.in/',
+    icon: 'book-open',
+    color: '#f59e0b'
+  },
+  {
     title: 'Tracker',
+    thumb: '/images/gallery/tracker/01-thumb.webp',
+    galleryId: 'tracker',
+    stars: 1,
     description:
       'Kanban-style job application tracker for students — pipeline stages, salary tracking, reminders, and analytics.',
     tech: ['React', 'TypeScript', 'Hono', 'Cloudflare Workers', 'D1'],
@@ -135,6 +170,7 @@ export const projects = [
   },
   {
     title: 'Miles',
+    thumb: '/images/fresh/miles-thumb.webp',
     description:
       'Mileage, tolls, expenses, invoices, and income in one workspace for independent work — web app plus background trip tracking on mobile.',
     tech: ['React', 'Hono', 'Cloudflare Workers', 'D1', 'Expo'],
@@ -144,6 +180,7 @@ export const projects = [
   },
   {
     title: 'Duno',
+    thumb: '/images/fresh/duno-thumb.webp',
     description:
       'A persistent AI coworker workspace — assign research, prepare drafts, and review decisions, with context kept in one private workspace.',
     tech: ['TypeScript', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects'],

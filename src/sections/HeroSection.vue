@@ -1,507 +1,824 @@
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <div class="hero-content">
-        <!-- Status Pill Badge -->
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>Currently @ OmniNode · AI Infrastructure</span>
-        </div>
-        <div class="hero-image" :class="{ fallback: imageError }">
-          <img
-            v-if="!imageError"
-            src="/lakshman.jpg"
-            alt="Lakshman Patel - Full Stack AI Engineer"
-            loading="eager"
-            width="150"
-            height="150"
-            decoding="async"
-            @error="handleImageError"
-          />
-          <span v-else class="initials" aria-hidden="true">LP</span>
-        </div>
-        <h1 id="hero-title" class="hero-title">Lakshman Patel</h1>
-        <p class="hero-subtitle">
-          <!-- Animated text is hidden from AT (it would re-announce on every
-               keystroke); screen readers get the full role list instead -->
-          <span class="sr-only">{{ roles.join(', ') }}</span>
-          <span class="typing-wrapper" aria-hidden="true">
-            <span class="typing-text">{{ displayText }}</span>
-            <span class="cursor" :class="{ blink: showCursor }">|</span>
-          </span>
+    <div class="hero-inner">
+      <div class="hero-text fade-in-up" data-reveal>
+        <p class="sr-only">
+          Lakshman Patel — Full Stack AI Engineer, AI Agent Systems Builder, Open Source
+          Contributor.
         </p>
+        <p class="hero-sticker">
+          <span class="hero-sticker-dot" aria-hidden="true"></span>
+          Currently @
+          <a href="https://omninode.ai/" target="_blank" rel="noopener noreferrer">OmniNode</a>
+        </p>
+        <h1 id="hero-title" class="hero-title">
+          I build real things<br class="hero-br" />
+          with AI.
+          <span class="text-blue"
+            >And ship<br class="hero-br" />
+            them end to end.</span
+          >
+        </h1>
         <p class="hero-description">
           I build production-ready full-stack applications with AI at their core — Python,
-          TypeScript, Go, Vue &amp; React, on Cloudflare and AWS infrastructure.
+          TypeScript and Go — and show you exactly how they run.<br class="hero-br-x" />
+          I founded
+          <a
+            class="inline-link"
+            href="https://graycodeai.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-pink" aria-hidden="true"
+              ><Icon name="bot" :size="15" /></span
+            >GrayCodeAI</a
+          >
+          and
+          <a
+            class="inline-link"
+            href="https://gateandtech.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-yellow" aria-hidden="true"
+              ><Icon name="graduation-cap" :size="15" /></span
+            >GATEAndTech</a
+          >, co-created
+          <a
+            class="inline-link"
+            href="https://graphdone.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-blue" aria-hidden="true"
+              ><Icon name="git-branch" :size="15" /></span
+            >GraphDone</a
+          >
+          and build
+          <a
+            class="inline-link"
+            href="https://github.com/GrayCodeAI/reflect"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-orange" aria-hidden="true"
+              ><Icon name="cpu" :size="15" /></span
+            >Reflect</a
+          >
+          at
+          <a
+            class="inline-link"
+            href="https://riverraftlabs.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-blue" aria-hidden="true"
+              ><Icon name="sparkles" :size="15" /></span
+            >RiverRaftLabs</a
+          >. Before that, I built backend systems for 100+ autonomous tractors at
+          <a
+            class="inline-link"
+            href="https://www.monarchone.ai/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-orange" aria-hidden="true"
+              ><Icon name="tractor" :size="15" /></span
+            >Monarch Tractor</a
+          >.
         </p>
-        <!-- Hero Quick Stats Bar -->
-        <div class="hero-stats">
-          <div class="stat-box">
-            <span class="stat-val">3+</span>
-            <span class="stat-lbl">Years Exp.</span>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-box">
-            <span class="stat-val">30+</span>
-            <span class="stat-lbl">Projects</span>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="stat-box">
-            <span class="stat-val">13K+</span>
-            <span class="stat-lbl">Contributions</span>
-          </div>
-        </div>
         <div class="hero-links">
           <a href="#projects" class="btn btn-primary">
-            <span>View Projects</span>
+            See my work
             <LucideArrowDown class="btn-arrow" aria-hidden="true" />
           </a>
-          <a href="#contact" class="btn btn-outline">
-            <span>Contact</span>
-            <LucideArrowRight class="btn-arrow" aria-hidden="true" />
-          </a>
+          <a href="#contact" class="hero-ghost">Get in touch <span aria-hidden="true">→</span></a>
         </div>
+        <p class="hero-stats-line">
+          <strong>3+</strong> years experience <span aria-hidden="true">·</span>
+          <strong>30+</strong> projects shipped <span aria-hidden="true">·</span>
+          <strong>13K+</strong> GitHub contributions
+        </p>
+      </div>
+
+      <div
+        class="hero-scene fade-in-up"
+        data-reveal
+        @mousemove="onSceneMove"
+        @mouseenter="stopHeroTimer"
+        @mouseleave="onSceneLeave"
+        @focusin="stopHeroTimer"
+        @focusout="startHeroTimer"
+      >
+        <div class="scene-grid" aria-hidden="true"></div>
+        <PixelCubes />
+        <svg class="scene-sun" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <rect x="30" y="6" width="8" height="16" fill="#fdd70d" />
+          <rect x="30" y="78" width="8" height="16" fill="#fdd70d" />
+          <rect x="6" y="30" width="16" height="8" fill="#fdd70d" />
+          <rect x="78" y="30" width="16" height="8" fill="#fdd70d" />
+          <rect x="14" y="14" width="8" height="8" fill="#fdd70d" />
+          <rect x="78" y="14" width="8" height="8" fill="#fdd70d" />
+          <rect x="14" y="78" width="8" height="8" fill="#fdd70d" />
+          <rect x="78" y="78" width="8" height="8" fill="#fdd70d" />
+          <rect
+            x="26"
+            y="26"
+            width="48"
+            height="48"
+            fill="#fdd70d"
+            stroke="#e17e1b"
+            stroke-width="5"
+          />
+          <rect x="38" y="38" width="24" height="24" fill="#e17e1b" transform="rotate(45 50 50)" />
+        </svg>
+        <svg class="scene-cloud cloud-a" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
+          <rect x="36" y="0" width="48" height="8" fill="#d7e5fd" />
+          <rect x="16" y="8" width="88" height="8" fill="#d7e5fd" />
+          <rect x="0" y="16" width="120" height="8" fill="#d7e5fd" />
+        </svg>
+        <svg class="scene-cloud cloud-b" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
+          <rect x="36" y="0" width="48" height="8" fill="#d7e5fd" />
+          <rect x="16" y="8" width="88" height="8" fill="#d7e5fd" />
+          <rect x="0" y="16" width="120" height="8" fill="#d7e5fd" />
+        </svg>
+        <div class="scene-building building-l" aria-hidden="true"></div>
+        <div class="scene-building building-r" aria-hidden="true"></div>
+        <a
+          ref="sceneCardRef"
+          class="scene-card"
+          :href="heroSlides[heroIndex].href"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`${heroSlides[heroIndex].label} — ${heroSlides[heroIndex].sub}`"
+        >
+          <span class="scene-card-media">
+            <img
+              v-for="(slide, i) in heroSlides"
+              :key="slide.src"
+              :src="slide.src"
+              alt=""
+              aria-hidden="true"
+              width="640"
+              height="400"
+              :fetchpriority="i === 0 ? 'high' : 'auto'"
+              decoding="async"
+              class="scene-slide"
+              :class="{ 'is-active': i === heroIndex }"
+              @error="handleImageError"
+            />
+          </span>
+          <span :key="heroIndex" class="scene-card-bar">
+            <Icon name="git-branch" :size="16" aria-hidden="true" />
+            {{ heroSlides[heroIndex].label }}
+            <span class="scene-card-sub">{{ heroSlides[heroIndex].sub }}</span>
+          </span>
+        </a>
+        <div class="scene-dots" role="group" aria-label="Hero screenshots">
+          <button
+            v-for="(slide, i) in heroSlides"
+            :key="slide.label"
+            type="button"
+            class="scene-dot"
+            :class="{ 'is-active': i === heroIndex }"
+            :aria-label="`Show ${slide.label} screenshot`"
+            :aria-current="i === heroIndex ? 'true' : undefined"
+            @click="goSlide(i)"
+          ></button>
+        </div>
+        <a
+          class="scene-tag tag-reflect"
+          href="https://github.com/GrayCodeAI/reflect"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Reflect</a
+        >
+        <a
+          class="scene-tag tag-relay"
+          href="https://github.com/GrayCodeAI/relay"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Relay</a
+        >
+        <a
+          class="scene-tag tag-trace"
+          href="https://usetrace.si/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Trace</a
+        >
+        <a
+          class="scene-tag tag-vaultly"
+          href="https://usevaultly.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Vaultly</a
+        >
       </div>
     </div>
+    <div class="hero-ground" aria-hidden="true"></div>
+    <div class="hero-fringe" aria-hidden="true"></div>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { ArrowDown as LucideArrowDown, ArrowRight as LucideArrowRight } from 'lucide-vue-next'
-import { useTypingEffect } from '@/composables/useTypingEffect.js'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ArrowDown as LucideArrowDown } from 'lucide-vue-next'
+import { Icon } from '@/components'
+import PixelCubes from '@/components/three/PixelCubes.vue'
+import { handleImageError } from '@/utils/galleryImages.js'
+import { prefersReducedMotion } from '@/utils/motion.js'
 
-const imageError = ref(false)
+// Best project screenshots, auto-rotating every 10s (paused on hover,
+// focus, hidden tab, or reduced motion).
+const heroSlides = [
+  {
+    src: '/images/gallery/graycodeai/01-thumb.webp',
+    label: 'graycodeai.com',
+    sub: 'founded by Lakshman Patel · Reflect & Relay',
+    href: 'https://graycodeai.com/'
+  },
+  {
+    src: '/images/gallery/gateandtech/01-thumb.webp',
+    label: 'gateandtech.in',
+    sub: 'EdTech platform founded by Lakshman Patel',
+    href: 'https://gateandtech.in/'
+  },
+  {
+    src: '/images/gallery/tracker/01-thumb.webp',
+    label: 'tracker.lakshmanp.com',
+    sub: 'job hunt, run like a pipeline',
+    href: 'https://tracker.lakshmanp.com/'
+  },
+  {
+    src: '/images/gallery/gate2027/01-thumb.webp',
+    label: 'gate2027.gateandtech.in',
+    sub: 'daily GATE practice that sticks',
+    href: 'https://gate2027.gateandtech.in/'
+  },
+  {
+    src: '/images/gallery/postly/01-thumb.webp',
+    label: 'postlysocial.net',
+    sub: 'one post, every platform',
+    href: 'https://postlysocial.net/'
+  }
+]
+const heroIndex = ref(0)
+let heroTimer = null
 
-const handleImageError = () => {
-  imageError.value = true
+function stopHeroTimer() {
+  if (heroTimer) {
+    clearInterval(heroTimer)
+    heroTimer = null
+  }
 }
 
-const roles = ['Full Stack AI Engineer', 'AI Agent Systems Builder', 'Open Source Contributor']
-const { displayText, showCursor } = useTypingEffect(roles)
+function startHeroTimer() {
+  stopHeroTimer()
+  if (prefersReducedMotion()) return
+  heroTimer = setInterval(() => {
+    if (!document.hidden) heroIndex.value = (heroIndex.value + 1) % heroSlides.length
+  }, 10000)
+}
+
+function goSlide(i) {
+  heroIndex.value = i
+  startHeroTimer()
+}
+
+function onHeroVisibility() {
+  if (document.hidden) stopHeroTimer()
+  else startHeroTimer()
+}
+
+onMounted(() => {
+  startHeroTimer()
+  document.addEventListener('visibilitychange', onHeroVisibility)
+})
+
+onBeforeUnmount(() => {
+  stopHeroTimer()
+  document.removeEventListener('visibilitychange', onHeroVisibility)
+})
+
+const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
+const finePointer =
+  typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
+
+// Subtle 3D tilt of the screenshot card as the pointer crosses the scene.
+function onSceneMove(e) {
+  if (!finePointer || prefersReducedMotion() || !sceneCardRef.value) return
+  const rect = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect()
+  const px = (e.clientX - rect.left) / rect.width - 0.5
+  const py = (e.clientY - rect.top) / rect.height - 0.5
+  sceneCardRef.value.style.transform = `perspective(900px) rotate(-2deg) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg)`
+}
+
+function onSceneLeave() {
+  if (sceneCardRef.value) sceneCardRef.value.style.transform = ''
+  startHeroTimer()
+}
 </script>
 
 <style scoped>
 .hero {
-  min-height: auto;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-inner {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 30px 0 40px;
+  padding: 48px 16px 0;
+}
+
+.hero-text {
   position: relative;
+  z-index: 2;
 }
 
-.hero-content {
-  max-width: 700px;
-  margin: 0 auto;
-  text-align: center;
-  position: relative;
-  z-index: 1;
+@media (min-width: 640px) {
+  .hero-inner {
+    padding: 64px 40px 0;
+  }
 }
 
-/* Soft ambient glow behind the hero for depth */
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -20%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 720px;
-  height: 720px;
-  max-width: 100vw;
-  background: radial-gradient(
-    circle,
-    rgba(255, 215, 0, 0.07) 0%,
-    rgba(255, 215, 0, 0.03) 40%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
+@media (min-width: 1280px) {
+  .hero-inner {
+    flex-direction: row;
+    align-items: center;
+    min-height: 700px;
+    padding: 56px 0 14px max(40px, calc(50% - 625px));
+  }
+
+  .hero-text {
+    width: 620px;
+    flex-shrink: 0;
+    padding: 0;
+  }
 }
 
-.status-pill {
+.hero-sticker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
-  background: rgba(255, 215, 0, 0.08);
-  border: 1px solid rgba(255, 215, 0, 0.25);
-  padding: 6px 14px;
-  border-radius: 20px;
-  margin-bottom: 18px;
-  letter-spacing: 0.02em;
+  padding: 6px 12px;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+  box-shadow: -3px 3px 0 #11182a;
+  margin-bottom: 24px;
 }
 
-.status-dot {
+.hero-sticker a {
+  color: #ffffff;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.hero-sticker-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
-  animation: pulseDot 2s infinite ease-in-out;
-}
-
-@keyframes pulseDot {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 0.5;
-  }
-}
-
-.hero-stats {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  margin: 24px auto 32px;
-  padding: 16px 28px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(12px);
-  max-width: 520px;
-}
-
-.stat-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.stat-val {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--accent);
-  line-height: 1.1;
-}
-
-.stat-lbl {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.stat-sep {
-  width: 1px;
-  height: 28px;
-  background: var(--border);
-}
-
-.hero-image {
-  width: 140px;
-  height: 140px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--accent);
-  box-shadow:
-    0 0 0 1px rgba(255, 215, 0, 0.2),
-    0 20px 50px rgba(0, 0, 0, 0.4);
-  transition:
-    transform 0.35s var(--ease-spring),
-    box-shadow 0.35s var(--ease-spring),
-    border-color 0.35s var(--ease-spring);
-  will-change: transform;
-  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-
-.hero-image:hover {
-  transform: scale(1.05) translateY(-5px);
-  border-color: var(--accent);
-  box-shadow:
-    0 0 0 1px var(--accent),
-    0 30px 60px rgba(0, 0, 0, 0.5);
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  border-radius: 50%;
-}
-
-.hero-image.fallback {
-  background-color: var(--accent);
-}
-
-.initials {
-  font-size: 4rem;
-  font-weight: 800;
-  color: var(--bg-primary);
-  font-family: var(--font-display);
+  background: #ffffff;
+  flex: 0 0 auto;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: 3.5rem;
-  font-weight: 800;
-  margin-bottom: 16px;
-  color: var(--accent);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  font-weight: 700;
+  /* Pixelify Sans runs wider than Ansub's OffBit, so the mobile size is
+     stepped down to keep lines inside a 360px viewport. */
+  font-size: 32px;
+  line-height: 36px;
+  color: var(--ink);
 }
 
-.hero-subtitle {
-  font-size: 1.25rem;
-  color: var(--accent);
-  margin-bottom: 24px;
-  min-height: 1.5em;
-  font-weight: 500;
-  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+@media (min-width: 480px) {
+  .hero-title {
+    font-size: 40px;
+    line-height: 44px;
+  }
 }
 
-.typing-wrapper {
-  display: inline;
-  white-space: nowrap;
+.hero-br {
+  display: none;
 }
 
-.typing-text {
-  display: inline;
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: 56px;
+    line-height: 60px;
+  }
+
+  .hero-br {
+    display: inline;
+  }
 }
 
-.cursor {
-  color: var(--accent);
-  font-weight: 300;
-  display: inline;
-  margin-left: 2px;
-  vertical-align: baseline;
-  opacity: 1;
-}
-
-.cursor.blink {
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
+@media (min-width: 1280px) {
+  .hero-title {
+    font-size: 64px;
+    line-height: 68px;
   }
 }
 
 .hero-description {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-bottom: 48px;
-  line-height: 1.9;
-  max-width: 580px;
-  margin-left: auto;
-  margin-right: auto;
-  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  max-width: 600px;
+  padding-top: 24px;
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .hero-description {
+    padding-top: 28px;
+    font-size: 20px;
+    line-height: 36px;
+  }
+}
+
+.hero-br-x {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .hero-br-x {
+    display: inline;
+  }
+}
+
+.inline-link {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.inline-link:hover {
+  color: var(--accent);
+}
+
+.inline-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1.5px solid #11182a;
+  box-shadow: 2px 2px 0 #11182a;
+  margin: 0 7px;
+  vertical-align: -7px;
+}
+
+.chip-blue {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.chip-pink {
+  background: var(--pink);
+  color: #11182a;
+}
+
+.chip-yellow {
+  background: var(--yellow);
+  color: #11182a;
+}
+
+.chip-orange {
+  background: var(--orange);
+  color: #ffffff;
 }
 
 .hero-links {
   display: flex;
-  gap: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
-  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
-}
-
-.hero-links .btn {
-  min-width: 160px;
-  padding: 16px 32px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  border-radius: 12px;
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  padding-top: 28px;
 }
 
 .btn-arrow {
   width: 18px;
   height: 18px;
+}
+
+.hero-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #6b7280;
+  padding: 6px 2px;
+}
+
+.hero-ghost span {
   transition: transform 0.2s var(--ease-spring);
 }
 
-.hero-links .btn-primary:hover .btn-arrow {
-  transform: translateY(2px);
+.hero-ghost:hover {
+  color: var(--ink);
 }
 
-.hero-links .btn-outline:hover .btn-arrow {
-  transform: translateX(3px);
+.hero-ghost:hover span {
+  transform: translateX(4px);
 }
 
-.hero-links .btn-primary {
+.hero-stats-line {
+  padding-top: 26px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hero-stats-line strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 2px;
+}
+
+.hero-stats-line span[aria-hidden='true'] {
+  margin: 0 5px;
+}
+
+/* ── Scene (right visual) ── */
+.hero-scene {
+  position: relative;
+  width: 100%;
+  max-width: 787px;
+  aspect-ratio: 787 / 558;
+  margin: 40px auto 0;
+}
+
+@media (min-width: 1280px) {
+  .hero-scene {
+    position: absolute;
+    bottom: 0;
+    left: calc(max(40px, 50% - 625px) + 573px);
+    width: min(787px, calc(100% - max(40px, 50% - 625px) - 573px));
+    max-width: none;
+    margin: 0;
+  }
+}
+
+.scene-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(var(--grid-dot) 1.2px, transparent 1.3px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    26px 26px,
+    64px 64px,
+    64px 64px;
+}
+
+.scene-sun {
+  position: absolute;
+  top: 1%;
+  right: 4%;
+  width: 13%;
+  height: auto;
+}
+
+.scene-cloud {
+  position: absolute;
+  height: auto;
+  animation: cloudDrift 16s steps(10) infinite alternate;
+}
+
+.cloud-a {
+  left: 4%;
+  top: 18%;
+  width: 14%;
+  --dx: 26px;
+}
+
+.cloud-b {
+  right: 14%;
+  top: 38%;
+  width: 10%;
+  --dx: -22px;
+  animation-duration: 22s;
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--dx, 24px));
+  }
+}
+
+.scene-building {
+  position: absolute;
+  bottom: 0;
+  width: 11.5%;
   background: var(--accent);
-  color: #000;
-  border: none;
-  box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
 }
 
-.hero-links .btn-primary:hover {
-  background: var(--accent-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(255, 215, 0, 0.5);
+.scene-building::after {
+  content: '';
+  position: absolute;
+  inset: 20% 12% 8%;
+  background-image: radial-gradient(#ffffff 3px, transparent 3.5px);
+  background-size: 17px 21px;
 }
 
-.hero-links .btn-outline {
+.building-l {
+  left: 5%;
+  height: 36%;
+  clip-path: polygon(0 14%, 68% 14%, 68% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.building-r {
+  right: 2%;
+  height: 44%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 12%, 32% 12%, 32% 0);
+}
+
+.scene-card {
+  position: absolute;
+  z-index: 2;
+  left: 15%;
+  top: 5%;
+  width: 70%;
+  display: block;
+  background: var(--cream);
+  border: 3px solid var(--accent);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: -6px 6px 0 #11182a;
+  transform: rotate(-2deg);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.scene-card:hover {
+  transform: rotate(-1deg) translateY(-4px);
+}
+
+.scene-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #0d1117;
+  overflow: hidden;
+}
+
+.scene-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.scene-slide.is-active {
+  opacity: 1;
+}
+
+.scene-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1%;
+  display: flex;
+  gap: 12px;
+  z-index: 4;
+}
+
+.scene-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--ink);
   background: transparent;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.hero-links .btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-3px);
+.scene-dot.is-active {
+  background: var(--accent);
 }
 
-/* Tablet (768px - 1023px) */
-@media (max-width: 1023px) and (min-width: 768px) {
-  .hero {
-    min-height: auto;
-    padding: 100px 0 60px;
-  }
-
-  .hero-image {
-    width: 140px;
-    height: 140px;
-    margin-bottom: 32px;
-  }
-
-  .hero-title {
-    font-size: 2.75rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.15rem;
-  }
-
-  .hero-description {
-    font-size: 1rem;
-  }
+.scene-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-/* Mobile Large (480px - 767px) */
-@media (max-width: 767px) and (min-width: 480px) {
-  .hero {
-    min-height: auto;
-    padding: 80px 0 50px;
-  }
+.scene-card-bar {
+  animation: barIn 0.45s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  border-top: 3px solid var(--accent);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #141414;
+}
 
-  .hero-image {
-    width: 120px;
-    height: 120px;
-    margin-bottom: 28px;
-    border-width: 3px;
-  }
+.scene-card-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
 
-  .hero-title {
-    font-size: 2.25rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1rem;
-    min-height: 1.5em;
-    padding: 0 10px;
-  }
-
-  .hero-description {
-    font-size: 0.95rem;
-    padding: 0 8px;
-    margin-bottom: 36px;
-  }
-
-  .hero-links {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-    padding: 0 20px;
-  }
-
-  .hero-links .btn {
-    min-width: unset;
+@media (max-width: 767px) {
+  .scene-card-sub {
+    display: none;
   }
 }
 
-/* Mobile Small (< 480px) */
-@media (max-width: 479px) {
-  .hero {
-    min-height: auto;
-    padding: 70px 0 40px;
-  }
+.scene-tag {
+  position: absolute;
+  z-index: 3;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 12px;
+  white-space: nowrap;
+  border-radius: 2px;
+  transform: rotate(var(--r, -2deg));
+  box-shadow: -3px 3px 0 #11182a;
+  transition: transform 0.15s ease-out;
+}
 
-  .hero-image {
-    width: 110px;
-    height: 110px;
-    margin-bottom: 24px;
-    border-width: 3px;
-  }
+.scene-tag:hover {
+  transform: rotate(var(--r, -2deg)) translateY(-2px);
+}
 
-  .initials {
-    font-size: 2.75rem;
-  }
+.tag-reflect {
+  --r: 3deg;
+  background: var(--orange);
+  color: #ffffff;
+  top: 13%;
+  right: 1%;
+}
 
-  .hero-title {
-    font-size: 1.85rem;
-  }
+.tag-relay {
+  --r: -3deg;
+  background: var(--pink);
+  color: #11182a;
+  top: 47%;
+  left: 5%;
+}
 
-  .hero-subtitle {
-    font-size: 0.95rem;
-    min-height: 1.5em;
-    padding: 0 8px;
-  }
+.tag-trace {
+  --r: -2deg;
+  background: #11182a;
+  color: var(--cream);
+  box-shadow: -3px 3px 0 var(--pink);
+  top: 64%;
+  right: 0;
+}
 
-  .hero-description {
-    font-size: 0.9rem;
-    margin-bottom: 32px;
-    padding: 0 4px;
-  }
+.tag-vaultly {
+  --r: 2deg;
+  background: var(--yellow);
+  color: #11182a;
+  top: 84%;
+  left: 13%;
+}
 
-  .hero-links {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    padding: 0 16px;
-  }
-
-  .hero-links .btn {
-    padding: 14px 24px;
+@media (max-width: 767px) {
+  .scene-tag {
+    font-size: 12px;
+    padding: 5px 9px;
   }
 }
 
-/* Extra Small (< 320px) */
-@media (max-width: 319px) {
-  .hero-image {
-    width: 100px;
-    height: 100px;
-  }
-
-  .hero-title {
-    font-size: 1.6rem;
-  }
-
-  .hero-subtitle {
-    font-size: 0.85rem;
-    min-height: 1.5em;
-  }
-
-  .hero-description {
-    font-size: 0.85rem;
-  }
+.hero-ground {
+  height: 14px;
+  background: var(--accent);
 }
 
-@keyframes heroFadeUp {
+.hero-fringe {
+  height: 60px;
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='60' viewBox='0 0 1920 60'%3E%3Cdefs%3E%3Cpattern id='p' width='96' height='60' patternUnits='userSpaceOnUse'%3E%3Crect x='0' y='20' width='48' height='18' fill='%23ffffff'/%3E%3Crect x='48' y='38' width='48' height='18' fill='%23ffffff'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1920' height='60' fill='%23045df3'/%3E%3Crect width='1920' height='60' fill='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 1920px 60px;
+  background-repeat: repeat-x;
+  background-position: top center;
+}
+
+@keyframes barIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -510,34 +827,9 @@ const { displayText, showCursor } = useTypingEffect(roles)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-image,
-  .hero-title,
-  .hero-subtitle,
-  .hero-description,
-  .hero-links {
+  .scene-cloud,
+  .scene-card-bar {
     animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .hero-image {
-    transition: none;
-  }
-
-  .hero-image:hover {
-    transform: none;
-  }
-
-  .cursor.blink {
-    animation: none;
-  }
-
-  .hero-links .btn {
-    transition: none;
-  }
-
-  .hero-links .btn:hover {
-    transform: none;
   }
 }
 </style>

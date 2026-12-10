@@ -5,12 +5,9 @@
     aria-labelledby="portfolio-stack-heading"
   >
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal
-        ><span class="num">08</span> Built With</span
-      >
+      <span class="section-label fade-in-up" data-reveal>Built With</span>
       <h2 id="portfolio-stack-heading" class="section-title fade-in-up" data-reveal>
-        <LucideLayers class="title-icon" aria-hidden="true" />
-        Portfolio Tech Stack
+        How this site is <span class="text-blue">built.</span>
       </h2>
 
       <div class="stack-grid">
@@ -49,7 +46,6 @@
 </template>
 
 <script setup>
-import { Layers as LucideLayers } from 'lucide-vue-next'
 import { stackItems } from '@/data/portfolioStack.js'
 </script>
 
@@ -244,8 +240,5 @@ import { stackItems } from '@/data/portfolioStack.js'
   .stack-card:hover .stack-icon {
     transform: none;
   }
-}
-.section-label {
-  color: #06b6d4;
 }
 </style>

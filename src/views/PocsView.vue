@@ -81,7 +81,6 @@
               target="_blank"
               rel="noopener noreferrer"
               class="poc-link"
-              :style="{ color: poc.color }"
             >
               View Project
               <svg
@@ -146,6 +145,7 @@ const filteredPocs = computed(() => {
 }
 
 .pocs-title {
+  font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 12px;
@@ -191,9 +191,9 @@ const filteredPocs = computed(() => {
 }
 
 .filter-btn.active {
-  background: rgba(255, 215, 0, 0.1);
-  border-color: rgba(255, 215, 0, 0.4);
-  color: var(--accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .filter-count {
@@ -203,14 +203,15 @@ const filteredPocs = computed(() => {
   min-width: 20px;
   height: 18px;
   padding: 0 5px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-tertiary);
   border-radius: 9px;
   font-size: 0.7rem;
   font-weight: 700;
 }
 
 .filter-btn.active .filter-count {
-  background: rgba(255, 215, 0, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
 }
 
 .pocs-grid {
@@ -246,8 +247,8 @@ const filteredPocs = computed(() => {
 
 .poc-card:hover {
   border-color: color-mix(in srgb, var(--poc-color) 40%, transparent);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-hard);
 }
 
 .poc-card:hover::after {
@@ -274,6 +275,9 @@ const filteredPocs = computed(() => {
   width: 40px;
   height: 40px;
   border-radius: 8px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  transform: rotate(-3deg);
   transition: transform 0.25s var(--ease-spring);
 }
 
@@ -286,8 +290,10 @@ const filteredPocs = computed(() => {
 }
 
 .poc-name {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
@@ -345,7 +351,7 @@ const filteredPocs = computed(() => {
 .poc-tags .tag:hover {
   color: var(--tag-hover-color);
   border-color: var(--tag-hover-color);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-card-hover);
 }
 
 .poc-link {
@@ -353,9 +359,14 @@ const filteredPocs = computed(() => {
   align-items: center;
   gap: 6px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--accent);
   width: fit-content;
   transition: opacity 0.2s ease;
+}
+
+.poc-link:hover {
+  color: var(--accent-hover);
 }
 
 .poc-link:hover {

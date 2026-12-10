@@ -1,10 +1,9 @@
 <template>
   <section id="about" class="section about" aria-labelledby="about-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal><span class="num">02</span> About</span>
+      <span class="section-label fade-in-up" data-reveal>About</span>
       <h2 id="about-heading" class="section-title fade-in-up" data-reveal>
-        <LucideUser class="title-icon" aria-hidden="true" />
-        About Me
+        A little <span class="text-blue">about me.</span>
       </h2>
       <div class="about-content">
         <div class="about-text">
@@ -41,11 +40,10 @@
             <a href="https://gateandtech.in" target="_blank" rel="noopener noreferrer"
               ><strong>GATEAndTech</strong></a
             >
-            — EdTech platform for engineering students, building
+            — an EdTech platform for engineering students. I am also building
             <a href="https://gate2027.gateandtech.in/" target="_blank" rel="noopener noreferrer"
               ><strong>GATE 2027</strong></a
-            >
-            daily practice platform.
+            >, a separate daily-practice platform.
           </p>
           <p>
             Building
@@ -86,9 +84,7 @@
   </section>
 </template>
 
-<script setup>
-import { User as LucideUser } from 'lucide-vue-next'
-</script>
+<script setup></script>
 
 <style scoped>
 .about {
@@ -325,8 +321,5 @@ import { User as LucideUser } from 'lucide-vue-next'
   .info-item {
     transition: none;
   }
-}
-.section-label {
-  color: #3b82f6;
 }
 </style>

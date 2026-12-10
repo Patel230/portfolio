@@ -1,6 +1,3 @@
-export const resumeUrl =
-  'https://drive.google.com/uc?export=download&id=1KqvKej7c1hR5d5pe91wQ6AAyOviW6PxC'
-
 export const contactItems = [
   {
     label: 'Email',
@@ -20,7 +17,7 @@ export const contactItems = [
   },
   {
     label: 'LinkedIn',
-    value: 'lakshman-patel',
+    value: 'Lakshman Patel',
     href: 'https://linkedin.com/in/lakshman-patel',
     external: true,
     color: '#0a66c2',

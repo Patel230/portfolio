@@ -1,391 +1,387 @@
 <template>
   <section id="projects" class="section projects" aria-labelledby="projects-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal><span class="num">05</span> Projects</span>
-      <h2 id="projects-heading" class="section-title fade-in-up" data-reveal>
-        <LucideBriefcase class="title-icon" aria-hidden="true" />
-        Featured Work
-      </h2>
-      <div
-        class="projects-grid"
-        role="list"
-        :aria-label="`${featuredProjects.length} featured projects`"
-      >
-        <article
+      <div class="projects-head fade-in-up" data-reveal>
+        <div>
+          <p class="section-label section-label--orange">
+            <LucideAsterisk :size="14" aria-hidden="true" />
+            Featured work
+          </p>
+          <h2 id="projects-heading" class="section-title">
+            Things I <span class="text-blue">built.</span>
+          </h2>
+        </div>
+        <div class="projects-head-right">
+          <p class="projects-sub">Open source. Copy the code.</p>
+          <router-link to="/creations" class="projects-more-link">
+            All 30+ creations
+            <LucideArrowRight :size="18" aria-hidden="true" />
+          </router-link>
+        </div>
+      </div>
+
+      <ul class="project-rows" :aria-label="`${featuredProjects.length} featured projects`">
+        <li
           v-for="(project, index) in featuredProjects"
           :key="project.title"
-          class="project-card fade-in-up"
-          :class="[`project-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
-          role="listitem"
           data-reveal
-          :style="{ '--project-color': project.color }"
+          class="fade-in-up"
         >
-          <div
-            class="project-icon"
-            aria-hidden="true"
-            :style="{ backgroundColor: `${project.color}20`, color: project.color }"
+          <component
+            :is="project.link ? 'a' : 'article'"
+            class="project-row"
+            :href="project.link || undefined"
+            :target="project.link ? '_blank' : undefined"
+            :rel="project.link ? 'noopener noreferrer' : undefined"
+            :aria-label="project.link ? `View ${project.title}` : undefined"
           >
-            <Icon :name="project.icon" :size="24" />
-          </div>
-          <span v-if="project.featured" class="featured-badge" :style="{ color: project.color }">
-            ★ Featured
-          </span>
-          <h3 class="project-title">
-            {{ project.title }}
-          </h3>
-          <p class="project-description">
-            {{ project.description }}
-          </p>
-          <div class="project-tags">
             <span
-              v-for="tech in project.tech"
-              :key="tech"
-              class="tag"
-              :style="{ '--tag-hover-color': project.color }"
+              class="row-thumb"
+              aria-hidden="true"
+              :style="project.thumb ? undefined : { backgroundColor: project.color }"
             >
-              {{ tech }}
+              <img
+                v-for="(src, i) in rowImages(project)"
+                :key="src"
+                :src="src"
+                alt=""
+                width="112"
+                height="76"
+                loading="lazy"
+                decoding="async"
+                class="row-thumb-img"
+                :class="{ 'is-active': i === activeFor(project, index) }"
+                @error="handleImageError"
+              />
+              <Icon v-if="!project.thumb" :name="project.icon" :size="40" />
             </span>
-          </div>
-          <a
-            v-if="project.link"
-            :href="project.link"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-link"
-            :style="{ color: project.color }"
-            :aria-label="`View ${project.title}`"
-          >
-            View
-            <Icon name="external" :size="16" />
-          </a>
-        </article>
-      </div>
-      <div class="view-all-link">
-        <router-link to="/creations" class="view-all-btn">
-          <LucideArrowRight class="view-all-icon" aria-hidden="true" />
-          View All 30+ Creations
-        </router-link>
-      </div>
+            <span class="row-main">
+              <span class="row-title">
+                <LucideAsterisk
+                  v-if="project.featured"
+                  class="row-star"
+                  :size="18"
+                  aria-hidden="true"
+                />
+                {{ project.title }}
+              </span>
+              <span class="row-desc">{{ project.description }}</span>
+            </span>
+            <span class="row-meta">
+              <span v-if="project.stars" class="row-stars">
+                <Icon name="github" :size="14" aria-hidden="true" />
+                {{ project.stars }} stars
+              </span>
+              <span
+                class="row-pill"
+                :style="{ backgroundColor: pillBg(index), color: pillFg(index) }"
+              >
+                {{ project.tech[0] }}
+              </span>
+            </span>
+            <LucideArrowRight v-if="project.link" class="row-arrow" :size="22" aria-hidden="true" />
+          </component>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import { projects } from '@/data/projects.js'
 import { Icon } from '@/components'
-import { Briefcase as LucideBriefcase, ArrowRight as LucideArrowRight } from 'lucide-vue-next'
+import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
+import { prefersReducedMotion } from '@/utils/motion.js'
+import { Asterisk as LucideAsterisk, ArrowRight as LucideArrowRight } from 'lucide-vue-next'
 
-const featuredProjects = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured))
+const featuredProjects = [...projects].sort(
+  (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false)
+)
+
+// Rows with a gallery rotate through their first 3 screenshots every 10s
+// (staggered by row); icon-only rows stay static. Paused for reduced
+// motion and hidden tabs.
+const galleryMap = ref(/** @type {Record<string, string[]>} */ ({}))
+const tick = ref(0)
+let rowTimer = null
+
+function rowImages(project) {
+  const fromGallery = project.galleryId ? galleryMap.value[project.galleryId] : null
+  if (fromGallery?.length) return fromGallery
+  return project.thumb ? [project.thumb] : []
+}
+
+function activeFor(project, index) {
+  const len = rowImages(project).length
+  return len ? (tick.value + index) % len : 0
+}
+
+onMounted(async () => {
+  try {
+    const { galleryProjects } = await import('@/data/gallery.js')
+    /** @type {Record<string, string[]>} */
+    const map = {}
+    for (const p of galleryProjects) {
+      map[p.id] = p.images.slice(0, 3).map(im => thumbSrc(im.src))
+    }
+    galleryMap.value = map
+  } catch {
+    /* gallery chunk unavailable — rows fall back to single thumbs */
+  }
+  if (!prefersReducedMotion()) {
+    rowTimer = setInterval(() => {
+      if (!document.hidden) tick.value++
+    }, 10000)
+  }
+})
+
+onUnmounted(() => {
+  if (rowTimer) clearInterval(rowTimer)
+})
+
+const PILLS = [
+  { bg: '#ffbedc', fg: '#11182a' },
+  { bg: '#fdd70d', fg: '#11182a' },
+  { bg: '#86efac', fg: '#11182a' },
+  { bg: '#e17e1b', fg: '#ffffff' },
+  { bg: '#bfdbfe', fg: '#11182a' }
+]
+const pillBg = index => PILLS[index % PILLS.length].bg
+const pillFg = index => PILLS[index % PILLS.length].fg
 </script>
 
 <style scoped>
 .projects {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-primary);
 }
 
-.title-icon {
-  color: #f59e0b;
-  width: 28px;
-  height: 28px;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.project-card {
-  padding: 28px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
+.projects-head {
   display: flex;
   flex-direction: column;
-  will-change: transform;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.projects .section-title {
+  margin-bottom: 0;
+}
+
+.projects-head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.projects-sub {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.projects-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.projects-more-link svg {
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.projects-more-link:hover {
+  color: var(--accent-hover);
+}
+
+.projects-more-link:hover svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 640px) {
+  .projects-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .projects-head-right {
+    align-items: flex-end;
+    text-align: right;
+    padding-bottom: 6px;
+  }
+}
+
+.project-rows {
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 28px;
+  align-items: center;
+  column-gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  color: inherit;
+}
+
+a.project-row:hover {
+  color: inherit;
+}
+
+.row-thumb {
   position: relative;
-  overflow: hidden;
-}
-
-.project-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--project-color, var(--accent));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition-base);
-}
-
-.project-card:hover {
-  border-color: color-mix(in srgb, var(--project-color, var(--accent)) 60%, transparent);
-  transform: translateY(-6px) scale(1.015);
-  box-shadow:
-    0 16px 36px -10px color-mix(in srgb, var(--project-color, var(--accent)) 25%, transparent),
-    0 0 20px color-mix(in srgb, var(--project-color, var(--accent)) 15%, transparent);
-}
-
-.project-card:hover::after {
-  transform: scaleX(1);
-}
-
-.project-card:focus-within {
-  border-color: rgba(255, 215, 0, 0.4);
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.project-icon {
-  width: 48px;
+  width: 64px;
   height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  margin-bottom: 16px;
-  transition: transform 0.25s var(--ease-spring);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+  color: #ffffff;
+  transform: rotate(-3deg);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  transition: transform 0.2s var(--ease-spring);
 }
 
-.featured-badge {
+.project-rows li:nth-child(even) .row-thumb {
+  transform: rotate(2deg);
+}
+
+.project-row:hover .row-thumb {
+  transform: rotate(0deg);
+}
+
+.row-thumb-img {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid currentColor;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
 }
 
-.project-card.featured {
-  border-color: color-mix(in srgb, var(--project-color, var(--accent)) 45%, transparent);
+.row-thumb-img.is-active {
+  opacity: 1;
 }
 
-.project-card:hover .project-icon {
-  transform: scale(1.08) rotate(4deg);
+.row-main {
+  min-width: 0;
 }
 
-.project-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.project-description {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-  line-height: 1.6;
-  flex-grow: 1;
-}
-
-.project-tags {
+.row-title {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color 0.15s ease-out;
 }
 
-.tag {
-  padding: 5px 12px;
-  background-color: var(--bg-tertiary);
-  border-radius: 6px;
-  font-size: 0.75rem;
+.project-row:hover .row-title {
+  color: var(--accent);
+}
+
+.row-star {
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.row-desc {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
   color: var(--text-secondary);
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
 }
 
-.tag:hover {
-  color: var(--tag-hover-color);
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: var(--tag-hover-color);
+.row-meta {
+  display: none;
 }
 
-.project-link {
+.row-arrow {
+  color: var(--accent);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.project-row:hover .row-arrow {
+  transform: translateX(4px);
+}
+
+@media (min-width: 640px) {
+  .project-row {
+    grid-template-columns: 112px minmax(0, 1fr) 260px 28px;
+    column-gap: 32px;
+    padding: 24px 0;
+  }
+
+  .row-thumb {
+    width: 112px;
+    height: 76px;
+  }
+
+  .row-title {
+    font-size: 26px;
+  }
+
+  .row-desc {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .row-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+  }
+}
+
+.row-stars {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  width: fit-content;
-  transition: opacity 0.2s ease;
-}
-
-.project-link:hover {
-  opacity: 0.8;
-  text-decoration: underline;
-}
-
-.project-link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.view-all-link {
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-}
-
-.view-all-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 1rem 2rem;
-  background: rgba(255, 215, 0, 0.08);
-  border: 1px solid rgba(255, 215, 0, 0.22);
-  border-radius: var(--radius-sm);
-  color: var(--accent);
-  font-size: 0.95rem;
+  font-size: 11px;
   font-weight: 600;
-  text-decoration: none;
-  transition: all var(--transition-base);
-  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.view-all-btn:hover {
-  background: rgba(255, 215, 0, 0.15);
-  border-color: rgba(255, 215, 0, 0.5);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.15);
-}
-
-.view-all-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* Tablet (768px - 1023px) */
-@media (max-width: 1023px) and (min-width: 768px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .project-card {
-    padding: 20px;
-  }
-}
-
-/* Mobile Large (480px - 767px) */
-@media (max-width: 767px) and (min-width: 480px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .project-card {
-    padding: 18px;
-  }
-
-  .project-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .project-title {
-    font-size: 1rem;
-  }
-
-  .project-description {
-    font-size: 0.85rem;
-  }
-
-  .tag {
-    padding: 4px 10px;
-    font-size: 0.7rem;
-  }
-}
-
-/* Mobile Small (< 480px) */
-@media (max-width: 479px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .project-card {
-    padding: 14px;
-  }
-
-  .project-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .project-title {
-    font-size: 0.95rem;
-  }
-
-  .project-description {
-    font-size: 0.8rem;
-    margin-bottom: 12px;
-  }
-
-  .project-tags {
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-
-  .tag {
-    padding: 3px 8px;
-    font-size: 0.65rem;
-  }
-
-  .project-link {
-    font-size: 0.85rem;
-  }
-
-  .view-all-link {
-    margin-top: 24px;
-  }
-}
-
-/* Extra Small (< 320px) */
-@media (max-width: 319px) {
-  .project-card {
-    padding: 10px;
-  }
-
-  .project-title {
-    font-size: 0.9rem;
-  }
-
-  .tag {
-    font-size: 0.6rem;
-  }
+.row-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card::after,
-  .project-icon,
-  .tag {
+  .row-thumb,
+  .row-arrow,
+  .projects-more-link svg {
     transition: none;
   }
 
-  .project-card:hover {
+  .project-row:hover .row-arrow,
+  .projects-more-link:hover svg {
     transform: none;
   }
-
-  .project-card:hover::after {
-    transform: scaleX(1);
-  }
-
-  .project-card:hover .project-icon {
-    transform: none;
-  }
-}
-.section-label {
-  color: #f59e0b;
 }
 </style>

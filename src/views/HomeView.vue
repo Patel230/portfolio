@@ -1,11 +1,12 @@
 <template>
   <div class="home">
     <HeroSection />
+    <ProjectsSection />
+    <PromoBannersSection />
     <GallerySection />
     <AboutSection />
     <ExperienceSection />
     <SkillsSection />
-    <ProjectsSection />
     <OpenSourceSection />
     <GitHubSection />
     <PortfolioStackSection />
@@ -23,6 +24,7 @@ import {
   ExperienceSection,
   SkillsSection,
   ProjectsSection,
+  PromoBannersSection,
   GallerySection,
   OpenSourceSection,
   GitHubSection,

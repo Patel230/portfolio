@@ -1,10 +1,9 @@
 <template>
   <section id="contact" class="section contact" aria-labelledby="contact-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal><span class="num">09</span> Contact</span>
+      <span class="section-label fade-in-up" data-reveal>Contact</span>
       <h2 id="contact-heading" class="section-title fade-in-up" data-reveal>
-        <LucideMail class="title-icon" aria-hidden="true" />
-        Get in Touch
+        Let's <span class="text-blue">talk.</span>
       </h2>
       <div class="contact-grid" role="list" :aria-label="`${contactItems.length} contact methods`">
         <a
@@ -42,7 +41,6 @@
 <script setup>
 import { Icon } from '@/components'
 import { contactItems } from '@/data/contact.js'
-import { Mail as LucideMail } from 'lucide-vue-next'
 </script>
 
 <style scoped>
@@ -217,8 +215,5 @@ import { Mail as LucideMail } from 'lucide-vue-next'
   .contact-item:hover {
     transform: none;
   }
-}
-.section-label {
-  color: #ec4899;
 }
 </style>

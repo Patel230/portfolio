@@ -1,10 +1,9 @@
 <template>
   <section id="skills" class="section skills" aria-labelledby="skills-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal><span class="num">04</span> Skills</span>
+      <span class="section-label fade-in-up" data-reveal>Skills</span>
       <h2 id="skills-heading" class="section-title fade-in-up" data-reveal>
-        <LucideCode2 class="title-icon" aria-hidden="true" />
-        Technologies
+        Tools I <span class="text-blue">reach for.</span>
       </h2>
       <div
         class="skills-grid"
@@ -50,7 +49,6 @@
 <script setup>
 import { skillCategories } from '@/data/skills.js'
 import { Icon } from '@/components'
-import { Code2 as LucideCode2 } from 'lucide-vue-next'
 </script>
 
 <style scoped>
@@ -242,8 +240,5 @@ import { Code2 as LucideCode2 } from 'lucide-vue-next'
   .skill-category:hover .category-icon {
     transform: none;
   }
-}
-.section-label {
-  color: #22c55e;
 }
 </style>

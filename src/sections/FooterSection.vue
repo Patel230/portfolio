@@ -1,57 +1,125 @@
 <template>
   <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-content fade-in" data-reveal>
-        <div class="footer-brand">
-          <span class="footer-logo" aria-hidden="true">{LP}</span>
-          <div class="footer-legal">
-            <p class="footer-copyright">© {{ currentYear }} Lakshman Patel. All rights reserved.</p>
-            <p class="footer-built">
-              Built with
-              <span class="heart-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
-                  />
-                </svg>
-              </span>
-              using
-              <a
-                href="https://kilo.ai/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-link"
-                >Kilocode</a
-              >
-              &
-              <a
-                href="https://opencode.ai/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-link"
-                >Opencode</a
-              >
-            </p>
-            <p v-if="visitorCount !== null" class="footer-visitors" aria-live="polite">
-              <span class="eye-icon" aria-hidden="true">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </span>
-              {{ visitorCount }} visitors
-            </p>
-            <p class="footer-version">v{{ APP_VERSION }} · built {{ BUILD_DATE }}</p>
-          </div>
-        </div>
+    <div class="container footer-grid fade-in-up" data-reveal>
+      <div class="footer-brandcol">
+        <p class="footer-wordmark">Lakshman Patel</p>
+        <p class="footer-tagline">I build real things with AI — and ship them end to end.</p>
+        <p class="footer-legal">© {{ currentYear }} Lakshman Patel. All rights reserved.</p>
+        <p class="footer-built">
+          Built with
+          <span class="heart-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"
+              />
+            </svg>
+          </span>
+          love &amp; AI, using
+          <a href="https://kilo.ai/" target="_blank" rel="noopener noreferrer" class="footer-link"
+            >Kilocode</a
+          >
+          &amp;
+          <a
+            href="https://opencode.ai/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            >Opencode</a
+          >
+        </p>
+        <p v-if="visitorCount !== null" class="footer-visitors" aria-live="polite">
+          <span class="eye-icon" aria-hidden="true">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </span>
+          {{ visitorCount }} visitors
+        </p>
+        <p class="footer-version">v{{ APP_VERSION }} · built {{ BUILD_DATE }}</p>
       </div>
+
+      <nav class="footer-links-col" aria-label="Site">
+        <h3 class="footer-col-title">Site</h3>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <router-link to="/creations">Creations</router-link>
+        <router-link to="/blog">Journey</router-link>
+      </nav>
+
+      <nav class="footer-links-col" aria-label="Follow">
+        <h3 class="footer-col-title">Follow</h3>
+        <a href="https://github.com/Patel230" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a
+          href="https://www.linkedin.com/in/lakshman-patel"
+          target="_blank"
+          rel="noopener noreferrer"
+          >LinkedIn</a
+        >
+        <a href="https://x.com/Lakshman2302" target="_blank" rel="noopener noreferrer"
+          >X / Twitter</a
+        >
+        <a
+          href="https://www.youtube.com/@gateandtechofficial"
+          target="_blank"
+          rel="noopener noreferrer"
+          >YouTube</a
+        >
+      </nav>
+    </div>
+
+    <div class="footer-hills" aria-hidden="true">
+      <svg viewBox="0 0 1440 170" preserveAspectRatio="none" focusable="false">
+        <path
+          class="hills-shape"
+          d="M0 170 L0 118 L130 118 L130 92 L310 92 L310 114 L490 114 L490 78 L670 78 L670 104 L850 104 L850 66 L1030 66 L1030 98 L1210 98 L1210 82 L1440 82 L1440 170 Z"
+        />
+        <rect
+          x="1246"
+          y="8"
+          width="44"
+          height="44"
+          fill="#fdd70d"
+          stroke="#e17e1b"
+          stroke-width="5"
+        />
+        <rect
+          x="1259"
+          y="21"
+          width="18"
+          height="18"
+          fill="#e17e1b"
+          transform="rotate(45 1268 30)"
+        />
+        <rect x="1226" y="26" width="12" height="6" fill="#fdd70d" />
+        <rect x="1298" y="26" width="12" height="6" fill="#fdd70d" />
+        <g>
+          <rect x="180" y="62" width="46" height="54" rx="22" fill="#ffffff" />
+          <circle cx="196" cy="84" r="3.5" fill="#11182a" />
+          <circle cx="212" cy="84" r="3.5" fill="#11182a" />
+          <circle cx="189" cy="93" r="4" fill="#ffbedc" />
+          <circle cx="219" cy="93" r="4" fill="#ffbedc" />
+        </g>
+        <g>
+          <rect x="760" y="34" width="40" height="48" rx="19" fill="#ffffff" />
+          <circle cx="774" cy="54" r="3" fill="#11182a" />
+          <circle cx="788" cy="54" r="3" fill="#11182a" />
+          <circle cx="768" cy="62" r="3.5" fill="#ffbedc" />
+          <circle cx="794" cy="62" r="3.5" fill="#ffbedc" />
+        </g>
+        <rect x="420" y="46" width="10" height="10" fill="#fdd70d" />
+        <rect x="1080" y="30" width="10" height="10" fill="#ffbedc" />
+        <rect x="560" y="58" width="8" height="8" fill="#ffffff" />
+        <rect x="980" y="44" width="8" height="8" fill="#ffffff" />
+      </svg>
     </div>
   </footer>
 </template>
@@ -79,191 +147,158 @@ onMounted(async () => {
 
 <style scoped>
 .footer {
-  padding: 40px 0;
-  background-color: var(--bg-secondary);
-  border-top: none;
+  background-color: var(--bg-primary);
+  padding-top: 72px;
   position: relative;
+  overflow: hidden;
 }
 
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
-}
-
-.footer-content {
+.footer-grid {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 48px;
+  padding-bottom: 56px;
 }
 
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+@media (min-width: 768px) {
+  .footer-grid {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
 }
 
-.footer-logo {
-  font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
-  font-size: 2rem;
+.footer-brandcol {
+  max-width: 460px;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 48px;
   font-weight: 700;
   color: var(--accent);
-  letter-spacing: -0.05em;
+  letter-spacing: 0.01em;
+}
+
+.footer-tagline {
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 29px;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .footer-legal {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-copyright {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  margin-top: 34px;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .footer-built {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 400;
+  margin-top: 6px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
   flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .heart-icon {
-  color: var(--accent);
+  color: #f43f5e;
   display: inline-flex;
   align-items: center;
-  animation: heartbeat 1.5s ease-in-out infinite;
-}
-
-@keyframes heartbeat {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
 }
 
 .footer-link {
   color: var(--accent);
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .footer-link:hover {
-  opacity: 0.8;
   text-decoration: underline;
-}
-
-.footer-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-/* Tablet (768px - 1023px) */
-@media (max-width: 1023px) and (min-width: 768px) {
-  .footer {
-    padding: 35px 0;
-  }
-}
-
-/* Mobile Large (480px - 767px) */
-@media (max-width: 767px) and (min-width: 480px) {
-  .footer {
-    padding: 30px 0;
-  }
-
-  .footer-logo {
-    font-size: 1.5rem;
-  }
-
-  .footer-copyright {
-    font-size: 0.85rem;
-  }
-
-  .footer-built {
-    font-size: 0.8rem;
-    flex-direction: column;
-    gap: 4px;
-  }
-}
-
-/* Mobile Small (< 480px) */
-@media (max-width: 479px) {
-  .footer {
-    padding: 24px 0;
-  }
-
-  .footer-brand {
-    gap: 12px;
-  }
-
-  .footer-logo {
-    font-size: 1.25rem;
-  }
-
-  .footer-legal {
-    gap: 6px;
-  }
-
-  .footer-copyright {
-    font-size: 0.8rem;
-  }
-
-  .footer-built {
-    font-size: 0.75rem;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .heart-icon svg {
-    width: 12px;
-    height: 12px;
-  }
+  text-underline-offset: 3px;
 }
 
 .footer-visitors {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  margin-top: 6px;
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .eye-icon {
   display: inline-flex;
   align-items: center;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .footer-version {
-  font-size: 0.7rem;
+  margin-top: 4px;
+  font-size: 12px;
   color: var(--text-muted);
-  opacity: 0.7;
-  margin: 6px 0 0;
+  opacity: 0.8;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .heart-icon {
-    animation: none;
+.footer-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 140px;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.footer-links-col a {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-primary);
+  width: fit-content;
+}
+
+.footer-links-col a:hover {
+  color: var(--accent);
+}
+
+.footer-hills {
+  line-height: 0;
+}
+
+.footer-hills svg {
+  width: 100%;
+  height: 150px;
+  display: block;
+  shape-rendering: crispEdges;
+}
+
+.hills-shape {
+  fill: var(--accent);
+}
+
+@media (max-width: 479px) {
+  .footer {
+    padding-top: 56px;
+  }
+
+  .footer-wordmark {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .footer-hills svg {
+    height: 110px;
   }
 }
 </style>

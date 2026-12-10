@@ -8,7 +8,8 @@
     <div class="scroll-progress" aria-hidden="true" :style="{ width: scrollProgress + '%' }" />
     <div class="container navbar-content">
       <router-link to="/" class="logo" aria-label="Go to homepage">
-        <span class="logo-brackets" aria-hidden="true">{LP}</span>
+        <img src="/lakshman.jpg" alt="" width="40" height="40" class="logo-avatar" />
+        <span class="logo-name">Lakshman Patel</span>
       </router-link>
 
       <!-- Mobile Menu Button -->
@@ -79,15 +80,16 @@
           @click.prevent="handleNavClick('contact')"
           >Contact</a
         >
-        <a
-          v-if="resumeUrl"
-          :href="resumeUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nav-link resume-nav-link"
+        <button
+          type="button"
+          class="theme-toggle"
+          :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          :title="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          @click="toggleTheme"
         >
-          Résumé
-        </a>
+          <Sun v-if="theme === 'dark'" :size="18" aria-hidden="true" />
+          <Moon v-else :size="18" aria-hidden="true" />
+        </button>
       </div>
     </div>
   </nav>
@@ -96,10 +98,9 @@
 <script setup>
 import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { ChevronDown } from 'lucide-vue-next'
+import { ChevronDown, Moon, Sun } from 'lucide-vue-next'
 import { useFocusTrap } from '@/composables/useFocusTrap.js'
 import { scrollBehavior } from '@/utils/motion.js'
-import { resumeUrl } from '@/data/contact.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -109,6 +110,30 @@ const menuButtonRef = ref(/** @type {HTMLElement | null} */ (null))
 const isScrolled = ref(false)
 const scrollProgress = ref(0)
 const openGroups = reactive({})
+
+// Theme: initial value set pre-paint by /theme-init.js; keep in sync
+// across tabs via the storage event.
+const theme = ref(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+function applyTheme(next) {
+  theme.value = next
+  document.documentElement.dataset.theme = next
+  try {
+    localStorage.setItem('lp-theme', next)
+  } catch {
+    /* storage unavailable — theme still applies for this tab */
+  }
+}
+function toggleTheme() {
+  applyTheme(theme.value === 'dark' ? 'light' : 'dark')
+}
+onMounted(() => {
+  window.addEventListener('storage', event => {
+    if (event.key === 'lp-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
+      theme.value = event.newValue
+      document.documentElement.dataset.theme = event.newValue
+    }
+  })
+})
 
 const { activate: trapMenuFocus, deactivate: releaseMenuFocus } = useFocusTrap()
 
@@ -334,10 +359,10 @@ watch(isMenuOpen, open => {
   top: 0;
   left: 0;
   right: 0;
-  background-color: rgba(13, 13, 13, 0.8);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
   z-index: 1000;
   padding: 16px 0;
   transition:
@@ -346,8 +371,8 @@ watch(isMenuOpen, open => {
 }
 
 .navbar.scrolled {
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-  background-color: rgba(13, 13, 13, 0.95);
+  box-shadow: 0 4px 24px rgba(17, 24, 42, 0.08);
+  background-color: var(--nav-bg-scrolled);
 }
 
 .scroll-progress {
@@ -356,49 +381,50 @@ watch(isMenuOpen, open => {
   left: 0;
   height: 3px;
   width: 0;
-  background: linear-gradient(90deg, var(--accent), #ffb300);
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  background: var(--accent);
   transition: width 0.1s linear;
   z-index: 3;
-}
-
-.navbar::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .navbar-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* NavBar spans wider than the 1120px content container (1440px track). */
+  max-width: 1440px;
+  padding: 0 40px;
 }
 
 .logo {
   display: flex;
   align-items: center;
+  gap: 12px;
   transition: transform 0.2s ease;
 }
 
 .logo:hover {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
-.logo-brackets {
+.logo-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.logo-name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--accent);
-  letter-spacing: -0.02em;
-  transition: filter 0.2s ease;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
 }
 
-.logo:hover .logo-brackets {
-  filter: brightness(1.2);
+.logo:hover .logo-name {
+  color: var(--accent);
 }
 
 .nav-links {
@@ -409,14 +435,15 @@ watch(isMenuOpen, open => {
 }
 
 .nav-link {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
   transition:
     color 0.25s ease,
     background-color 0.25s ease;
   position: relative;
-  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   white-space: nowrap;
   background: none;
   border: none;
@@ -426,7 +453,7 @@ watch(isMenuOpen, open => {
   border-radius: 8px;
 }
 
-/* Animated gradient underline */
+/* Animated underline */
 .nav-link::after {
   content: '';
   position: absolute;
@@ -435,8 +462,7 @@ watch(isMenuOpen, open => {
   bottom: 4px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), #ff8c00);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease-spring);
@@ -452,36 +478,43 @@ watch(isMenuOpen, open => {
 }
 
 .nav-link.active {
-  color: #fff;
+  color: var(--accent);
 }
 
-/* Push Contact + Résumé to the right as an action group */
+/* Push Contact to the right as an action group */
 .contact-nav-link {
   margin-left: auto;
 }
 
-/* Résumé as a distinct action pill */
-.resume-nav-link {
-  margin-left: 10px;
-  color: #000;
-  background: linear-gradient(135deg, var(--accent), #ffb300);
-  font-weight: 600;
-  box-shadow: 0 2px 14px rgba(255, 215, 0, 0.4);
+.theme-toggle {
+  margin-left: 14px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: -3px 3px 0 var(--pink);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    color 0.15s ease-out;
 }
 
-.resume-nav-link::after {
-  display: none;
+.theme-toggle:hover {
+  color: var(--accent);
+  transform: translate(-3px, 3px);
+  box-shadow: 0 0 0 var(--pink);
 }
 
-.resume-nav-link:hover {
-  color: #000;
-  background: linear-gradient(135deg, var(--accent-hover), #ffc81f);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
-}
-
-.resume-nav-link:hover::after {
-  transform: scaleX(0);
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ── Dropdown groups ── */
@@ -513,11 +546,10 @@ watch(isMenuOpen, open => {
   transform-origin: top center;
   min-width: 190px;
   padding: 8px;
-  background: rgba(20, 20, 20, 0.97);
-  backdrop-filter: blur(20px);
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--shadow-hard);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -578,8 +610,8 @@ watch(isMenuOpen, open => {
 }
 
 .dropdown-link:hover {
-  background: rgba(255, 215, 0, 0.08);
-  color: var(--accent);
+  background: var(--cream);
+  color: var(--text-primary);
   padding-left: 18px;
 }
 
@@ -650,18 +682,25 @@ watch(isMenuOpen, open => {
 
 /* Mobile Styles (< 768px) */
 @media (max-width: 767px) {
+  .navbar {
+    padding: 12px 0;
+  }
+
+  .navbar-content {
+    padding: 0 16px;
+  }
+
   .mobile-menu-btn {
     display: block;
   }
 
   .nav-links {
     position: fixed;
-    top: 57px;
+    top: 64px;
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(13, 13, 13, 0.98);
-    backdrop-filter: blur(20px);
+    background-color: var(--bg-primary);
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;
@@ -674,7 +713,7 @@ watch(isMenuOpen, open => {
     z-index: 999;
     padding: 24px 24px 30px;
     overflow-y: auto;
-    height: calc(100vh - 57px);
+    height: calc(100vh - 64px);
   }
 
   .nav-links.is-open {
@@ -692,11 +731,9 @@ watch(isMenuOpen, open => {
     margin-left: 0;
   }
 
-  .resume-nav-link {
-    margin-left: 0;
-    margin-top: 10px;
-    text-align: center;
-    padding: 12px 4px;
+  .theme-toggle {
+    margin: 14px 0 0;
+    align-self: flex-start;
   }
 
   .nav-group {
@@ -740,16 +777,15 @@ watch(isMenuOpen, open => {
 @media (max-width: 479px) {
   .navbar {
     padding: 12px 0;
-    height: 49px;
   }
 
-  .logo-brackets {
-    font-size: 1.25rem;
+  .logo-name {
+    font-size: 18px;
   }
 
   .nav-links {
-    top: 49px;
-    height: calc(100vh - 49px);
+    top: 64px;
+    height: calc(100vh - 64px);
     padding: 20px 20px 30px;
   }
 

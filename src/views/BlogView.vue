@@ -68,6 +68,7 @@ const posts = rawPosts.map(post => ({
 }
 
 .blog-title {
+  font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 12px;
@@ -134,11 +135,12 @@ const posts = rawPosts.map(post => ({
 }
 
 .post-title {
-  font-size: 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 20px;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .post-body :deep(p) {

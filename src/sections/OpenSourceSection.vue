@@ -1,12 +1,9 @@
 <template>
   <section id="opensource" class="section opensource" aria-labelledby="opensource-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal
-        ><span class="num">06</span> Open Source</span
-      >
+      <span class="section-label fade-in-up" data-reveal>Open Source</span>
       <h2 id="opensource-heading" class="section-title fade-in-up" data-reveal>
-        <LucideHeart class="title-icon" aria-hidden="true" />
-        Contributions
+        Open source <span class="text-blue">contributions.</span>
       </h2>
       <div
         class="opensource-grid"
@@ -66,7 +63,6 @@
 <script setup>
 import { Icon } from '@/components'
 import { contributions } from '@/data/contributions.js'
-import { Heart as LucideHeart } from 'lucide-vue-next'
 </script>
 
 <style scoped>
@@ -302,8 +298,5 @@ import { Heart as LucideHeart } from 'lucide-vue-next'
   .opensource-card:hover .opensource-icon {
     transform: none;
   }
-}
-.section-label {
-  color: #ef4444;
 }
 </style>

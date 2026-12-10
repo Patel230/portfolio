@@ -31,6 +31,7 @@
 }
 
 .not-found-code {
+  font-family: var(--font-display);
   font-size: 8rem;
   font-weight: 700;
   color: var(--accent);
@@ -39,6 +40,7 @@
 }
 
 .not-found-title {
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-primary);
