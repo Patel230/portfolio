@@ -77,7 +77,7 @@ const jobs = [
   {
     role: 'Backend Engineer',
     company: 'Monarch Tractor / Enlume Inc',
-    url: 'https://www.monarchone.ai/',
+    url: 'https://www.monarchtractor.com/',
     dates: 'Aug 2022 – Nov 2025',
     color: '#db2777',
     tech: [
