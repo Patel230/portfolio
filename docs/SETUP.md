@@ -4,8 +4,8 @@ This guide will help you set up the portfolio project for local development.
 
 ## Prerequisites
 
-- **Node.js** 18.x or higher
-- **npm** 9.x or higher (or **yarn**, **pnpm**)
+- **Node.js** 22.x or higher (see `engines` in `package.json`)
+- **npm** 10.x or higher (or **pnpm**)
 - **Git**
 
 ## Quick Start
@@ -18,7 +18,7 @@ This guide will help you set up the portfolio project for local development.
 
 2. **Install dependencies**
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Start development server**
@@ -27,7 +27,7 @@ This guide will help you set up the portfolio project for local development.
    ```
 
 4. **Open in browser**
-   Navigate to `http://localhost:3681`
+   Navigate to `http://localhost:3686`
 
 ## Available Scripts
 
@@ -76,13 +76,13 @@ This project doesn't require any environment variables for basic setup. For depl
 ## Troubleshooting
 
 ### Port already in use
-If port 3681 is taken, Vite will automatically try the next available port (3682, 3683, etc.).
+If port 3686 is taken, Vite will automatically try the next available port (3687, 3688, etc.).
 
 ### Build errors
 1. Clear `node_modules` and reinstall:
    ```bash
    rm -rf node_modules package-lock.json
-   npm install
+   npm ci
    ```
 
 2. Check Node.js version:

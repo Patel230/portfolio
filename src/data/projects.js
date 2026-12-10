@@ -8,18 +8,22 @@ export const projects = [
     color: '#db2777'
   },
   {
-    title: 'GrayCodeAI',
-    description: 'A place for humans and AI agents to build together.',
-    tech: ['TypeScript', 'Next.js', 'AI Agents'],
-    link: 'https://github.com/GrayCodeAI',
+    title: 'Reflect',
+    description:
+      'Model-agnostic AI coding agent for the terminal — reads code, edits files, runs tests and manages git. By GrayCodeAI.',
+    tech: ['Go', 'AI Agents', 'MCP', 'CLI'],
+    featured: true,
+    link: 'https://github.com/GrayCodeAI/reflect',
     icon: 'bot',
     color: '#e11d48'
   },
   {
     title: 'GraphDone',
-    description: 'AI-powered graph-native project management platform.',
-    tech: ['TypeScript', 'Neo4j', 'React', 'GraphQL'],
-    link: null,
+    description:
+      'One graph of work where people and AI agents collaborate as peers — open-source Core (React, GraphQL API, MCP server) hosted at graphdone.com.',
+    tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Neo4j', 'Cloudflare'],
+    featured: true,
+    link: 'https://graphdone.com/',
     icon: 'git-branch',
     color: '#7c3aed'
   },
@@ -42,7 +46,8 @@ export const projects = [
   },
   {
     title: 'TaskDone',
-    description: 'Modern task management with analytics and AI features.',
+    description:
+      'Gamified task manager with projects, focus sessions, companions, and co-op challenges.',
     tech: ['TypeScript', 'Next.js', 'SQLite', 'Drizzle', 'Cloudflare'],
     link: null,
     icon: 'check-square',
@@ -73,13 +78,32 @@ export const projects = [
     color: '#8b5cf6'
   },
   {
-    title: 'Iterate',
+    title: 'Relay',
     description:
-      'Self-evolving coding agent that reads, improves, tests, and commits autonomously.',
-    tech: ['Go', 'AI', 'Open Source'],
-    link: 'https://github.com/GrayCodeAI',
-    icon: 'cpu',
+      'Universal LLM provider runtime — one interface for every model: authentication, routing, streaming, retries, and caching. By GrayCodeAI.',
+    tech: ['Go', 'LLM Gateway', 'Streaming', 'Open Source'],
+    link: 'https://github.com/GrayCodeAI/relay',
+    icon: 'network',
     color: '#06b6d4'
+  },
+  {
+    title: 'Trace',
+    description:
+      'Local history for coding agents — every turn captured locally, with rewrite-proof line blame, rewind/fork per turn, and verified project memory in one fast Go CLI.',
+    tech: ['Go', 'SQLite', 'CLI', 'MCP'],
+    featured: true,
+    link: 'https://usetrace.si/',
+    icon: 'activity',
+    color: '#9333ea'
+  },
+  {
+    title: 'Vaultly',
+    description:
+      'Credential infrastructure for AI agents — agents can use your keys through approved MCP tools without ever seeing them. Local encrypted vaults, Cloudflare deploys, tamper-evident audit log.',
+    tech: ['Rust', 'MCP', 'Cloudflare Workers', 'Encryption'],
+    link: 'https://usevaultly.dev/',
+    icon: 'lock',
+    color: '#14b8a6'
   },
   {
     title: 'Postly',
@@ -102,19 +126,29 @@ export const projects = [
   },
   {
     title: 'Tracker',
-    description: 'Track and manage job applications with statuses, notes, and reminders.',
-    tech: ['TypeScript', 'Next.js', 'CRUD', 'Analytics'],
+    description:
+      'Kanban-style job application tracker for students — pipeline stages, salary tracking, reminders, and analytics.',
+    tech: ['React', 'TypeScript', 'Hono', 'Cloudflare Workers', 'D1'],
     link: 'https://tracker.lakshmanp.com/',
     icon: 'briefcase',
     color: '#eab308'
   },
   {
-    title: 'Lean Prover',
+    title: 'Miles',
     description:
-      'Open-source theorem prover and functional programming language for formal mathematics.',
-    tech: ['Lean 4', 'Formal Verification', 'Mathematics'],
-    link: 'https://lean-prover.org/',
-    icon: 'sigma',
-    color: '#0d9488'
+      'Mileage, tolls, expenses, invoices, and income in one workspace for independent work — web app plus background trip tracking on mobile.',
+    tech: ['React', 'Hono', 'Cloudflare Workers', 'D1', 'Expo'],
+    link: 'https://getmiles.io/',
+    icon: 'compass',
+    color: '#d97706'
+  },
+  {
+    title: 'Duno',
+    description:
+      'A persistent AI coworker workspace — assign research, prepare drafts, and review decisions, with context kept in one private workspace.',
+    tech: ['TypeScript', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects'],
+    link: 'https://getduno.com/',
+    icon: 'sparkles',
+    color: '#c026d3'
   }
 ]

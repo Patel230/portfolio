@@ -11,7 +11,7 @@
           <img
             v-if="!imageError"
             src="/lakshman.jpg"
-            alt="Lakshman Patel - Full Stack Developer"
+            alt="Lakshman Patel - Full Stack AI Engineer"
             loading="eager"
             width="150"
             height="150"
@@ -32,7 +32,7 @@
         </p>
         <p class="hero-description">
           I build production-ready full-stack applications with AI at their core — Python,
-          TypeScript, Vue &amp; React, running on cloud infrastructure.
+          TypeScript, Go, Vue &amp; React, on Cloudflare and AWS infrastructure.
         </p>
         <!-- Hero Quick Stats Bar -->
         <div class="hero-stats">
@@ -77,7 +77,7 @@ const handleImageError = () => {
   imageError.value = true
 }
 
-const roles = ['Full Stack Developer', 'AI Engineer', 'Open Source Contributor']
+const roles = ['Full Stack AI Engineer', 'AI Agent Systems Builder', 'Open Source Contributor']
 const { displayText, showCursor } = useTypingEffect(roles)
 </script>
 

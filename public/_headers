@@ -2,7 +2,7 @@
 # 1. SECURITY — applied to every response, site-wide
 # ─────────────────────────────────────────────────────────────
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
@@ -17,31 +17,35 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # ─────────────────────────────────────────────────────────────
-# 3. STATIC IMAGES — content rarely changes, long-lived
+# 3. STATIC IMAGES — un-hashed filenames, so a short cache (never
+#    "immutable"): an updated image must be visible to returning
+#    visitors without a cache-busting rename.
 # ─────────────────────────────────────────────────────────────
 /images/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /lakshman.jpg
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /og-image.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /og-gallery.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /og-creations.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /og-blog.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 # ─────────────────────────────────────────────────────────────
-# 4. GITHUB STAT SNAPSHOTS — regenerated at build, refresh daily
+# 4. GITHUB STAT SNAPSHOTS — third-party SVGs committed at refresh
+#    time; lock them down so opening one directly cannot run script.
 # ─────────────────────────────────────────────────────────────
 /github/*
   Cache-Control: public, max-age=86400
+  Content-Security-Policy: script-src 'none'; default-src 'none'; sandbox
 
 # ─────────────────────────────────────────────────────────────
 # 5. STATIC SEO FILES — small, change rarely, cache for a day

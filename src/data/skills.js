@@ -3,13 +3,22 @@ export const skillCategories = [
     name: 'AI & ML',
     icon: 'brain',
     color: '#fbbf24',
-    skills: ['Python', 'LangChain', 'OpenAI', 'Claude', 'Mistral', 'Llama', 'RAG', 'MLflow']
+    skills: ['Python', 'LangChain', 'OpenAI', 'Claude', 'Mistral', 'Llama', 'RAG', 'MLflow', 'MCP']
   },
   {
     name: 'AI Coding Agents',
     icon: 'bot',
     color: '#a855f7',
-    skills: ['Kilo CLI', 'Kiro CLI', 'Adal CLI', 'Opencode', 'Kimicode', 'Copilot', 'Codex']
+    skills: [
+      'Reflect',
+      'Kilo CLI',
+      'Kiro CLI',
+      'Adal CLI',
+      'Opencode',
+      'Kimicode',
+      'Copilot',
+      'Codex'
+    ]
   },
   {
     name: 'Frontend',
@@ -41,6 +50,7 @@ export const skillCategories = [
       'Express',
       'Fastify',
       'NestJS',
+      'Hono',
       'Golang',
       'Rust',
       'JWT',
@@ -55,7 +65,17 @@ export const skillCategories = [
     name: 'Databases',
     icon: 'database',
     color: '#f97316',
-    skills: ['PostgreSQL', 'Neo4j', 'MongoDB', 'MySQL', 'Redis', 'InfluxDB', 'Prisma', 'Drizzle']
+    skills: [
+      'PostgreSQL',
+      'Neo4j',
+      'MongoDB',
+      'MySQL',
+      'Redis',
+      'InfluxDB',
+      'Prisma',
+      'Drizzle',
+      'D1'
+    ]
   },
   {
     name: 'Cloud & DevOps',
@@ -63,6 +83,8 @@ export const skillCategories = [
     color: '#06b6d4',
     skills: [
       'AWS',
+      'Cloudflare Workers',
+      'Cloudflare Pages',
       'Docker',
       'Kubernetes',
       'CI/CD',

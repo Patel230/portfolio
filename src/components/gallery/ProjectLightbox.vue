@@ -10,6 +10,8 @@
         :aria-label="currentProject ? `${currentProject.name} gallery` : 'Project gallery'"
         tabindex="-1"
         @click.self="closeLightbox"
+        @touchstart.passive="onTouchStart"
+        @touchend.passive="onTouchEnd"
       >
         <button class="lightbox-close" aria-label="Close gallery" @click="closeLightbox">
           <LucideX />
@@ -49,6 +51,7 @@
                   sizes="(min-width: 900px) 900px, 100vw"
                   :alt="currentProject.images[carouselIndex].caption"
                   class="carousel-image"
+                  decoding="async"
                   @error="handleImageError"
                 />
               </Transition>
@@ -79,12 +82,12 @@
               :key="index"
               :ref="el => setThumbnailRef(el, index)"
               :class="['thumbnail', { active: carouselIndex === index }]"
-              :aria-label="`View image ${index + 1}: ${img.caption}`"
+              :aria-label="`View image ${Number(index) + 1}: ${img.caption}`"
               @click="selectThumbnail(index)"
             >
               <img
                 :src="thumbSrc(img.src)"
-                :alt="`${currentProject.name} — screenshot ${index + 1}`"
+                :alt="`${currentProject.name} — screenshot ${Number(index) + 1}`"
                 loading="lazy"
                 @error="handleImageError"
               />
@@ -126,6 +129,8 @@ const {
   openLightbox,
   closeLightbox,
   navigateCarousel,
+  onTouchStart,
+  onTouchEnd,
   handleImageError
 } = useLightbox(() => props.projects)
 

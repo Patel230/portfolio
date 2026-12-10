@@ -41,7 +41,7 @@ useScrollReveal('[data-reveal]')
 
 // Signature detail: a soft radial glow that follows the pointer. Disabled for
 // touch devices and users who prefer reduced motion.
-const cursorGlowRef = ref(null)
+const cursorGlowRef = ref(/** @type {HTMLElement | null} */ (null))
 let glowFrame = null
 
 const onPointerMove = e => {
@@ -49,6 +49,7 @@ const onPointerMove = e => {
   if (glowFrame) cancelAnimationFrame(glowFrame)
   glowFrame = requestAnimationFrame(() => {
     const el = cursorGlowRef.value
+    if (!el) return
     el.style.left = `${e.clientX}px`
     el.style.top = `${e.clientY}px`
   })

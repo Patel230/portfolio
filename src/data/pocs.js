@@ -20,18 +20,60 @@ export const pocs = [
   },
   {
     name: 'Tracker',
-    description: 'Track and manage job applications with statuses, notes, and reminders.',
-    tech: ['TypeScript', 'Next.js', 'CRUD', 'Analytics'],
+    description:
+      'Kanban-style job application tracker for students — pipeline stages, salary tracking, reminders, and analytics.',
+    tech: ['React', 'TypeScript', 'Hono', 'Cloudflare Workers', 'D1'],
     link: 'https://tracker.lakshmanp.com/',
     icon: 'briefcase',
     color: '#eab308',
     status: 'Live'
   },
   {
+    name: 'Trace',
+    description:
+      'Local history for coding agents — every turn captured locally, with rewrite-proof line blame and rewind/fork per turn.',
+    tech: ['Go', 'SQLite', 'CLI', 'MCP'],
+    link: 'https://usetrace.si/',
+    icon: 'activity',
+    color: '#9333ea',
+    status: 'Live'
+  },
+  {
+    name: 'Vaultly',
+    description:
+      'Credential infrastructure for AI agents — approved MCP tools use your keys without ever showing them to the agent.',
+    tech: ['Rust', 'MCP', 'Cloudflare Workers', 'Encryption'],
+    link: 'https://usevaultly.dev/',
+    icon: 'lock',
+    color: '#14b8a6',
+    status: 'Live'
+  },
+  {
+    name: 'Miles',
+    description:
+      'Mileage, tolls, expenses, invoices, and income in one workspace for independent work.',
+    tech: ['React', 'Hono', 'Cloudflare Workers', 'D1', 'Expo'],
+    link: 'https://getmiles.io/',
+    icon: 'compass',
+    color: '#d97706',
+    status: 'Live'
+  },
+  {
+    name: 'Duno',
+    description:
+      'A persistent AI coworker workspace — assign research, prepare drafts, and review decisions in one private workspace.',
+    tech: ['TypeScript', 'React', 'Cloudflare Workers', 'D1', 'Durable Objects'],
+    link: 'https://getduno.com/',
+    icon: 'sparkles',
+    color: '#c026d3',
+    status: 'Live'
+  },
+  {
     name: 'GrayCodeAI',
-    description: 'A place for humans and AI agents to build together.',
-    tech: ['TypeScript', 'Next.js', 'AI Agents'],
-    link: 'https://github.com/GrayCodeAI',
+    description:
+      'Building Reflect — a model-agnostic terminal coding agent — and Relay, a universal LLM provider runtime. Tools for humans and AI agents to build together.',
+    tech: ['Go', 'AI Agents', 'MCP', 'LLM'],
+    link: 'https://graycodeai.com/',
     icon: 'bot',
     color: '#e11d48',
     status: 'Live'
@@ -174,12 +216,13 @@ export const pocs = [
   },
   {
     name: 'GraphDone',
-    description: 'Graph-native project management with dependency-based coordination.',
-    tech: ['TypeScript', 'Neo4j', 'React', 'GraphQL'],
-    link: null,
+    description:
+      'One graph of work where people and AI agents collaborate as peers — dependency-based coordination over a shared graph.',
+    tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Neo4j', 'Cloudflare'],
+    link: 'https://graphdone.com/',
     icon: 'git-branch',
     color: '#d946ef',
-    status: 'In Development'
+    status: 'Live'
   },
   {
     name: 'JobDone',
@@ -282,12 +325,13 @@ export const pocs = [
   },
   {
     name: 'TaskDone',
-    description: 'Modern task management with relationships, multiple views, and analytics.',
+    description:
+      'Gamified task manager with projects, focus sessions, companions, and co-op challenges.',
     tech: ['TypeScript', 'Next.js', 'SQLite', 'Drizzle', 'Cloudflare'],
     link: null,
     icon: 'check-square',
     color: '#4f46e5',
-    status: 'Live'
+    status: 'In Development'
   },
   {
     name: 'TestDone',

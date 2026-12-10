@@ -5,7 +5,7 @@ export function useScrollReveal(selector = '[data-reveal]') {
   let mo = null
 
   function observe(el) {
-    if (el._revealed) return
+    if (/** @type {any} */ (el)._revealed) return
     io.observe(el)
   }
 
@@ -24,7 +24,8 @@ export function useScrollReveal(selector = '[data-reveal]') {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible')
-            entry.target._revealed = true
+            const target = /** @type {any} */ (entry.target)
+            target._revealed = true
             io.unobserve(entry.target)
           }
         })
@@ -40,8 +41,9 @@ export function useScrollReveal(selector = '[data-reveal]') {
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
           if (node.nodeType !== Node.ELEMENT_NODE) continue
-          if (node.matches?.(selector)) observe(node)
-          node.querySelectorAll?.(selector).forEach(observe)
+          const el = /** @type {Element} */ (node)
+          if (el.matches?.(selector)) observe(el)
+          el.querySelectorAll?.(selector).forEach(observe)
         }
       }
     })

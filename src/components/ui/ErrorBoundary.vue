@@ -26,7 +26,7 @@ import { useRouter, RouterLink } from 'vue-router'
 
 const router = useRouter()
 const hasError = ref(false)
-const error = ref(null)
+const error = ref(/** @type {Error | null} */ (null))
 const isDevelopment = import.meta.env.DEV
 
 onErrorCaptured((err, instance, info) => {

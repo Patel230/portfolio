@@ -4,12 +4,12 @@
 
 ### Full Stack Developer & AI Engineer | Building Intelligent Applications
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-FF6B6B?style=for-the-badge&logo=vercel&logoColor=white)](https://lakshman-portfolio-beta.vercel.app/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-FF6B6B?style=for-the-badge&logoColor=white)](https://lakshmanp.com/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Patel230)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/lakshman-patel)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lakshmanp230@gmail.com)
 
-[![Version](https://img.shields.io/badge/version-2.0.1-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=Patel230.portfolio)](https://github.com/Patel230/portfolio)
 
@@ -23,9 +23,9 @@
 
 Building intelligent full-stack applications using AI. 3+ years experience in **Python, TypeScript, Flask, FastAPI, MySQL, AWS**, and creating production-ready systems.
 
-- 🔭 Currently working on **GraphDone** & **TaskDone**
-- 🤖 Contributing to **Kilocode** & **SIM** (Open Source)
-- 🌱 Exploring **AI Agents**, **LLMs**, and **Cloud Architecture**
+- 🔭 Currently **AI/ML Infrastructure & Agent Systems Engineer @ OmniNode**; building at **RiverRaftLabs** — **GraphDone**, **GrayCodeAI** (Reflect, Relay) — in open source
+- 🤖 Building AI coding agents and LLM infrastructure in **Go** and **TypeScript**
+- 🌱 Exploring **AI Agents**, **LLMs**, **MCP**, and **Cloud Architecture**
 - 💬 Ask me about **Vue.js**, **FastAPI**, **Neo4j**, **AI Integration**
 
 ---
@@ -34,8 +34,10 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 
 | Project | Tech Stack | Live |
 |---------|-----------|------|
-| **GraphDone** | TypeScript, Neo4j, React, GraphQL | [View](https://graphdone.com/) |
-| **TaskDone** | TypeScript, Next.js, Neo4j, Prisma | [View](https://taskdone.gateandtech.in/) |
+| **GraphDone** | TypeScript, React, GraphQL, MCP, Neo4j, Cloudflare | [View](https://graphdone.com/) |
+| **Reflect** | Go, AI Agents, MCP, CLI | [View](https://github.com/GrayCodeAI/reflect) |
+| **Relay** | Go, LLM Gateway, Streaming | [View](https://github.com/GrayCodeAI/relay) |
+| **Tracker** | React, Hono, Cloudflare Workers, D1 | [View](https://tracker.lakshmanp.com/) |
 | **Awesome Horizon** | Vue.js, Vercel, Open Source | [View](https://awesome-horizon.vercel.app/) |
 | **Awesome Skills** | TypeScript, Next.js, Vercel | [View](https://awesome-skills-eight.vercel.app/) |
 
@@ -52,12 +54,14 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 
 ### Databases & Cloud
 ![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 ### AI & Tools
@@ -82,7 +86,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 
 Contributing to innovative open-source projects in the AI and developer tools space.
 
-### [Kilo](https://github.com/Patel230/kilocode)
+### [Kilo](https://github.com/Kilo-Org/kilocode)
 All-in-one agentic engineering platform — VS Code extension for AI-driven development. 1M+ users, #1 on OpenRouter.
 
 **Tech Stack:** TypeScript · Kotlin · CSS · JavaScript · Shell · VS Code API
@@ -94,7 +98,7 @@ All-in-one agentic engineering platform — VS Code extension for AI-driven deve
 
 ---
 
-### [Sim Studio](https://github.com/Patel230/sim)  
+### [Sim Studio](https://github.com/simstudioai/sim)
 Build and deploy AI agent workflows visually. Self-hosted platform with vector database integration.
 
 **Tech Stack:** TypeScript · MDX · Python · CSS · JavaScript · Shell · Next.js · PostgreSQL · Drizzle ORM
@@ -129,11 +133,14 @@ src/
 │   └── ui/                 # Utilities
 ├── 📂 sections/            # Page sections
 │   ├── HeroSection.vue
+│   ├── GallerySection.vue
 │   ├── AboutSection.vue
+│   ├── ExperienceSection.vue
 │   ├── SkillsSection.vue
 │   ├── ProjectsSection.vue
 │   ├── OpenSourceSection.vue
 │   ├── GitHubSection.vue
+│   ├── PortfolioStackSection.vue
 │   ├── ContactSection.vue
 │   └── FooterSection.vue
 ├── 📂 layout/              # Layout components
@@ -141,7 +148,10 @@ src/
 ├── 📂 views/               # Page views
 ├── 📂 data/                # Static data
 ├── 📂 router/              # Vue router
-└── 📂 composables/         # Vue composables
+├── 📂 composables/         # Vue composables
+├── 📂 utils/               # Motion, gallery images, service worker
+├── 📂 functions/           # Cloudflare Pages Functions (/api/visit)
+└── 📂 scripts/             # GitHub stats snapshots, gallery image generators
 ```
 
 ---
@@ -153,8 +163,8 @@ src/
 git clone https://github.com/Patel230/portfolio.git
 cd portfolio
 
-# Install dependencies
-npm install
+# Install dependencies (Node >= 22)
+npm ci
 
 # Start development server
 npm run dev

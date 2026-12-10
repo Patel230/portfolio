@@ -1,33 +1,27 @@
 export const githubOrgs = [
   {
+    login: 'RiverRaftLabs',
+    url: 'https://github.com/RiverRaftLabs',
+    avatar: 'https://avatars.githubusercontent.com/u/344987661?v=4',
+    description: 'Independent innovation lab for AI, developer tools, education, and open source'
+  },
+  {
     login: 'GraphDone',
     url: 'https://github.com/GraphDone',
     avatar: 'https://avatars.githubusercontent.com/u/226919970?v=4',
-    description: 'Graph-based collaboration where ideas rise on merit'
+    description: 'Graph-based collaboration where people and AI agents share one graph of work'
   },
   {
     login: 'GrayCodeAI',
     url: 'https://github.com/GrayCodeAI',
     avatar: 'https://avatars.githubusercontent.com/u/260990539?v=4',
-    description: 'Intelligent developer tooling platform'
+    description: 'Model-agnostic coding agents & LLM infrastructure — Reflect, Relay'
   },
   {
     login: 'GATE-And-Tech',
     url: 'https://github.com/GATE-And-Tech',
     avatar: 'https://avatars.githubusercontent.com/u/155520857?v=4',
     description: 'All resources at one place'
-  },
-  {
-    login: 'Valpatel',
-    url: 'https://github.com/Valpatel',
-    avatar: 'https://avatars.githubusercontent.com/u/246368536?v=4',
-    description: 'Gamify the development of independent thinking machines'
-  },
-  {
-    login: 'Graphly-AI',
-    url: 'https://github.com/Graphly-AI',
-    avatar: 'https://avatars.githubusercontent.com/u/252286066?v=4',
-    description: 'AI-powered graph intelligence'
   },
   {
     login: 'Growth-Club',

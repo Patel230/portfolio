@@ -67,8 +67,21 @@ const jobs = [
     ]
   },
   {
+    role: 'Creator (Open Source)',
+    company: 'RiverRaftLabs · GraphDone · GrayCodeAI',
+    url: 'https://riverraftlabs.com/',
+    dates: 'Nov 2025 – Present',
+    color: '#e11d48',
+    tech: ['Go', 'TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'Neo4j'],
+    points: [
+      'Co-created GraphDone with Matthew Valancy — a graph of work where people and AI agents collaborate as peers, with an MCP server giving agents the same powers as the UI.',
+      'Built Reflect, a model-agnostic terminal coding agent in Go, and Relay, a universal LLM provider runtime handling auth, routing, streaming, retries, and caching (GrayCodeAI).',
+      'Shipped Tracker, a Kanban job-application tracker on React, Hono, Cloudflare Workers, and D1.'
+    ]
+  },
+  {
     role: 'Backend Engineer',
-    company: 'Monarch Tractor / EnLime Inc',
+    company: 'Monarch Tractor / Enlume Inc',
     url: 'https://www.monarchone.ai/',
     dates: 'Aug 2022 – Nov 2025',
     color: '#db2777',

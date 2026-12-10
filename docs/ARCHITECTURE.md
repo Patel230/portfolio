@@ -20,7 +20,7 @@ This document describes the architecture and design decisions of the portfolio.
 - **No CSS Framework** - Custom CSS for minimal bundle size
 - **Lazy Loading** - Images load as needed
 - **Code Splitting** - Automatic chunking by Vite
-- **Minimal Dependencies** - Only Vue + Vue Router
+- **Minimal Dependencies** - Vue + Vue Router, Lucide icons, DOMPurify (lazy Blog chunk only)
 
 ### Accessibility
 - Semantic HTML5 elements
@@ -229,20 +229,15 @@ For in-page navigation:
 - **will-change** - CSS hints for animations
 
 ### Bundle Size
-```
-vendor.js     ~99KB (Vue + Router)
-HomeView.js   ~20KB (Home page)
-index.js      ~13KB (Shared code)
-Icon.js       ~10KB (Icons)
-```
-
-Total: ~150KB (gzipped)
+Chunk sizes change with content, so no numbers are recorded here — run
+`npm run build` (compressed-size reporting is enabled in
+`vite.config.js`) and read the printed asset sizes.
 
 ## Security Considerations
 
 1. **No Sensitive Data** - No API keys in client code
 2. **noopener noreferrer** - External links use these
-3. **Content Security Policy** - Can be added via headers
+3. **Content Security Policy** - Defined in `public/_headers`, mirrored in `vercel.json` and `nginx.conf`
 4. **XSS Prevention** - Vue's template syntax auto-escapes
 
 ## Future Enhancements
@@ -250,11 +245,12 @@ Total: ~150KB (gzipped)
 Potential improvements:
 
 1. **i18n** - Internationalization support
-2. **Blog** - Add blog section with markdown
-3. **Dark/Light Toggle** - Theme switching
-4. **Analytics** - Privacy-focused analytics
-5. **PWA** - Service worker for offline
-6. **CMS** - Headless CMS for content
+2. **Dark/Light Toggle** - Theme switching
+3. **Analytics** - Privacy-focused analytics
+4. **CMS** - Headless CMS for content
+
+(Blog/Journey and the PWA service worker already exist — see
+`src/views/BlogView.vue` and `public/sw.js`.)
 
 ## Decision Log
 

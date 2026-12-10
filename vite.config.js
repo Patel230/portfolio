@@ -18,7 +18,7 @@ try {
   const [major, minor] = pkgVersion.split('.').slice(0, 2)
   appVersion = `${major}.${minor}.${gitCount}`
 } catch {
-  appVersion = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf-8')).version
+  appVersion = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf-8')).version
 }
 
 // Human date/time
@@ -39,7 +39,7 @@ export default defineConfig({
       // their __APP_VERSION__ placeholders must be rewritten after the build.
       closeBundle() {
         for (const file of ['dist/sw.js', 'dist/manifest.json']) {
-          const path = resolve(__dirname, file)
+          const path = resolve(import.meta.dirname, file)
           if (existsSync(path)) {
             writeFileSync(path, readFileSync(path, 'utf-8').replace(/__APP_VERSION__/g, appVersion))
           }
@@ -53,7 +53,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src')
+      '@': resolve(import.meta.dirname, 'src')
     }
   },
   server: {
@@ -69,7 +69,9 @@ export default defineConfig({
     minify: 'terser',
     terserOptions: {
       compress: {
-        drop_console: true
+        // Drop noisy logs in production but keep console.error/warn so
+        // real failures (e.g. ErrorBoundary) remain visible in prod.
+        drop_console: ['log', 'debug', 'info']
       }
     },
     cssMinify: true,
@@ -95,13 +97,13 @@ export default defineConfig({
       }
     },
     sourcemap: false,
-    reportCompressedSize: false
+    reportCompressedSize: true
   },
   preview: {
     port: 4173,
     host: true
   },
-  css: {
-    devSourcemap: true
+  dev: {
+    sourcemap: { css: true }
   }
 })

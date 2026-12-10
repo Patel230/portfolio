@@ -147,6 +147,7 @@ export const posts = [
       <p>We shipped it. We put it in front of people. The feedback was honest — people found it interesting, the concept resonated, but adoption didn't follow the way we'd hoped. There's a particular kind of disappointment in building something you believe in and watching it sit still.</p>
       <p>We talked about it. We could push harder, spend more, force it. Or we could be honest: the timing wasn't right. The market wasn't ready for the friction of a decentralised workflow tool. Forcing it would mean grinding without momentum, and that's a slow way to die.</p>
       <p>We made the decision most builders find hardest: we paused. Not quit — paused. GraphDone is still there. The architecture is sound. The idea is right. It's waiting for the world to catch up, or for us to return to it with better timing and sharper positioning.</p>
+      <p><strong>Update, December 2026:</strong> we came back to it. GraphDone is live at <a href="https://graphdone.com/" target="_blank" rel="noopener noreferrer">graphdone.com</a> — an open-source Core (React web app, GraphQL API, MCP server for AI agents) with a hosted app on Cloudflare. The pause was the right call; the return has better timing and sharper positioning.</p>
       <p>That decision cost us nothing except ego. And ego is a bad reason to keep burning.</p>
     `
   },

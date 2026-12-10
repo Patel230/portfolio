@@ -49,7 +49,15 @@ function isValidSvg(text) {
 // leaving the cards blank. Strip animations, force the hidden text visible, and
 // drop the stray literal "undefined" text nodes so the cards render statically.
 function sanitizeSvg(text) {
+  // Security first: snapshots are served from this origin — strip anything
+  // that could execute if someone opens the SVG directly (scripts, event
+  // handlers, javascript: URLs, active-content elements).
   return text
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
+    .replace(/<\/?(script|foreignObject|iframe|object|embed|form)\b[^>]*>/gi, '')
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s"'`>]+)/gi, '')
+    .replace(/((?:href|xlink:href)\s*=\s*)"javascript:[^"]*"/gi, '$1"#"')
+    .replace(/((?:href|xlink:href)\s*=\s*)'javascript:[^']*'/gi, "$1'#'")
     .replace(/@keyframes\s+[\w-]+\s*\{[^}]*\}/gs, '')
     .replace(/^\s*undefined\s*$/gm, '')
     .replace(/animation:\s*[^;"']+;?\s*/gi, '')

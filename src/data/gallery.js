@@ -794,13 +794,13 @@ export const galleryProjects = [
     name: 'GraphDone',
     description:
       'Open source project management for cognitive diversity - where humans and AI collaborate as equals',
-    tech: ['TypeScript', 'Neo4j', 'React', 'GraphQL'],
+    tech: ['TypeScript', 'Neo4j', 'React', 'GraphQL', 'MCP', 'Cloudflare'],
     color: '#10b981',
     thumbnail: '/images/gallery/graphdone/01.webp',
     images: [
       {
         src: '/images/gallery/graphdone/01.webp',
-        caption: "Landing Page - Your Team's Todone List, Open Source Coming Soon"
+        caption: "Landing Page - Your Team's Todone List, Open Source Core"
       },
       {
         src: '/images/gallery/graphdone/02.webp',

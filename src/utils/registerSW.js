@@ -12,6 +12,7 @@ export function registerServiceWorker() {
           // Check for updates
           registration.addEventListener('updatefound', () => {
             const newWorker = registration.installing
+            if (!newWorker) return
             newWorker.addEventListener('statechange', () => {
               if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
                 // New content available, show refresh prompt
@@ -23,19 +24,8 @@ export function registerServiceWorker() {
           })
         })
         .catch(error => {
-          console.log('[SW] Registration failed:', error)
+          console.error('[SW] Registration failed:', error)
         })
-    })
-  }
-}
-
-/**
- * Unregister Service Worker (for development)
- */
-export function unregisterServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.ready.then(registration => {
-      registration.unregister()
     })
   }
 }

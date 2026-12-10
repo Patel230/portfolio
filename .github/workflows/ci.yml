@@ -6,22 +6,34 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+
+      # Gate on critical advisories only (high/moderate are tracked via
+      # Dependabot; a full gate would be red today on vue advisories).
+      - name: Audit dependencies (critical gate)
+        run: npm audit --audit-level=critical
 
       - name: Run ESLint
         run: npm run lint:check
@@ -32,8 +44,8 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Run tests
-        run: npm run test -- --run
+      - name: Run tests with coverage gate
+        run: npm run test:coverage -- --run
 
       - name: Build project
         run: npm run build

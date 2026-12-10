@@ -83,8 +83,8 @@ const router = createRouter({
 
 // Keep per-route meta tags in sync and manage focus
 router.afterEach(to => {
-  const title = to.meta.title
-  const description = to.meta.description
+  const title = /** @type {string | undefined} */ (to.meta.title)
+  const description = /** @type {string | undefined} */ (to.meta.description)
 
   // Update title
   if (title) {

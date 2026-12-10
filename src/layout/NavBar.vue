@@ -52,7 +52,7 @@
             {{ group.label }}
             <ChevronDown class="group-chevron" aria-hidden="true" />
           </button>
-          <div class="dropdown" :class="{ open: openGroups[group.label] }" role="menu">
+          <div class="dropdown" :class="{ open: openGroups[group.label] }">
             <component
               :is="item.type === 'route' ? RouterLink : 'a'"
               v-for="item in group.items"
@@ -64,7 +64,6 @@
               :aria-current="
                 itemActive(item) ? (item.type === 'route' ? 'page' : 'true') : undefined
               "
-              role="menuitem"
               @click="handleItemClick(item, $event)"
             >
               {{ item.label }}
@@ -105,8 +104,8 @@ import { resumeUrl } from '@/data/contact.js'
 const route = useRoute()
 const router = useRouter()
 const isMenuOpen = ref(false)
-const menuRef = ref(null)
-const menuButtonRef = ref(null)
+const menuRef = ref(/** @type {HTMLElement | null} */ (null))
+const menuButtonRef = ref(/** @type {HTMLElement | null} */ (null))
 const isScrolled = ref(false)
 const scrollProgress = ref(0)
 const openGroups = reactive({})

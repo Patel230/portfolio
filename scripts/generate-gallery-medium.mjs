@@ -33,9 +33,9 @@ for await (const file of walk(galleryDir)) {
   } catch {
     /* not present — generate it */
   }
-  const meta = await sharp(file).metadata()
-  if (meta.width && meta.width <= 900) continue // already small enough
-
+  // Always emit the -900 file: mediumSrc()/carouselSrcset reference it
+  // unconditionally. withoutEnlargement keeps small sources at their
+  // native size instead of upscaling them.
   await sharp(file)
     .resize({ width: 900, withoutEnlargement: true })
     .webp({ quality: 78 })

@@ -2,9 +2,16 @@
 
 This document explains how to deploy the portfolio to various platforms.
 
-## Vercel (Recommended)
+> Production (`lakshmanp.com`) is served from **Cloudflare Pages**:
+> `public/_headers`, `public/_redirects`, and the visitor-counter
+> Page Function (`functions/api/visit.js`) are Cloudflare-format and only
+> work there. Vercel (`vercel.json`) and Docker (`nginx.conf`) are
+> supported alternatives — the visitor counter does not run on them.
 
-This project is optimized for Vercel deployment.
+## Vercel (Alternative)
+
+Vercel deployment is supported via `vercel.json` (security headers +
+SPA rewrites mirroring `public/_headers`).
 
 ### Automatic Deployment (Git Integration)
 
@@ -46,7 +53,7 @@ This project is optimized for Vercel deployment.
 ### Custom Domain
 
 1. Go to Project Settings → Domains
-2. Add your domain (e.g., `lakshman-portfolio-beta.vercel.app`)
+2. Add your domain (e.g., `lakshmanp.com`)
 3. Follow DNS configuration instructions
 4. Enable HTTPS (auto-enabled on Vercel)
 

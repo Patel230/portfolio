@@ -58,13 +58,12 @@
 
 <script setup>
 import { ref } from 'vue'
-import { galleryProjects } from '@/data/gallery'
-import { handleImageError } from '@/composables/useLightbox.js'
-import { thumbSrc } from '@/utils/galleryImages.js'
+import { galleryProjects } from '@/data/gallery.js'
+import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
 import { Images as LucideImages } from 'lucide-vue-next'
 
-const lightbox = ref(null)
+const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ (null))
 </script>
 
 <style scoped>

@@ -1,13 +1,18 @@
 {
   "name": "lakshman-patel-portfolio",
-  "version": "0.2.0",
-  "description": "Full Stack Developer & AI Engineer Portfolio - Vue.js, TypeScript, Python, FastAPI, Neo4j - Creator of GraphDone & TaskDone",
+  "version": "0.3.0",
+  "description": "Full Stack AI Engineer Portfolio - Vue.js, TypeScript, Python, Go - Creator of GraphDone & GrayCodeAI",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "fetch-github-stats": "node scripts/fetch-github-stats.mjs",
-    "prebuild": "node scripts/fetch-github-stats.mjs",
+    "gallery:optimize": "node scripts/optimize-gallery-images.mjs",
+    "gallery:medium": "node scripts/generate-gallery-medium.mjs",
+    "brand-assets": "node scripts/generate-brand-assets.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix",
@@ -27,6 +32,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.7",
+    "@vitest/coverage-v8": "^4.1.8",
     "@vue/test-utils": "^2.4.11",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^10.1.8",

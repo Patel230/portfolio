@@ -9,15 +9,35 @@
       <div class="about-content">
         <div class="about-text">
           <p>
-            Full Stack Developer building <strong>intelligent applications with AI</strong>.
-            Creating production-ready systems using Python, TypeScript, and modern frameworks.
+            <strong>Full Stack AI Engineer</strong> building
+            <strong>intelligent applications with AI</strong>. Creating production-ready systems
+            using Python, TypeScript, Go, and modern frameworks.
           </p>
           <p>
-            Building
-            <a href="https://github.com/GrayCodeAI" target="_blank" rel="noopener noreferrer"
-              ><strong>GrayCode AI</strong></a
+            Building at
+            <a href="https://riverraftlabs.com/" target="_blank" rel="noopener noreferrer"
+              ><strong>RiverRaftLabs</strong></a
             >
-            — an intelligent developer tooling platform. Founder of
+            — an independent innovation lab for AI, developer tools, and education, home of
+            GrayCodeAI, GATE And Tech, and Postly. Co-creator of
+            <a href="https://graphdone.com/" target="_blank" rel="noopener noreferrer"
+              ><strong>GraphDone</strong></a
+            >
+            — one graph of work for people and AI agents. Building
+            <a
+              href="https://github.com/GrayCodeAI/reflect"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><strong>Reflect</strong></a
+            >
+            and
+            <a href="https://github.com/GrayCodeAI/relay" target="_blank" rel="noopener noreferrer"
+              ><strong>Relay</strong></a
+            >
+            at
+            <a href="https://graycodeai.com/" target="_blank" rel="noopener noreferrer"
+              ><strong>GrayCodeAI</strong></a
+            >. Founder of
             <a href="https://gateandtech.in" target="_blank" rel="noopener noreferrer"
               ><strong>GATEAndTech</strong></a
             >

@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+### Added
+- Reflect, Relay, Trace, Vaultly, Miles, and Duno projects (GrayCodeAI / UseTrace-SI / Growth-Club / GraphDone) with verified live links and stacks
+- RiverRaftLabs as parent lab in About, GitHub orgs, Experience, and README
+- Creator (Open Source) experience entry for RiverRaftLabs · GraphDone · GrayCodeAI (Nov 2025 – Present)
+- `vercel.json` (security headers + SPA rewrites) and nginx-based Docker serving with parity headers
+- Scheduled workflow to refresh GitHub stat snapshots weekly (commits back to main)
+- Tests for galleryImages, motion, useTypingEffect, and useFocusTrap; working coverage gate (V8 thresholds in `vitest.config.js`)
+- Dependabot config; CI hardening (permissions, concurrency, SHA-pinned actions, critical audit gate)
+
+### Changed
+- Unified role/title to "Full Stack AI Engineer" (meta description ≤160 chars, JSON-LD, manifest, Hero, About)
+- GraphDone restored as Live with graphdone.com link and MCP/Cloudflare stack; TaskDone corrected to In Development (no live site)
+- Tracker stack corrected to React + Hono + Cloudflare Workers/D1
+- `package.json` is the single version source (0.3.0); README badge and `SECURITY.md` supported versions synced
+- GitHub stats snapshots decoupled from build (removed network `prebuild` fetch)
+- `checkJs` enabled for the whole `src/` tree (`noImplicitAny` off); typecheck now checks all JS/Vue
+
+### Fixed
+- Removed Lean Prover entry (not a personal project); removed dead org links (Graphly-AI, Valpatel)
+- Fixed contributions links to upstream (Kilo-Org/kilocode, simstudioai/sim, fundamental-research-labs/langdag)
+- `lakshman.jpg` was PNG data under a `.jpg` name — re-encoded as a real JPEG
+- Removed the unused Inter font download from every visitor
+- CSP strengthened (`object-src`/`base-uri`/`form-action`/`upgrade-insecure-requests`) with a `/github/*.svg` script lock-down; dropped 1-year immutable caching from un-hashed public images
+- `sanitizeSvg` now strips script elements, event handlers, and `javascript:` URLs from third-party stat SVGs
+- Production builds keep `console.error`/`warn` (drop only log/debug/info)
+- Docs drift: dev port 3686, Node >=22, canonical URL lakshmanp.com, Blog/PWA removed from the future list
+- Employer name corrected to Enlume Inc
+
+### Removed
+- Dead code: duplicate visitor-counter Worker (`workers/`), unused `/api/count` function, dead barrel files (`src/views/index.js`, `src/data/index.js`), `unregisterServiceWorker` helper, orphan `check-server.sh`
+
 ## [0.2.0] - 2026-06-07
 
 ### Added
@@ -102,11 +135,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned
 - [ ] Dark/Light mode toggle
-- [ ] Blog section with markdown support
+- [x] Blog section (Journey view; HTML posts in `src/data/posts.js`)
 - [ ] i18n internationalization
 - [ ] Privacy-focused analytics
 - [ ] RSS feed
-- [ ] Sitemap generation
+- [x] Sitemap (static `public/sitemap.xml`)
 - [ ] Improved accessibility (WCAG 2.1 AA)
 - [ ] More animations (optional)
 - [ ] Case study pages for projects

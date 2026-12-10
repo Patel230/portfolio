@@ -40,6 +40,11 @@ const handleError = () => {
   hideLoadingScreen()
 }
 
+// Global error handlers — registered before mount so early boot errors
+// also hide the loader instead of leaving it stuck on screen.
+window.addEventListener('error', handleError)
+window.addEventListener('unhandledrejection', handleError)
+
 // Create and mount Vue app
 const app = createApp(App)
 
@@ -50,7 +55,3 @@ app.mount('#app')
 
 // Hide loader after mount (Vue is ready)
 hideLoadingScreen()
-
-// Global error handlers to ensure loader is always hidden
-window.addEventListener('error', handleError)
-window.addEventListener('unhandledrejection', handleError)

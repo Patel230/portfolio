@@ -61,7 +61,7 @@ import { ref, onMounted } from 'vue'
 import { APP_VERSION, BUILD_DATE } from '@/version.js'
 
 const currentYear = new Date().getFullYear()
-const visitorCount = ref(null)
+const visitorCount = ref(/** @type {string | null} */ (null))
 
 onMounted(async () => {
   try {

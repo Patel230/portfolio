@@ -1,15 +1,20 @@
-FROM node:22-alpine
-
-# vite.config.js derives the app version from git when .git is present
-RUN apk add --no-cache git
+# Build stage — compiles the static site into dist/
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
 RUN npm run build
 
-EXPOSE 4173
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "4173"]
+# Serve stage — nginx serves dist/ with the same security headers and
+# SPA fallback as public/_headers (see nginx.conf). The previous image
+# served via `vite preview` (a dev server) with no security headers.
+FROM nginx:1.27-alpine
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 80

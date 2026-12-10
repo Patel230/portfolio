@@ -61,16 +61,22 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
-import { galleryProjects } from '@/data/gallery'
-import { handleImageError } from '@/composables/useLightbox.js'
-import { thumbSrc } from '@/utils/galleryImages.js'
+import { onMounted, ref } from 'vue'
+import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
 import { Images as LucideImages, LayoutGrid as LucideGrid } from 'lucide-vue-next'
 
-const featuredProjects = computed(() => galleryProjects.slice(0, 9))
+// Home shows only the first 9 gallery projects. Load the full dataset
+// lazily so its 38 projects / 428 captions don't bloat the initial Home
+// bundle; Rollup emits it as a separate chunk shared with /gallery.
+const featuredProjects = ref(/** @type {any[]} */ ([]))
 
-const lightbox = ref(null)
+onMounted(async () => {
+  const { galleryProjects } = await import('@/data/gallery.js')
+  featuredProjects.value = galleryProjects.slice(0, 9)
+})
+
+const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ (null))
 </script>
 
 <style scoped>

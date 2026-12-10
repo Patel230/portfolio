@@ -1,18 +1,14 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useFocusTrap } from './useFocusTrap.js'
 import { scrollBehavior } from '@/utils/motion.js'
-
-export function handleImageError(e) {
-  e.target.src =
-    'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500"%3E%3Crect fill="%231e293b" width="800" height="500"/%3E%3Ctext fill="%2364748b" font-family="sans-serif" font-size="24" x="50%25" y="50%25" text-anchor="middle" dominant-baseline="middle"%3EImage Coming Soon%3C/text%3E%3C/svg%3E'
-}
+import { handleImageError } from '@/utils/galleryImages.js'
 
 export function useLightbox(projectList) {
   const lightboxOpen = ref(false)
   const currentProjectIndex = ref(0)
   const carouselIndex = ref(0)
-  const thumbnailStripRef = ref(null)
-  const thumbnailRefs = ref([])
+  const thumbnailStripRef = ref(/** @type {HTMLElement | null} */ (null))
+  const thumbnailRefs = ref(/** @type {Array<HTMLElement | null>} */ ([]))
   const lightboxRef = ref(null)
 
   const { activate: trapFocus, deactivate: releaseFocus } = useFocusTrap()
@@ -79,6 +75,18 @@ export function useLightbox(projectList) {
     }
   }
 
+  // Touch swipe: horizontal swipe >50px advances/retreats the carousel.
+  let _touchStartX = null
+  const onTouchStart = e => {
+    _touchStartX = e.changedTouches?.[0]?.clientX ?? null
+  }
+  const onTouchEnd = e => {
+    if (_touchStartX === null) return
+    const dx = (e.changedTouches?.[0]?.clientX ?? _touchStartX) - _touchStartX
+    _touchStartX = null
+    if (Math.abs(dx) > 50) navigateCarousel(dx < 0 ? 1 : -1)
+  }
+
   const handleKeydown = e => {
     if (!lightboxOpen.value) return
     if (e.key === 'ArrowLeft') navigateCarousel(-1)
@@ -108,6 +116,8 @@ export function useLightbox(projectList) {
     openLightbox,
     closeLightbox,
     navigateCarousel,
+    onTouchStart,
+    onTouchEnd,
     handleImageError
   }
 }
