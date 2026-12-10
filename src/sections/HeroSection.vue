@@ -20,9 +20,16 @@
           >
         </h1>
         <p class="hero-description">
-          I build production-ready full-stack applications with AI — Python, TypeScript and Go — and
-          show you exactly how they run.<br class="hero-br-x" />
           Founder of
+          <a
+            class="inline-link"
+            href="https://riverraftlabs.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span class="inline-chip chip-blue" aria-hidden="true"
+              ><Icon name="sparkles" :size="15" /></span
+            >RiverRaftLabs</a
+          >,
           <a
             class="inline-link"
             href="https://graycodeai.com/"
@@ -32,7 +39,7 @@
               ><Icon name="bot" :size="15" /></span
             >GrayCodeAI</a
           >
-          (Reflect) and
+          and
           <a
             class="inline-link"
             href="https://gateandtech.in/"
@@ -41,27 +48,7 @@
             ><span class="inline-chip chip-yellow" aria-hidden="true"
               ><Icon name="graduation-cap" :size="15" /></span
             >GATEAndTech</a
-          >; co-created
-          <a
-            class="inline-link"
-            href="https://graphdone.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span class="inline-chip chip-blue" aria-hidden="true"
-              ><Icon name="git-branch" :size="15" /></span
-            >GraphDone</a
-          >
-          at RiverRaftLabs. Previously, I built backend systems for 100+ autonomous tractors at
-          <a
-            class="inline-link"
-            href="https://www.monarchone.ai/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span class="inline-chip chip-orange" aria-hidden="true"
-              ><Icon name="tractor" :size="15" /></span
-            >Monarch Tractor</a
-          >
-          (Enlume Inc).
+          >.
         </p>
         <div class="hero-links">
           <a href="#projects" class="btn btn-primary">
