@@ -812,9 +812,22 @@ watch(isMenuOpen, open => {
   }
 
   .nav-link {
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 10px 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 14px 16px;
+    text-align: left;
+    background: var(--bg-primary);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: 4px 4px 0 var(--shadow-hard);
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-link.active {
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-primary));
   }
 
   .contact-nav-link {
