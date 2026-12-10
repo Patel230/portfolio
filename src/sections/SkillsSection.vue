@@ -24,7 +24,7 @@
             <span
               class="category-icon"
               aria-hidden="true"
-              :style="{ backgroundColor: `${category.color}20`, color: category.color }"
+              :style="{ backgroundColor: category.color, color: '#ffffff' }"
             >
               <Icon :name="category.icon" :size="18" />
             </span>
@@ -71,9 +71,10 @@ import { Icon } from '@/components'
 
 .skill-category {
   padding: 24px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--category-color) 7%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: visible;
@@ -87,6 +88,7 @@ import { Icon } from '@/components'
   left: 0;
   right: 0;
   height: 2px;
+  border-radius: 20px 20px 0 0;
   background: var(--category-color);
   transform: scaleX(0);
   transform-origin: left;
@@ -96,7 +98,7 @@ import { Icon } from '@/components'
 .skill-category:hover {
   border-color: color-mix(in srgb, var(--category-color) 40%, transparent);
   transform: translateY(-3px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .skill-category:hover::after {
@@ -107,7 +109,8 @@ import { Icon } from '@/components'
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 16px;
@@ -127,6 +130,13 @@ import { Icon } from '@/components'
   transform: scale(1.08) rotate(4deg);
 }
 
+.category-icon {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  border-radius: 8px;
+  transform: rotate(-3deg);
+}
+
 .skills-list {
   display: flex;
   flex-wrap: wrap;
@@ -140,7 +150,7 @@ import { Icon } from '@/components'
 
 .skill-tag {
   padding: 6px 14px;
-  background-color: var(--bg-tertiary);
+  background-color: var(--bg-card);
   border-radius: 6px;
   font-size: 0.8rem;
   color: var(--text-secondary);

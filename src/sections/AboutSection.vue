@@ -142,9 +142,10 @@
   flex-direction: column;
   gap: 4px;
   padding: 16px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--accent) 6%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: hidden;

@@ -22,8 +22,8 @@
           <div
             class="stack-icon"
             :style="{
-              backgroundColor: `color-mix(in srgb, ${item.color} 15%, transparent)`,
-              color: item.color
+              backgroundColor: item.color,
+              color: '#ffffff'
             }"
           >
             <svg
@@ -69,9 +69,10 @@ import { stackItems } from '@/data/portfolioStack.js'
 
 .stack-card {
   padding: 28px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--accent) 6%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all var(--transition-base);
   text-align: center;
   position: relative;
@@ -92,9 +93,9 @@ import { stackItems } from '@/data/portfolioStack.js'
 }
 
 .stack-card:hover {
-  border-color: rgba(255, 215, 0, 0.3);
+  border-color: var(--accent);
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .stack-card:hover::after {
@@ -102,6 +103,9 @@ import { stackItems } from '@/data/portfolioStack.js'
 }
 
 .stack-icon {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  transform: rotate(-3deg);
   width: 56px;
   height: 56px;
   display: flex;

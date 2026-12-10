@@ -23,7 +23,7 @@
           <div
             class="opensource-icon"
             aria-hidden="true"
-            :style="{ backgroundColor: `${item.color}20`, color: item.color }"
+            :style="{ backgroundColor: item.color, color: '#ffffff' }"
           >
             <Icon :name="item.icon" :size="24" />
           </div>
@@ -85,9 +85,10 @@ import { contributions } from '@/data/contributions.js'
 
 .opensource-card {
   padding: 24px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--item-color) 8%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all 0.25s var(--ease-spring);
   display: flex;
   align-items: flex-start;
@@ -105,6 +106,7 @@ import { contributions } from '@/data/contributions.js'
   left: 0;
   right: 0;
   height: 2px;
+  border-radius: 20px 20px 0 0;
   background: var(--item-color);
   transform: scaleX(0);
   transform-origin: left;
@@ -114,7 +116,7 @@ import { contributions } from '@/data/contributions.js'
 .opensource-card:hover {
   border-color: color-mix(in srgb, var(--item-color) 40%, transparent);
   transform: translateY(-3px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .opensource-card:hover::after {
@@ -142,6 +144,12 @@ import { contributions } from '@/data/contributions.js'
   transform: scale(1.08) rotate(4deg);
 }
 
+.opensource-icon {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
+  transform: rotate(-3deg);
+}
+
 .opensource-content {
   flex: 1;
   min-width: 0;
@@ -153,7 +161,8 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .opensource-title {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 6px;

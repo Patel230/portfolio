@@ -66,9 +66,10 @@ import { contactItems } from '@/data/contact.js'
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--item-color, var(--accent)) 8%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all 0.25s var(--ease-spring);
   will-change: transform;
   position: relative;
@@ -91,7 +92,7 @@ import { contactItems } from '@/data/contact.js'
 .contact-item:hover {
   border-color: color-mix(in srgb, var(--item-color, var(--accent)) 40%, transparent);
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .contact-item:hover::after {

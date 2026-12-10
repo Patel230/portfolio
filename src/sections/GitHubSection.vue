@@ -10,7 +10,7 @@
         <!-- Stats Card -->
         <div v-tilt="5" class="gh-card stats-card fade-in-up stagger-1" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: rgba(4, 93, 243, 0.12); color: #045df3">
+            <span class="card-icon" style="background: #045df3; color: #ffffff">
               <LucideBarChart2 :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">GitHub Stats</span>
@@ -48,7 +48,7 @@
         <!-- Streak Card -->
         <div v-tilt="5" class="gh-card streak-card fade-in-up stagger-2" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: rgba(249, 115, 22, 0.12); color: #f97316">
+            <span class="card-icon" style="background: #ea580c; color: #ffffff">
               <LucideFlame :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Contribution Streak</span>
@@ -77,7 +77,7 @@
         <!-- Organizations Card -->
         <div v-tilt="5" class="gh-card orgs-card fade-in-up stagger-4" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6">
+            <span class="card-icon" style="background: #2563eb; color: #ffffff">
               <LucideBuilding2 :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Organizations</span>
@@ -120,7 +120,7 @@
         <!-- Quick Links Card -->
         <div v-tilt="5" class="gh-card links-card fade-in-up stagger-5" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: rgba(34, 197, 94, 0.12); color: #22c55e">
+            <span class="card-icon" style="background: #16a34a; color: #ffffff">
               <LucideLink :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Quick Links</span>
@@ -147,7 +147,7 @@
         <!-- Top Languages Card -->
         <div v-tilt="5" class="gh-card langs-card fade-in-up stagger-3" data-reveal>
           <div class="card-header">
-            <span class="card-icon" style="background: rgba(139, 92, 246, 0.12); color: #8b5cf6">
+            <span class="card-icon" style="background: #7c3aed; color: #ffffff">
               <LucideCode2 :size="18" aria-hidden="true" />
             </span>
             <span class="card-title">Top Languages</span>
@@ -253,9 +253,10 @@ const linkIcons = {
 /* ── Shared card base ── */
 .gh-card {
   background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
   padding: 24px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition:
     border-color 0.25s ease,
     transform 0.25s var(--ease-spring),
@@ -278,9 +279,9 @@ const linkIcons = {
 }
 
 .gh-card:hover {
-  border-color: rgba(255, 215, 0, 0.25);
+  border-color: var(--accent);
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .gh-card:hover::after {
@@ -296,6 +297,8 @@ const linkIcons = {
 }
 
 .card-icon {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-hard);
   width: 32px;
   height: 32px;
   display: flex;
@@ -306,7 +309,8 @@ const linkIcons = {
 }
 
 .card-title {
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: 0.01em;

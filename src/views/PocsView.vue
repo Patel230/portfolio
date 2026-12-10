@@ -52,7 +52,7 @@
               <div
                 class="poc-icon"
                 aria-hidden="true"
-                :style="{ backgroundColor: `${poc.color}20`, color: poc.color }"
+                :style="{ backgroundColor: poc.color, color: '#ffffff' }"
               >
                 <Icon :name="poc.icon" :size="20" />
               </div>
@@ -224,9 +224,10 @@ const filteredPocs = computed(() => {
 
 .poc-card {
   padding: 24px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--poc-color) 7%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all 0.25s var(--ease-spring);
   display: flex;
   flex-direction: column;
@@ -249,7 +250,7 @@ const filteredPocs = computed(() => {
 .poc-card:hover {
   border-color: color-mix(in srgb, var(--poc-color) 40%, transparent);
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .poc-card:hover::after {
@@ -340,7 +341,7 @@ const filteredPocs = computed(() => {
 
 .poc-tags .tag {
   padding: 4px 12px;
-  background-color: var(--bg-tertiary);
+  background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 20px;
   font-size: 0.75rem;

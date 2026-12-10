@@ -151,9 +151,10 @@ const jobs = [
 
 .timeline-card {
   padding: 20px 22px;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--job-color) 7%, var(--bg-card));
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   transition: all 0.25s var(--ease-spring);
   /* Layered depth for the v-tilt hover (children pop toward viewer) */
   transform-style: preserve-3d;
@@ -174,7 +175,7 @@ const jobs = [
 .timeline-card:hover {
   border-color: color-mix(in srgb, var(--job-color) 50%, transparent);
   transform: translateY(-3px);
-  box-shadow: 7px 7px 0 var(--shadow-hard);
+  box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
 .job-head {
@@ -187,7 +188,9 @@ const jobs = [
 }
 
 .job-role {
-  font-size: 1.05rem;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.3;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -249,7 +252,7 @@ const jobs = [
 
 .tech-chip {
   padding: 4px 10px;
-  background-color: var(--bg-tertiary);
+  background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 0.72rem;

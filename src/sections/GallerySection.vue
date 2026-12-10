@@ -150,9 +150,10 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .image-wrapper {
   display: block;
   aspect-ratio: 16 / 9;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow-hard);
   background: var(--bg-tertiary);
 }
 
