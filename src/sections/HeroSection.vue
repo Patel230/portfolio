@@ -82,8 +82,40 @@
         data-reveal
         @mousemove="onSceneMove"
         @mouseleave="onSceneLeave"
+        @mouseenter="stopMonitorTimer"
       >
         <div class="scene-grid" aria-hidden="true"></div>
+        <svg
+          class="scene-graph"
+          viewBox="0 0 800 560"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g class="graph-edges">
+            <polyline points="60,90 210,60 340,130 520,80 700,150" />
+            <polyline points="80,470 240,400 430,480 620,410 740,470" />
+            <line x1="210" y1="60" x2="240" y2="400" />
+            <line x1="520" y1="80" x2="430" y2="480" />
+            <line x1="340" y1="130" x2="430" y2="480" />
+            <line x1="60" y1="90" x2="80" y2="470" />
+            <line x1="700" y1="150" x2="740" y2="470" />
+          </g>
+          <circle cx="60" cy="90" r="6" fill="#ec4899" />
+          <circle cx="210" cy="60" r="5" fill="#06b6d4" />
+          <circle cx="340" cy="130" r="7" fill="#8b5cf6" />
+          <circle cx="520" cy="80" r="5" fill="#fdd70d" />
+          <circle cx="700" cy="150" r="6" fill="#ec4899" />
+          <circle cx="80" cy="470" r="5" fill="#22c55e" />
+          <circle cx="240" cy="400" r="7" fill="#045df3" />
+          <circle cx="430" cy="480" r="6" fill="#8b5cf6" />
+          <circle cx="620" cy="410" r="5" fill="#06b6d4" />
+          <circle cx="740" cy="470" r="7" fill="#fdd70d" />
+          <circle cx="340" cy="130" r="12" class="gn-pulse" />
+          <circle cx="240" cy="400" r="12" class="gn-pulse" style="animation-delay: 0.8s" />
+          <circle cx="700" cy="150" r="12" class="gn-pulse" style="animation-delay: 1.6s" />
+        </svg>
+
         <svg class="scene-sun" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <rect x="30" y="6" width="8" height="16" fill="#fdd70d" />
           <rect x="30" y="78" width="8" height="16" fill="#fdd70d" />
@@ -134,20 +166,26 @@
             <rect x="48" y="70" width="384" height="474" rx="6" class="bld-main" />
 
             <rect x="68" y="90" width="344" height="104" class="bld-floor" />
-            <g class="mascot">
-              <rect x="96" y="112" width="56" height="62" rx="24" class="bld-ghost" />
-              <circle cx="114" cy="138" r="4" class="bld-eye" />
-              <circle cx="134" cy="138" r="4" class="bld-eye" />
-              <circle cx="106" cy="150" r="4.5" class="bld-cheek" />
-              <circle cx="142" cy="150" r="4.5" class="bld-cheek" />
+            <text x="78" y="186" class="bld-label">REFLECT</text>
+            <g class="mascot" style="animation-delay: 0s">
+              <rect x="119" y="92" width="6" height="14" fill="#11182a" />
+              <circle cx="122" cy="90" r="6" fill="#ec4899" stroke="#11182a" stroke-width="2.5" />
+              <rect x="88" y="118" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="148" y="118" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="96" y="104" width="52" height="44" rx="10" class="bld-robot" />
+              <rect x="105" y="116" width="34" height="16" rx="8" class="bld-visor" />
+              <circle cx="114" cy="124" r="3.5" fill="#67e8f9" />
+              <circle cx="130" cy="124" r="3.5" fill="#67e8f9" />
+              <rect x="113" y="136" width="18" height="4" rx="2" fill="#67e8f9" />
+              <rect x="104" y="154" width="44" height="26" rx="6" class="bld-robot" />
               <rect
-                x="148"
-                y="142"
+                x="146"
+                y="146"
                 width="24"
-                height="10"
-                rx="5"
-                class="bld-ghost"
-                transform="rotate(24 160 147)"
+                height="9"
+                rx="4.5"
+                class="bld-robot"
+                transform="rotate(24 158 150)"
               />
             </g>
             <rect x="196" y="104" width="128" height="72" rx="6" class="bld-term" />
@@ -191,23 +229,41 @@
             <polygon points="292,116 320,116 314,102 298,102" fill="#11182a" />
 
             <rect x="68" y="214" width="344" height="104" class="bld-floor" />
+            <text x="78" y="310" class="bld-label">RELAY</text>
             <g class="mascot" style="animation-delay: 0.6s">
-              <rect x="96" y="236" width="56" height="62" rx="24" class="bld-ghost" />
-              <circle cx="114" cy="262" r="4" class="bld-eye" />
-              <circle cx="134" cy="262" r="4" class="bld-eye" />
-              <circle cx="106" cy="274" r="4.5" class="bld-cheek" />
-              <circle cx="142" cy="274" r="4.5" class="bld-cheek" />
+              <rect x="119" y="216" width="6" height="14" fill="#11182a" />
+              <circle cx="122" cy="214" r="6" fill="#8b5cf6" stroke="#11182a" stroke-width="2.5" />
+              <rect x="88" y="242" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="148" y="242" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="96" y="228" width="52" height="44" rx="10" class="bld-robot" />
+              <rect x="105" y="240" width="34" height="16" rx="8" class="bld-visor" />
+              <circle cx="114" cy="248" r="3.5" fill="#67e8f9" />
+              <circle cx="130" cy="248" r="3.5" fill="#67e8f9" />
+              <rect x="113" y="260" width="18" height="4" rx="2" fill="#67e8f9" />
+              <rect x="104" y="278" width="44" height="26" rx="6" class="bld-robot" />
               <rect
-                x="148"
-                y="266"
+                x="146"
+                y="270"
                 width="24"
-                height="10"
-                rx="5"
-                class="bld-ghost"
-                transform="rotate(24 160 271)"
+                height="9"
+                rx="4.5"
+                class="bld-robot"
+                transform="rotate(24 158 274)"
               />
             </g>
             <rect x="196" y="228" width="124" height="68" rx="6" class="bld-screen" />
+            <image
+              v-for="(shot, i) in monitorShots"
+              :key="shot"
+              :href="shot"
+              x="200"
+              y="232"
+              width="116"
+              height="60"
+              preserveAspectRatio="xMidYMid slice"
+              class="monitor-shot"
+              :class="{ 'is-active': i === monitorIndex }"
+            />
             <polygon points="248,246 248,274 272,260" fill="#ec4899" />
             <rect x="204" y="286" width="108" height="6" fill="#67e8f9" />
             <rect x="252" y="296" width="12" height="14" fill="#11182a" />
@@ -251,20 +307,26 @@
             />
 
             <rect x="68" y="338" width="344" height="104" class="bld-floor" />
+            <text x="78" y="434" class="bld-label">GRAPHDONE</text>
             <g class="mascot" style="animation-delay: 1.2s">
-              <rect x="96" y="360" width="56" height="62" rx="24" class="bld-ghost" />
-              <circle cx="114" cy="386" r="4" class="bld-eye" />
-              <circle cx="134" cy="386" r="4" class="bld-eye" />
-              <circle cx="106" cy="398" r="4.5" class="bld-cheek" />
-              <circle cx="142" cy="398" r="4.5" class="bld-cheek" />
+              <rect x="119" y="340" width="6" height="14" fill="#11182a" />
+              <circle cx="122" cy="338" r="6" fill="#06b6d4" stroke="#11182a" stroke-width="2.5" />
+              <rect x="88" y="366" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="148" y="366" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="96" y="352" width="52" height="44" rx="10" class="bld-robot" />
+              <rect x="105" y="364" width="34" height="16" rx="8" class="bld-visor" />
+              <circle cx="114" cy="372" r="3.5" fill="#67e8f9" />
+              <circle cx="130" cy="372" r="3.5" fill="#67e8f9" />
+              <rect x="113" y="384" width="18" height="4" rx="2" fill="#67e8f9" />
+              <rect x="104" y="402" width="44" height="26" rx="6" class="bld-robot" />
               <rect
-                x="148"
-                y="390"
-                width="26"
-                height="10"
-                rx="5"
-                class="bld-ghost"
-                transform="rotate(10 161 395)"
+                x="146"
+                y="394"
+                width="24"
+                height="9"
+                rx="4.5"
+                class="bld-robot"
+                transform="rotate(24 158 398)"
               />
             </g>
             <rect x="190" y="352" width="170" height="80" rx="6" class="bld-board" />
@@ -293,12 +355,27 @@
             />
 
             <rect x="68" y="462" width="344" height="64" class="bld-floor" />
+            <text x="78" y="518" class="bld-label">ARCHIVE</text>
             <g class="mascot" style="animation-delay: 1.8s">
-              <rect x="92" y="472" width="44" height="48" rx="18" class="bld-ghost" />
-              <circle cx="106" cy="490" r="3.5" class="bld-eye" />
-              <circle cx="122" cy="490" r="3.5" class="bld-eye" />
-              <circle cx="100" cy="500" r="4" class="bld-cheek" />
-              <circle cx="128" cy="500" r="4" class="bld-cheek" />
+              <rect x="111" y="462" width="6" height="14" fill="#11182a" />
+              <circle cx="114" cy="460" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2.5" />
+              <rect x="84" y="488" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="136" y="488" width="8" height="18" rx="3" class="bld-robot" />
+              <rect x="92" y="474" width="44" height="36" rx="10" class="bld-robot" />
+              <rect x="101" y="486" width="26" height="16" rx="8" class="bld-visor" />
+              <circle cx="106" cy="494" r="3.5" fill="#67e8f9" />
+              <circle cx="122" cy="494" r="3.5" fill="#67e8f9" />
+              <rect x="105" y="498" width="18" height="4" rx="2" fill="#67e8f9" />
+              <rect x="100" y="516" width="28" height="18" rx="6" class="bld-robot" />
+              <rect
+                x="134"
+                y="508"
+                width="24"
+                height="9"
+                rx="4.5"
+                class="bld-robot"
+                transform="rotate(24 146 512)"
+              />
             </g>
             <rect
               x="210"
@@ -386,12 +463,53 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { ArrowDown as LucideArrowDown } from 'lucide-vue-next'
 import { Icon } from '@/components'
 import { prefersReducedMotion } from '@/utils/motion.js'
 
 const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
+
+// Live screenshots rotating inside the building monitor (every 10s,
+// paused on hover/focus/hidden tab or reduced motion).
+const monitorShots = [
+  '/images/gallery/graycodeai/01-thumb.webp',
+  '/images/gallery/gateandtech/01-thumb.webp',
+  '/images/gallery/graphdone/01-thumb.webp',
+  '/images/gallery/tracker/01-thumb.webp'
+]
+const monitorIndex = ref(0)
+let monitorTimer = null
+
+function stopMonitorTimer() {
+  if (monitorTimer) {
+    clearInterval(monitorTimer)
+    monitorTimer = null
+  }
+}
+
+function startMonitorTimer() {
+  stopMonitorTimer()
+  if (prefersReducedMotion()) return
+  monitorTimer = setInterval(() => {
+    if (!document.hidden) monitorIndex.value = (monitorIndex.value + 1) % monitorShots.length
+  }, 10000)
+}
+
+function onMonitorVisibility() {
+  if (document.hidden) stopMonitorTimer()
+  else startMonitorTimer()
+}
+
+onMounted(() => {
+  startMonitorTimer()
+  document.addEventListener('visibilitychange', onMonitorVisibility)
+})
+
+onBeforeUnmount(() => {
+  stopMonitorTimer()
+  document.removeEventListener('visibilitychange', onMonitorVisibility)
+})
 const finePointer =
   typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
 
@@ -406,6 +524,7 @@ function onSceneMove(e) {
 
 function onSceneLeave() {
   if (sceneCardRef.value) sceneCardRef.value.style.transform = ''
+  startMonitorTimer()
 }
 </script>
 
@@ -747,6 +866,81 @@ function onSceneLeave() {
   right: 2%;
   height: 44%;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 12%, 32% 12%, 32% 0);
+}
+
+.scene-graph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.graph-edges line,
+.graph-edges polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+  opacity: 0.45;
+  animation: dashMove 1.1s linear infinite;
+}
+
+@keyframes dashMove {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.gn-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gnPulse 2.4s ease-out infinite;
+}
+
+@keyframes gnPulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.monitor-shot {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.monitor-shot.is-active {
+  opacity: 1;
+}
+
+.bld-robot {
+  fill: #ffffff;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+
+.bld-visor {
+  fill: #141a2e;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.bld-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #11182a;
+  letter-spacing: 0.08em;
 }
 
 .scene-building-wrap {

@@ -2,6 +2,7 @@
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <div id="app">
     <SiteBackground />
+    <CursorTrail />
     <NavBar />
     <main id="main-content" tabindex="-1">
       <ErrorBoundary>
@@ -37,6 +38,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary.vue'
 import ScrollToTop from './components/ui/ScrollToTop.vue'
 import UpdatePrompt from './components/ui/UpdatePrompt.vue'
 import SiteBackground from './components/three/SiteBackground.vue'
+import CursorTrail from './components/CursorTrail.vue'
 import { useScrollReveal } from './composables/useScrollReveal.js'
 
 useScrollReveal('[data-reveal]')
