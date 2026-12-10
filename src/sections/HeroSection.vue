@@ -179,13 +179,13 @@
               <rect x="114" y="138" width="18" height="4" rx="2" fill="#67e8f9" />
               <rect x="104" y="156" width="38" height="26" rx="6" class="bld-robot" />
               <rect
-                x="146"
-                y="154"
+                x="140"
+                y="164"
                 width="26"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(28 159 158)"
+                transform="rotate(18 153 168)"
               />
               <g transform="rotate(35 176 162)">
                 <rect
@@ -256,13 +256,13 @@
               <rect x="114" y="260" width="18" height="4" rx="2" fill="#c4b5fd" />
               <rect x="104" y="278" width="38" height="26" rx="6" class="bld-robot" />
               <rect
-                x="146"
-                y="276"
+                x="140"
+                y="286"
                 width="24"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(24 158 280)"
+                transform="rotate(18 152 290)"
               />
               <path
                 d="M100 242 Q123 214 146 242"
@@ -292,37 +292,37 @@
                 stroke-width="2.5"
               />
               <path
-                d="M170 254 Q180 266 170 278"
+                d="M164 254 Q174 266 164 278"
                 fill="none"
                 stroke="#06b6d4"
                 stroke-width="4"
                 stroke-linecap="round"
               />
               <path
-                d="M180 246 Q194 266 180 286"
+                d="M174 246 Q188 266 174 286"
                 fill="none"
                 stroke="#06b6d4"
                 stroke-width="4"
                 stroke-linecap="round"
               />
             </g>
-            <rect x="196" y="228" width="124" height="68" rx="6" class="bld-screen" />
+            <rect x="190" y="216" width="186" height="88" rx="8" class="bld-screen" />
             <image
               v-for="(shot, i) in monitorShots"
               :key="shot"
               :href="shot"
-              x="200"
-              y="232"
-              width="116"
-              height="60"
+              x="196"
+              y="222"
+              width="174"
+              height="76"
               preserveAspectRatio="xMidYMid slice"
               class="monitor-shot"
               :class="{ 'is-active': i === monitorIndex }"
             />
-            <polygon points="248,246 248,274 272,260" fill="#ec4899" />
-            <rect x="204" y="286" width="108" height="6" fill="#67e8f9" />
-            <rect x="252" y="296" width="12" height="14" fill="#11182a" />
-            <rect x="232" y="310" width="52" height="6" fill="#11182a" />
+            <polygon points="268,248 268,280 296,264" fill="#ec4899" />
+            <rect x="198" y="296" width="170" height="6" fill="#67e8f9" />
+            <rect x="276" y="304" width="12" height="10" fill="#11182a" />
+            <rect x="254" y="314" width="60" height="6" fill="#11182a" />
             <rect
               x="168"
               y="286"
@@ -334,9 +334,9 @@
               stroke-width="3"
             />
             <circle cx="185" cy="297" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2" />
-            <ellipse cx="371" cy="262" rx="10" ry="18" fill="#22c55e" />
+            <ellipse cx="387" cy="262" rx="10" ry="18" fill="#22c55e" />
             <ellipse
-              cx="352"
+              cx="368"
               cy="270"
               rx="8"
               ry="14"
@@ -344,7 +344,7 @@
               transform="rotate(-24 352 270)"
             />
             <ellipse
-              cx="390"
+              cx="406"
               cy="270"
               rx="8"
               ry="14"
@@ -352,7 +352,7 @@
               transform="rotate(24 390 270)"
             />
             <rect
-              x="356"
+              x="372"
               y="282"
               width="30"
               height="34"
@@ -375,13 +375,13 @@
               <rect x="114" y="384" width="18" height="4" rx="2" fill="#f472b6" />
               <rect x="104" y="402" width="38" height="26" rx="6" class="bld-robot" />
               <rect
-                x="146"
-                y="398"
+                x="140"
+                y="410"
                 width="28"
                 height="9"
                 rx="4.5"
                 class="bld-robot"
-                transform="rotate(8 160 402)"
+                transform="rotate(8 154 414)"
               />
             </g>
             <rect x="190" y="352" width="170" height="80" rx="6" class="bld-board" />
@@ -430,13 +430,13 @@
               <rect x="181" y="492" width="18" height="4" rx="2" fill="#fdd70d" />
               <rect x="176" y="510" width="28" height="20" rx="6" class="bld-robot" />
               <rect
-                x="210"
-                y="506"
+                x="202"
+                y="512"
                 width="20"
-                height="9"
-                rx="4.5"
+                height="8"
+                rx="4"
                 class="bld-robot"
-                transform="rotate(18 220 510)"
+                transform="rotate(18 212 516)"
               />
               <rect
                 x="218"
@@ -537,10 +537,10 @@ const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
 // Live screenshots rotating inside the building monitor (every 10s,
 // paused on hover/focus/hidden tab or reduced motion).
 const monitorShots = [
-  '/images/gallery/graycodeai/01-thumb.webp',
-  '/images/gallery/gateandtech/01-thumb.webp',
-  '/images/gallery/graphdone/01-thumb.webp',
-  '/images/gallery/tracker/01-thumb.webp'
+  '/images/gallery/graycodeai/01-900.webp',
+  '/images/gallery/gateandtech/01-900.webp',
+  '/images/gallery/graphdone/01-900.webp',
+  '/images/gallery/tracker/01-900.webp'
 ]
 const monitorIndex = ref(0)
 let monitorTimer = null

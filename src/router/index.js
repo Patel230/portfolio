@@ -12,9 +12,9 @@ const routes = [
     name: 'Home',
     component: () => import('@/views/HomeView.vue'),
     meta: {
-      title: 'Lakshman Patel | Full Stack Developer',
+      title: 'Lakshman Patel | Full Stack AI Engineer',
       description:
-        'Full Stack Developer building intelligent applications with AI. 3+ years experience in Python, TypeScript, and cloud infrastructure.'
+        'Full Stack AI Engineer building intelligent applications with AI — Python, TypeScript and Go.'
     }
   },
   {
