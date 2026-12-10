@@ -5,8 +5,24 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Major bumps that need planned migrations (ESLint flat config,
+    # Vitest 5, TS 7) are handled manually, not via auto-PRs.
+    ignore:
+      - dependency-name: typescript
+        update-types: [major]
+      - dependency-name: eslint
+        update-types: [major]
+      - dependency-name: eslint-plugin-vue
+        update-types: [major]
+      - dependency-name: '@vitest/coverage-v8'
+        update-types: [major]
+      - dependency-name: vue-tsc
+        update-types: [major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: actions/setup-node
+        update-types: [major]
