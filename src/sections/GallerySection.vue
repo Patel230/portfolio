@@ -186,7 +186,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .gallery-item:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 10px;
+  border-radius: var(--card-radius);
 }
 
 .gallery-grid-enter-active,

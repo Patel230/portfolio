@@ -267,9 +267,9 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 8px 10px 8px 20px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 2px solid #11182a;
-  box-shadow: 0 3px 0 #ffffff;
+  box-shadow: 3px 3px 0 #ffffff;
   transition: transform 0.15s ease-out;
 }
 
@@ -284,7 +284,7 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   justify-content: center;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--yellow);
   color: #11182a;
 }

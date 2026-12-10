@@ -59,8 +59,8 @@ const dismissPrompt = () => {
   left: 50%;
   transform: translateX(-50%);
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   padding: 16px 20px;
   box-shadow: 6px 6px 0 var(--shadow-hard);
   z-index: 10000;

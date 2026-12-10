@@ -474,9 +474,9 @@ watch(isMenuOpen, open => {
 .logo-avatar {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
+  border-radius: 6px;
   object-fit: cover;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--ink);
 }
 
 .logo-name {
@@ -635,8 +635,8 @@ watch(isMenuOpen, open => {
   min-width: 190px;
   padding: 8px;
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   box-shadow: 6px 6px 0 var(--shadow-hard);
   opacity: 0;
   visibility: hidden;

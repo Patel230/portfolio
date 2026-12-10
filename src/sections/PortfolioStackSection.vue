@@ -111,7 +111,7 @@ import { stackItems } from '@/data/portfolioStack.js'
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 6px;
   margin: 0 auto 16px;
   transition: transform 0.25s var(--ease-spring);
 }

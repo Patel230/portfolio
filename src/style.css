@@ -45,8 +45,8 @@
   --shadow-hard: #11182a;
   /* Uniform card system (all card types share these) */
   --card-border: 2px solid var(--ink);
-  --card-radius: 20px;
-  --card-shadow: 5px 5px 0 var(--shadow-hard);
+  --card-radius: 6px;
+  --card-shadow: 6px 6px 0 var(--shadow-hard);
   --glow-opacity: 0.16;
   --nav-bg: rgba(255, 255, 255, 0.92);
   --nav-bg-scrolled: rgba(255, 255, 255, 0.97);

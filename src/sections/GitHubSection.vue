@@ -135,7 +135,7 @@
               class="quick-link"
               :style="{ '--link-color': link.color }"
             >
-              <span class="ql-icon" :style="{ background: `${link.color}18`, color: link.color }">
+              <span class="ql-icon" :style="{ background: link.color, color: '#ffffff' }">
                 <component :is="linkIcons[link.icon]" :size="16" aria-hidden="true" />
               </span>
               <span class="ql-text">{{ link.label }}</span>
@@ -279,8 +279,7 @@ const linkIcons = {
 }
 
 .gh-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
+  transform: translate(-2px, -2px);
   box-shadow: 8px 8px 0 var(--shadow-hard);
 }
 
@@ -390,20 +389,29 @@ const linkIcons = {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease-out,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
   color: var(--text-primary);
 }
 
 .quick-link:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card-hover);
   border-color: var(--link-color);
-  transform: translateX(4px);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-hard);
 }
 
 .ql-icon {
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
+  transform: rotate(-3deg);
   width: 30px;
   height: 30px;
   display: flex;
@@ -440,23 +448,29 @@ const linkIcons = {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.2s ease-out,
+    background-color 0.2s ease;
   color: var(--text-primary);
 }
 
 .org-item:hover {
-  background: rgba(59, 130, 246, 0.05);
-  border-color: rgba(59, 130, 246, 0.35);
-  transform: translateX(4px);
+  background: var(--bg-card-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-hard);
 }
 
 .org-avatar {
   width: 36px;
   height: 36px;
   border-radius: 8px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
   flex-shrink: 0;
   object-fit: cover;
 }
@@ -470,17 +484,20 @@ const linkIcons = {
 }
 
 .org-name {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
   color: var(--text-primary);
 }
 
 .org-desc {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
 }
 
 .org-arrow {
@@ -490,7 +507,8 @@ const linkIcons = {
 }
 
 .org-item:hover .org-arrow {
-  color: #3b82f6;
+  color: var(--accent);
+  transform: translate(2px, -2px);
 }
 
 /* ── Responsive ── */

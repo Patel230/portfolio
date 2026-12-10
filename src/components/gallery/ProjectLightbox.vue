@@ -154,18 +154,18 @@ defineExpose({ open: openLightbox })
   top: 1.5rem;
   right: 1.5rem;
   padding: 0.875rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%;
-  /* Overlay is always dark — keep text light in both themes. */
-  color: #ffffff;
+  background: #ffffff;
+  border: 2px solid #11182a;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  color: #11182a;
   cursor: pointer;
   transition: all 0.2s;
   z-index: 10;
 }
 
 .lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: #f9a8d4;
   transform: rotate(90deg);
 }
 
@@ -220,17 +220,17 @@ defineExpose({ open: openLightbox })
 
 .carousel-nav {
   padding: 0.875rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%;
-  color: #ffffff;
+  background: #ffffff;
+  border: 2px solid #11182a;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  color: #11182a;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .carousel-nav:hover:not(:disabled) {
-  background: rgba(4, 93, 243, 0.4);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: #f9a8d4;
 }
 
 .carousel-nav:disabled {
@@ -242,9 +242,10 @@ defineExpose({ open: openLightbox })
   flex: 1;
   aspect-ratio: 16/9;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 6px;
   background: #0f1115;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 2px solid #11182a;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
 }
 
 .carousel-image {
@@ -315,7 +316,7 @@ defineExpose({ open: openLightbox })
 
 .thumbnail.active {
   border-color: var(--accent);
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
 }
 
 .thumbnail:focus-visible {

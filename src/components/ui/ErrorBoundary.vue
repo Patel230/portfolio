@@ -92,8 +92,8 @@ const resetError = () => {
 
 .error-details details {
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   padding: 16px;
 }
 

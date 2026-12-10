@@ -205,16 +205,16 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border: 1.5px solid var(--ink);
   padding: 3px 9px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .gallery-item:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 10px;
+  border-radius: var(--card-radius);
 }
 
 .gallery-grid-enter-active,

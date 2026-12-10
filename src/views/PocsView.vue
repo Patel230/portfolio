@@ -176,8 +176,9 @@ const filteredPocs = computed(() => {
   gap: 6px;
   padding: 8px 16px;
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: var(--card-border);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
   color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 500;
@@ -187,14 +188,16 @@ const filteredPocs = computed(() => {
 }
 
 .filter-btn:hover {
-  border-color: var(--border-hover);
   color: var(--text-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
 }
 
 .filter-btn.active {
   background: var(--accent);
-  border-color: var(--accent);
   color: #ffffff;
+  box-shadow: 0 0 0 var(--shadow-hard);
+  transform: translate(2px, 2px);
 }
 
 .filter-count {
@@ -309,7 +312,8 @@ const filteredPocs = computed(() => {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 4px 10px;
-  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -342,8 +346,8 @@ const filteredPocs = computed(() => {
 .poc-tags .tag {
   padding: 4px 12px;
   background-color: color-mix(in srgb, var(--poc-color) 14%, var(--bg-card));
-  border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
   font-size: 0.75rem;
   color: var(--text-secondary);
   font-weight: 500;
@@ -352,8 +356,8 @@ const filteredPocs = computed(() => {
 
 .poc-tags .tag:hover {
   color: var(--tag-hover-color);
-  border-color: var(--tag-hover-color);
   background-color: var(--bg-card-hover);
+  box-shadow: 2px 2px 0 var(--shadow-hard);
 }
 
 .poc-link {

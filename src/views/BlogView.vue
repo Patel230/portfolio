@@ -75,7 +75,9 @@ const posts = rawPosts.map(post => ({
   font-size: 13px;
   font-weight: 600;
   padding: 6px 16px;
-  border-radius: 999px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
   margin-bottom: 20px;
   letter-spacing: 0.02em;
 }
@@ -112,24 +114,15 @@ const posts = rawPosts.map(post => ({
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: 28px;
 }
 
 .post-card {
-  border-left: 3px solid var(--border);
-  padding-left: 28px;
-  position: relative;
-}
-
-.post-card::before {
-  content: '';
-  position: absolute;
-  left: -6px;
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 28px;
 }
 
 .post-meta {
@@ -145,10 +138,10 @@ const posts = rawPosts.map(post => ({
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 4px;
   background: color-mix(in srgb, var(--tag-color) 15%, transparent);
   color: var(--tag-color);
-  border: 1px solid color-mix(in srgb, var(--tag-color) 40%, transparent);
+  border: 1.5px solid var(--ink);
 }
 
 .post-date {
@@ -264,11 +257,11 @@ const posts = rawPosts.map(post => ({
   }
 
   .posts-list {
-    gap: 40px;
+    gap: 24px;
   }
 
   .post-card {
-    padding-left: 20px;
+    padding: 20px;
   }
 
   .post-title {

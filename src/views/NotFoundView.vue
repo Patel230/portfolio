@@ -27,7 +27,11 @@
 
 .not-found-content {
   max-width: 500px;
-  padding: 40px 20px;
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 40px 32px;
 }
 
 .not-found-code {

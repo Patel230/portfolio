@@ -253,8 +253,8 @@ const jobs = [
 .tech-chip {
   padding: 4px 10px;
   background-color: color-mix(in srgb, var(--job-color) 16%, var(--bg-card));
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
   font-size: 0.72rem;
   color: var(--text-secondary);
 }

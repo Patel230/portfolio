@@ -106,7 +106,7 @@ import { contributions } from '@/data/contributions.js'
   left: 0;
   right: 0;
   height: 2px;
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
   background: var(--item-color);
   transform: scaleX(0);
   transform-origin: left;
