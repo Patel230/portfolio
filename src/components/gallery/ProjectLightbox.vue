@@ -301,7 +301,7 @@ defineExpose({ open: openLightbox })
   height: 50px;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.2s;

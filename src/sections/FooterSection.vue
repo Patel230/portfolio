@@ -216,12 +216,19 @@ onMounted(async () => {
 }
 
 .footer-visitors {
-  margin-top: 6px;
+  margin-top: 10px;
+  width: fit-content;
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 12px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
   font-size: 13px;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .eye-icon {

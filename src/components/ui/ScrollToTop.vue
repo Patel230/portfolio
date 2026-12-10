@@ -79,10 +79,10 @@ onUnmounted(() => {
   right: 24px;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 6px;
   background-color: var(--bg-card);
   color: var(--ink);
-  border: 1.5px solid var(--ink);
+  border: var(--card-border);
   cursor: pointer;
   display: flex;
   align-items: center;

@@ -427,7 +427,7 @@ watch(isMenuOpen, open => {
   background-color: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--ink);
   z-index: 1000;
   padding: 16px 0;
   transition:
@@ -436,7 +436,7 @@ watch(isMenuOpen, open => {
 }
 
 .navbar.scrolled {
-  box-shadow: 0 4px 24px rgba(17, 24, 42, 0.08);
+  box-shadow: none;
   background-color: var(--nav-bg-scrolled);
 }
 
@@ -515,7 +515,7 @@ watch(isMenuOpen, open => {
   cursor: pointer;
   font-family: inherit;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 /* Animated underline */
@@ -580,7 +580,7 @@ watch(isMenuOpen, open => {
   background: var(--bg-card);
   color: var(--ink);
   border: 1.5px solid var(--ink);
-  border-radius: 8px;
+  border-radius: 6px;
   box-shadow: -3px 3px 0 var(--pink);
   cursor: pointer;
   flex: 0 0 auto;
@@ -687,7 +687,7 @@ watch(isMenuOpen, open => {
 .dropdown-link {
   display: block;
   padding: 9px 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   font-size: 0.85rem;
   color: var(--text-secondary);
   text-decoration: none;
@@ -710,8 +710,10 @@ watch(isMenuOpen, open => {
 /* Mobile Menu Button */
 .mobile-menu-btn {
   display: none;
-  background: none;
-  border: none;
+  background: var(--bg-card);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--shadow-hard);
   cursor: pointer;
   padding: 8px;
   z-index: 1001;
@@ -788,7 +790,7 @@ watch(isMenuOpen, open => {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: var(--bg-primary);
+    background-color: var(--bg-card);
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;

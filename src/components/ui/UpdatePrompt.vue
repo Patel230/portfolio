@@ -119,8 +119,8 @@ const dismissPrompt = () => {
   justify-content: center;
   background: var(--bg-tertiary);
   color: var(--text-secondary);
-  border: none;
-  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
   font-size: 1.2rem;
   cursor: pointer;
   transition: all 0.2s ease;

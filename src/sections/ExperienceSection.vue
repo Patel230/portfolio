@@ -144,7 +144,9 @@ const jobs = [
   top: 20px;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  transform: rotate(45deg);
   background: var(--job-color);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--job-color) 25%, transparent);
 }
