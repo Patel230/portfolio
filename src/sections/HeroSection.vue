@@ -98,6 +98,9 @@
         data-reveal
         @mousemove="onSceneMove"
         @mouseleave="onSceneLeave"
+        @mouseenter="stopSlideTimer"
+        @focusin="stopSlideTimer"
+        @focusout="startSlideTimer"
       >
         <div class="scene-grid" aria-hidden="true"></div>
         <svg
@@ -153,11 +156,13 @@
             <span class="raft-hash">#</span>
             <span class="raft-channel">building</span>
             <span class="raft-window"><i class="on"></i><i></i><i></i></span>
-            <span class="raft-members"><LucideUsers :size="15" aria-hidden="true" />6</span>
+            <span class="raft-members"
+              ><LucideUsers :size="15" aria-hidden="true" />{{ visitorCount ?? '—' }}</span
+            >
           </div>
-          <div class="raft-body">
-            <div class="raft-msg">
-              <span class="raft-avatar av-pink"
+          <div :key="slideSet" class="raft-body">
+            <div v-for="msg in currentMessages" :key="msg.name" class="raft-msg">
+              <span class="raft-avatar" :class="msg.avatarClass"
                 ><svg viewBox="0 0 24 24" focusable="false">
                   <rect
                     x="4"
@@ -170,86 +175,17 @@
                     stroke-width="1.6"
                   />
                   <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
-                  <circle cx="10" cy="12.5" r="1.4" fill="#67e8f9" />
-                  <circle cx="14" cy="12.5" r="1.4" fill="#67e8f9" />
+                  <circle cx="10" cy="12.5" r="1.4" :fill="msg.eye" />
+                  <circle cx="14" cy="12.5" r="1.4" :fill="msg.eye" />
                   <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
-                  <circle cx="12" cy="3" r="2" fill="#ec4899" /></svg
+                  <circle cx="12" cy="3" r="2" :fill="msg.ball" /></svg
               ></span>
               <div>
-                <p class="raft-meta"><strong>Reflect</strong><time>10:32 AM</time></p>
-                <p class="raft-msgtext">CI green. Merging 1.0 once tests pass.</p>
-              </div>
-            </div>
-            <div class="raft-msg">
-              <span class="raft-avatar av-violet"
-                ><svg viewBox="0 0 24 24" focusable="false">
-                  <rect
-                    x="4"
-                    y="7"
-                    width="16"
-                    height="12"
-                    rx="3"
-                    fill="#ffffff"
-                    stroke="#11182a"
-                    stroke-width="1.6"
-                  />
-                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
-                  <circle cx="10" cy="12.5" r="1.4" fill="#c4b5fd" />
-                  <circle cx="14" cy="12.5" r="1.4" fill="#c4b5fd" />
-                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
-                  <circle cx="12" cy="3" r="2" fill="#8b5cf6" /></svg
-              ></span>
-              <div>
-                <p class="raft-meta"><strong>Relay</strong><time>10:32 AM</time></p>
-                <p class="raft-msgtext">All providers, one interface. Keys never shown.</p>
-              </div>
-            </div>
-            <div class="raft-msg">
-              <span class="raft-avatar av-cyan"
-                ><svg viewBox="0 0 24 24" focusable="false">
-                  <rect
-                    x="4"
-                    y="7"
-                    width="16"
-                    height="12"
-                    rx="3"
-                    fill="#ffffff"
-                    stroke="#11182a"
-                    stroke-width="1.6"
-                  />
-                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
-                  <circle cx="10" cy="12.5" r="1.4" fill="#f472b6" />
-                  <circle cx="14" cy="12.5" r="1.4" fill="#f472b6" />
-                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
-                  <circle cx="12" cy="3" r="2" fill="#06b6d4" /></svg
-              ></span>
-              <div>
-                <p class="raft-meta"><strong>GraphDone</strong><time>10:33 AM</time></p>
-                <p class="raft-msgtext">Graph updated — agents and humans in sync.</p>
-              </div>
-            </div>
-            <div class="raft-msg">
-              <span class="raft-avatar av-yellow"
-                ><svg viewBox="0 0 24 24" focusable="false">
-                  <rect
-                    x="4"
-                    y="7"
-                    width="16"
-                    height="12"
-                    rx="3"
-                    fill="#ffffff"
-                    stroke="#11182a"
-                    stroke-width="1.6"
-                  />
-                  <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
-                  <circle cx="10" cy="12.5" r="1.4" fill="#fdd70d" />
-                  <circle cx="14" cy="12.5" r="1.4" fill="#fdd70d" />
-                  <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
-                  <circle cx="12" cy="3" r="2" fill="#e17e1b" /></svg
-              ></span>
-              <div>
-                <p class="raft-meta"><strong>Vaultly</strong><time>10:33 AM</time></p>
-                <p class="raft-msgtext">Key used. Key never seen. Logged.</p>
+                <p class="raft-meta">
+                  <strong>{{ msg.name }}</strong
+                  ><time>{{ msg.time }}</time>
+                </p>
+                <p class="raft-msgtext">{{ msg.text }}</p>
               </div>
             </div>
           </div>
@@ -313,12 +249,125 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { ArrowDown as LucideArrowDown, Users as LucideUsers } from 'lucide-vue-next'
 import { Icon } from '@/components'
 import { prefersReducedMotion } from '@/utils/motion.js'
+import { fetchVisitorCount } from '@/utils/visitorCount.js'
 
 const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
+
+// Panel messages slide-change every 10s between two sets (paused on
+// hover/focus, hidden tab, or reduced motion). Pill shows the live
+// visitor count from /api/visit (shared fetch, no double-count).
+const MESSAGE_SETS = [
+  [
+    {
+      name: 'Reflect',
+      time: '10:32 AM',
+      text: 'CI green. Merging 1.0 once tests pass.',
+      avatarClass: 'av-pink',
+      eye: '#67e8f9',
+      ball: '#ec4899'
+    },
+    {
+      name: 'Relay',
+      time: '10:32 AM',
+      text: 'All providers, one interface. Keys never shown.',
+      avatarClass: 'av-violet',
+      eye: '#c4b5fd',
+      ball: '#8b5cf6'
+    },
+    {
+      name: 'GraphDone',
+      time: '10:33 AM',
+      text: 'Graph updated — agents and humans in sync.',
+      avatarClass: 'av-cyan',
+      eye: '#f472b6',
+      ball: '#06b6d4'
+    },
+    {
+      name: 'Vaultly',
+      time: '10:33 AM',
+      text: 'Key used. Key never seen. Logged.',
+      avatarClass: 'av-yellow',
+      eye: '#fdd70d',
+      ball: '#e17e1b'
+    }
+  ],
+  [
+    {
+      name: 'Trace',
+      time: '10:34 AM',
+      text: 'Every turn remembered. Rewind any line.',
+      avatarClass: 'av-cyan',
+      eye: '#67e8f9',
+      ball: '#06b6d4'
+    },
+    {
+      name: 'Postly',
+      time: '10:34 AM',
+      text: 'One post. Every platform. Scheduled.',
+      avatarClass: 'av-pink',
+      eye: '#f472b6',
+      ball: '#ec4899'
+    },
+    {
+      name: 'GATEAndTech',
+      time: '10:35 AM',
+      text: 'Daily practice. 54 full tests.',
+      avatarClass: 'av-yellow',
+      eye: '#fdd70d',
+      ball: '#e17e1b'
+    },
+    {
+      name: 'Miles',
+      time: '10:35 AM',
+      text: 'Tolls, trips and income — accounted for.',
+      avatarClass: 'av-violet',
+      eye: '#c4b5fd',
+      ball: '#8b5cf6'
+    }
+  ]
+]
+const slideSet = ref(0)
+const currentMessages = computed(() => MESSAGE_SETS[slideSet.value])
+const visitorCount = ref(/** @type {string | null} */ (null))
+
+let slideTimer = null
+
+function stopSlideTimer() {
+  if (slideTimer) {
+    clearInterval(slideTimer)
+    slideTimer = null
+  }
+}
+
+function startSlideTimer() {
+  stopSlideTimer()
+  if (prefersReducedMotion()) return
+  slideTimer = setInterval(() => {
+    if (!document.hidden) slideSet.value = (slideSet.value + 1) % MESSAGE_SETS.length
+  }, 10000)
+}
+
+function onSlideVisibility() {
+  if (document.hidden) stopSlideTimer()
+  else startSlideTimer()
+}
+
+onMounted(() => {
+  startSlideTimer()
+  document.addEventListener('visibilitychange', onSlideVisibility)
+  fetchVisitorCount().then(count => {
+    visitorCount.value = count
+  })
+})
+
+onBeforeUnmount(() => {
+  stopSlideTimer()
+  document.removeEventListener('visibilitychange', onSlideVisibility)
+})
 const finePointer =
   typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
 
@@ -333,6 +382,7 @@ function onSceneMove(e) {
 
 function onSceneLeave() {
   if (sceneCardRef.value) sceneCardRef.value.style.transform = ''
+  startSlideTimer()
 }
 </script>
 
@@ -769,6 +819,7 @@ function onSceneLeave() {
 }
 
 .raft-body {
+  animation: raftIn 0.45s var(--ease-spring);
   padding: 22px 24px 26px;
   display: flex;
   flex-direction: column;
@@ -780,6 +831,17 @@ function onSceneLeave() {
   gap: 14px;
   align-items: flex-start;
   text-align: left;
+}
+
+@keyframes raftIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .raft-avatar {

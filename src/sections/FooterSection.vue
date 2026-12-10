@@ -127,21 +127,13 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { APP_VERSION, BUILD_DATE } from '@/version.js'
+import { fetchVisitorCount } from '@/utils/visitorCount.js'
 
 const currentYear = new Date().getFullYear()
 const visitorCount = ref(/** @type {string | null} */ (null))
 
 onMounted(async () => {
-  try {
-    const res = await fetch('/api/visit')
-    if (!res.ok) return
-    const text = (await res.text()).trim()
-    if (/^\d+$/.test(text)) {
-      visitorCount.value = Number(text).toLocaleString()
-    }
-  } catch {
-    visitorCount.value = null
-  }
+  visitorCount.value = await fetchVisitorCount()
 })
 </script>
 
