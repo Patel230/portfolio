@@ -7,14 +7,15 @@ const STATIC_ASSETS = [
   '/lakshman.jpg'
 ]
 
-// Install event - cache static assets. Do NOT skipWaiting here: the new worker
-// must stay in "waiting" so UpdatePrompt can offer the update to the user.
+// Install event - cache static assets. skipWaiting so a new deploy takes
+// over on the next navigation instead of lingering in "waiting" behind an
+// UpdatePrompt click (clients auto-reload once via controllerchange).
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(STATIC_ASSETS)
-      })
+    Promise.all([
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)),
+      self.skipWaiting()
+    ])
   )
 })
 
