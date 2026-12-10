@@ -21,7 +21,7 @@
         </h1>
         <p class="hero-description">
           I build production-ready full-stack applications with AI — Python, TypeScript, Go, AWS and
-          Cloudflare — and show you exactly how they run.<br class="hero-br-x" />
+          Cloudflare.<br class="hero-br-x" />
           Founder of
           <a
             class="inline-link"
