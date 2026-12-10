@@ -352,6 +352,19 @@ img {
   background: var(--accent);
 }
 
+/* 3D tilt cards (v-tilt directive): glare highlight follows the pointer. */
+.tilt-card {
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  background-image: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(4, 93, 243, 0.1),
+    transparent 45%
+  );
+}
+
 /* Selection styles */
 ::selection {
   background-color: var(--pink);

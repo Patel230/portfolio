@@ -43,6 +43,7 @@
           <article
             v-for="poc in filteredPocs"
             :key="poc.name"
+            v-tilt="7"
             class="poc-card"
             role="listitem"
             :style="{ '--poc-color': poc.color }"

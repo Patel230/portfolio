@@ -14,6 +14,7 @@
         <div
           v-for="(item, index) in stackItems"
           :key="item.name"
+          v-tilt="7"
           class="stack-card fade-in-up"
           :class="`stagger-${Math.min(index + 1, 6)}`"
           data-reveal

@@ -20,6 +20,7 @@
           <button
             v-for="project in galleryProjects"
             :key="project.id"
+            v-tilt="6"
             class="gallery-item"
             role="listitem"
             :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"

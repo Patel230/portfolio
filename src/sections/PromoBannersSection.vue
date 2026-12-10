@@ -9,6 +9,7 @@
     </div>
     <div class="container promo-grid">
       <a
+        v-tilt="5"
         class="promo-card promo-card--blue fade-in-up"
         data-reveal
         href="https://riverraftlabs.com/"
@@ -32,7 +33,7 @@
         </span>
       </a>
 
-      <div class="promo-card promo-card--yellow fade-in-up" data-reveal>
+      <div v-tilt="5" class="promo-card promo-card--yellow fade-in-up" data-reveal>
         <span class="promo-starburst" aria-hidden="true">
           <svg viewBox="0 0 100 100" focusable="false">
             <polygon

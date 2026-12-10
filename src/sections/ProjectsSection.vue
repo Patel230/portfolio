@@ -29,6 +29,7 @@
         >
           <component
             :is="project.link ? 'a' : 'article'"
+            v-tilt="4"
             class="project-row"
             :href="project.link || undefined"
             :target="project.link ? '_blank' : undefined"

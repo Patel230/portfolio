@@ -14,7 +14,7 @@
           data-reveal
         >
           <div class="timeline-marker" aria-hidden="true" :style="{ '--job-color': job.color }" />
-          <div class="timeline-card">
+          <div v-tilt="5" class="timeline-card">
             <div class="job-head">
               <h3 class="job-role">
                 {{ job.role }} <span class="job-at">@</span>

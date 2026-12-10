@@ -24,6 +24,7 @@
         <button
           v-for="project in featuredProjects"
           :key="project.id"
+          v-tilt="6"
           class="gallery-item fade-in-up"
           role="listitem"
           data-reveal

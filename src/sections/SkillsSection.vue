@@ -13,6 +13,7 @@
         <article
           v-for="(category, index) in skillCategories"
           :key="category.name"
+          v-tilt="7"
           class="skill-category fade-in-up"
           :class="[`category-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"

@@ -13,6 +13,7 @@
         <article
           v-for="(item, index) in contributions"
           :key="item.title"
+          v-tilt="7"
           class="opensource-card fade-in-up"
           :class="[`opensource-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"

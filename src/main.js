@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import { registerServiceWorker } from './utils/registerSW.js'
+import { vTilt } from './utils/tilt.js'
 import './style.css'
 
 // Register Service Worker for PWA support (production only)
@@ -49,6 +50,7 @@ window.addEventListener('unhandledrejection', handleError)
 const app = createApp(App)
 
 app.use(router)
+app.directive('tilt', vTilt)
 
 // Mount the app
 app.mount('#app')

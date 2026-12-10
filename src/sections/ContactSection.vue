@@ -9,6 +9,7 @@
         <a
           v-for="(item, index) in contactItems"
           :key="item.label"
+          v-tilt="7"
           :href="item.href"
           :target="item.external ? '_blank' : undefined"
           :rel="item.external ? 'noopener noreferrer' : undefined"

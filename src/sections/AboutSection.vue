@@ -62,16 +62,16 @@
           </p>
         </div>
         <aside class="about-info" aria-label="Personal Information">
-          <div class="info-item fade-in-up stagger-1" data-reveal>
+          <div v-tilt="7" class="info-item fade-in-up stagger-1" data-reveal>
             <span class="info-label">Education</span>
             <span class="info-value">M.Tech Information Security</span>
             <span class="info-sub">ABV-IIITM Gwalior</span>
           </div>
-          <div class="info-item fade-in-up stagger-2" data-reveal>
+          <div v-tilt="7" class="info-item fade-in-up stagger-2" data-reveal>
             <span class="info-label">Location</span>
             <span class="info-value">Bengaluru, India</span>
           </div>
-          <div class="info-item fade-in-up stagger-3" data-reveal>
+          <div v-tilt="7" class="info-item fade-in-up stagger-3" data-reveal>
             <span class="info-label">Status</span>
             <span class="info-value">
               <span class="status-indicator" aria-hidden="true" />

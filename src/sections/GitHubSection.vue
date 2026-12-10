@@ -8,7 +8,7 @@
 
       <div class="github-grid">
         <!-- Stats Card -->
-        <div class="gh-card stats-card fade-in-up stagger-1" data-reveal>
+        <div v-tilt="5" class="gh-card stats-card fade-in-up stagger-1" data-reveal>
           <div class="card-header">
             <span class="card-icon" style="background: rgba(4, 93, 243, 0.12); color: #045df3">
               <LucideBarChart2 :size="18" aria-hidden="true" />
@@ -46,7 +46,7 @@
         </div>
 
         <!-- Streak Card -->
-        <div class="gh-card streak-card fade-in-up stagger-2" data-reveal>
+        <div v-tilt="5" class="gh-card streak-card fade-in-up stagger-2" data-reveal>
           <div class="card-header">
             <span class="card-icon" style="background: rgba(249, 115, 22, 0.12); color: #f97316">
               <LucideFlame :size="18" aria-hidden="true" />
@@ -75,7 +75,7 @@
         </div>
 
         <!-- Organizations Card -->
-        <div class="gh-card orgs-card fade-in-up stagger-4" data-reveal>
+        <div v-tilt="5" class="gh-card orgs-card fade-in-up stagger-4" data-reveal>
           <div class="card-header">
             <span class="card-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6">
               <LucideBuilding2 :size="18" aria-hidden="true" />
@@ -118,7 +118,7 @@
         </div>
 
         <!-- Quick Links Card -->
-        <div class="gh-card links-card fade-in-up stagger-5" data-reveal>
+        <div v-tilt="5" class="gh-card links-card fade-in-up stagger-5" data-reveal>
           <div class="card-header">
             <span class="card-icon" style="background: rgba(34, 197, 94, 0.12); color: #22c55e">
               <LucideLink :size="18" aria-hidden="true" />
@@ -145,7 +145,7 @@
         </div>
 
         <!-- Top Languages Card -->
-        <div class="gh-card langs-card fade-in-up stagger-3" data-reveal>
+        <div v-tilt="5" class="gh-card langs-card fade-in-up stagger-3" data-reveal>
           <div class="card-header">
             <span class="card-icon" style="background: rgba(139, 92, 246, 0.12); color: #8b5cf6">
               <LucideCode2 :size="18" aria-hidden="true" />
