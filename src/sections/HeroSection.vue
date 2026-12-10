@@ -319,7 +319,6 @@
               class="monitor-shot"
               :class="{ 'is-active': i === monitorIndex }"
             />
-            <polygon points="268,248 268,280 296,264" fill="#ec4899" />
             <rect x="198" y="296" width="170" height="6" fill="#67e8f9" />
             <rect x="276" y="304" width="12" height="10" fill="#11182a" />
             <rect x="254" y="314" width="60" height="6" fill="#11182a" />
@@ -534,13 +533,24 @@ import { prefersReducedMotion } from '@/utils/motion.js'
 
 const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
 
-// Live screenshots rotating inside the building monitor (every 10s,
+// Live screenshots rotating inside the building monitor (every 20s, one per project,
 // paused on hover/focus/hidden tab or reduced motion).
 const monitorShots = [
   '/images/gallery/graycodeai/01-900.webp',
-  '/images/gallery/gateandtech/01-900.webp',
   '/images/gallery/graphdone/01-900.webp',
-  '/images/gallery/tracker/01-900.webp'
+  '/images/gallery/horizon/01-900.webp',
+  '/images/gallery/taskdone/01-900.webp',
+  '/images/gallery/awesomeskills/01-900.webp',
+  '/images/gallery/growth/01-900.webp',
+  '/images/gallery/mindshift/01-900.webp',
+  '/images/fresh/trace-900.webp',
+  '/images/fresh/vaultly-900.webp',
+  '/images/gallery/postly/01-900.webp',
+  '/images/gallery/gate2027/01-900.webp',
+  '/images/gallery/gateandtech/01-900.webp',
+  '/images/gallery/tracker/01-900.webp',
+  '/images/fresh/miles-900.webp',
+  '/images/fresh/duno-900.webp'
 ]
 const monitorIndex = ref(0)
 let monitorTimer = null
@@ -557,7 +567,7 @@ function startMonitorTimer() {
   if (prefersReducedMotion()) return
   monitorTimer = setInterval(() => {
     if (!document.hidden) monitorIndex.value = (monitorIndex.value + 1) % monitorShots.length
-  }, 10000)
+  }, 20000)
 }
 
 function onMonitorVisibility() {
