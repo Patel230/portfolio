@@ -13,7 +13,7 @@
         <article
           v-for="(category, index) in skillCategories"
           :key="category.name"
-          v-tilt="7"
+          v-tilt="9"
           class="skill-category fade-in-up"
           :class="[`category-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"
@@ -76,7 +76,8 @@ import { Icon } from '@/components'
   border-radius: 12px;
   transition: all 0.25s var(--ease-spring);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  transform-style: preserve-3d;
 }
 
 .skill-category::after {
@@ -95,7 +96,7 @@ import { Icon } from '@/components'
 .skill-category:hover {
   border-color: color-mix(in srgb, var(--category-color) 40%, transparent);
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 6px 6px 0 var(--shadow-hard);
 }
 
 .skill-category:hover::after {
@@ -130,6 +131,11 @@ import { Icon } from '@/components'
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  transform: translateZ(13px);
+}
+
+.skill-category .category-title {
+  transform: translateZ(24px);
 }
 
 .skill-tag {

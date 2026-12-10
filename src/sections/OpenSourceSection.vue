@@ -13,7 +13,7 @@
         <article
           v-for="(item, index) in contributions"
           :key="item.title"
-          v-tilt="7"
+          v-tilt="9"
           class="opensource-card fade-in-up"
           :class="[`opensource-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"
@@ -94,7 +94,8 @@ import { contributions } from '@/data/contributions.js'
   gap: 16px;
   will-change: transform;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  transform-style: preserve-3d;
 }
 
 .opensource-card::after {
@@ -113,7 +114,7 @@ import { contributions } from '@/data/contributions.js'
 .opensource-card:hover {
   border-color: color-mix(in srgb, var(--item-color) 40%, transparent);
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 6px 6px 0 var(--shadow-hard);
 }
 
 .opensource-card:hover::after {
@@ -144,6 +145,11 @@ import { contributions } from '@/data/contributions.js'
 .opensource-content {
   flex: 1;
   min-width: 0;
+  transform: translateZ(16px);
+}
+
+.opensource-card .opensource-icon {
+  transform: translateZ(26px);
 }
 
 .opensource-title {

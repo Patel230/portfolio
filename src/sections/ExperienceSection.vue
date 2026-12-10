@@ -14,7 +14,7 @@
           data-reveal
         >
           <div class="timeline-marker" aria-hidden="true" :style="{ '--job-color': job.color }" />
-          <div v-tilt="5" class="timeline-card">
+          <div v-tilt="8" class="timeline-card">
             <div class="job-head">
               <h3 class="job-role">
                 {{ job.role }} <span class="job-at">@</span>
@@ -155,12 +155,26 @@ const jobs = [
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: all 0.25s var(--ease-spring);
+  /* Layered depth for the v-tilt hover (children pop toward viewer) */
+  transform-style: preserve-3d;
+}
+
+.timeline-card .job-head {
+  transform: translateZ(26px);
+}
+
+.timeline-card .job-points {
+  transform: translateZ(14px);
+}
+
+.timeline-card .job-tech {
+  transform: translateZ(18px);
 }
 
 .timeline-card:hover {
   border-color: color-mix(in srgb, var(--job-color) 50%, transparent);
   transform: translateY(-3px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  box-shadow: 7px 7px 0 var(--shadow-hard);
 }
 
 .job-head {
