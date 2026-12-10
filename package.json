@@ -34,7 +34,7 @@
   "devDependencies": {
     "@types/three": "^0.187.0",
     "@vitejs/plugin-vue": "^6.0.7",
-    "@vitest/coverage-v8": "^4.1.8",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.11",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^10.1.8",
