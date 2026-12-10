@@ -5,9 +5,9 @@
     aria-labelledby="portfolio-stack-heading"
   >
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>Built With</span>
+      <span class="section-label fade-in-up text-pink" data-reveal>Built With</span>
       <h2 id="portfolio-stack-heading" class="section-title fade-in-up" data-reveal>
-        How this site is <span class="text-blue">built.</span>
+        How this site is <span class="text-pink">built.</span>
       </h2>
 
       <div class="stack-grid">
@@ -69,10 +69,10 @@ import { stackItems } from '@/data/portfolioStack.js'
 
 .stack-card {
   padding: 28px;
-  background-color: color-mix(in srgb, var(--accent) 6%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: color-mix(in srgb, var(--accent) 10%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all var(--transition-base);
   text-align: center;
   position: relative;

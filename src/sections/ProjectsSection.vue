@@ -142,11 +142,12 @@ onUnmounted(() => {
 })
 
 const PILLS = [
-  { bg: '#ffbedc', fg: '#11182a' },
+  { bg: '#f9a8d4', fg: '#11182a' },
+  { bg: '#c4b5fd', fg: '#11182a' },
+  { bg: '#67e8f9', fg: '#11182a' },
   { bg: '#fdd70d', fg: '#11182a' },
-  { bg: '#86efac', fg: '#11182a' },
   { bg: '#b45309', fg: '#ffffff' },
-  { bg: '#bfdbfe', fg: '#11182a' }
+  { bg: '#93c5fd', fg: '#11182a' }
 ]
 const pillBg = index => PILLS[index % PILLS.length].bg
 const pillFg = index => PILLS[index % PILLS.length].fg

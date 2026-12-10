@@ -96,7 +96,36 @@
           :class="{ active: activeSection === 'contact' }"
           :aria-current="activeSection === 'contact' ? 'true' : undefined"
           @click.prevent="handleNavClick('contact')"
-          >Contact</a
+          ><svg
+            class="contact-scribble"
+            viewBox="0 0 120 36"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <ellipse
+              cx="60"
+              cy="18"
+              rx="56"
+              ry="14.5"
+              fill="none"
+              stroke="#ffbedc"
+              stroke-width="2.5"
+              transform="rotate(-2 60 18)"
+            />
+            <ellipse
+              cx="60"
+              cy="18"
+              rx="53"
+              ry="12"
+              fill="none"
+              stroke="#045df3"
+              stroke-opacity="0.35"
+              stroke-width="1.5"
+              transform="rotate(1.5 60 18)"
+            />
+          </svg>
+          Contact</a
         >
         <button
           type="button"
@@ -317,6 +346,9 @@ const handleNavClick = async section => {
 
 // Close menus/dropdowns when clicking outside
 const handleClickOutside = event => {
+  // The hamburger lives outside the menu panel — without this guard its
+  // own click bubbles here and closes the menu it just opened.
+  if (menuButtonRef.value?.contains(event.target)) return
   if (menuRef.value && !menuRef.value.contains(event.target)) {
     closeMenu()
     closeAllGroups()
@@ -517,6 +549,25 @@ watch(isMenuOpen, open => {
 /* Push Contact to the right as an action group */
 .contact-nav-link {
   margin-left: auto;
+  position: relative;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 8px 18px;
+}
+
+.contact-scribble {
+  position: absolute;
+  left: -6px;
+  top: -7px;
+  width: calc(100% + 12px);
+  height: calc(100% + 14px);
+  pointer-events: none;
+  overflow: visible;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.contact-nav-link:hover .contact-scribble {
+  transform: rotate(-3deg) scale(1.05);
 }
 
 .theme-toggle {
@@ -774,6 +825,10 @@ watch(isMenuOpen, open => {
   }
 
   .nav-links .theme-toggle {
+    display: none;
+  }
+
+  .contact-scribble {
     display: none;
   }
 

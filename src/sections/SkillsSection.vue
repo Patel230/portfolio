@@ -1,9 +1,9 @@
 <template>
   <section id="skills" class="section skills" aria-labelledby="skills-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>Skills</span>
+      <span class="section-label fade-in-up text-pink" data-reveal>Skills</span>
       <h2 id="skills-heading" class="section-title fade-in-up" data-reveal>
-        Tools I <span class="text-blue">reach for.</span>
+        Tools I <span class="text-pink">reach for.</span>
       </h2>
       <div
         class="skills-grid"
@@ -71,10 +71,10 @@ import { Icon } from '@/components'
 
 .skill-category {
   padding: 24px;
-  background-color: color-mix(in srgb, var(--category-color) 7%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: color-mix(in srgb, var(--category-color) 12%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: visible;
@@ -150,7 +150,7 @@ import { Icon } from '@/components'
 
 .skill-tag {
   padding: 6px 14px;
-  background-color: var(--bg-card);
+  background-color: color-mix(in srgb, var(--category-color) 18%, var(--bg-card));
   border-radius: 6px;
   font-size: 0.8rem;
   color: var(--text-secondary);

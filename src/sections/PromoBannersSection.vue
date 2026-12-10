@@ -127,7 +127,9 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
 .promo-card {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   padding: 36px;
   min-height: 320px;
   display: flex;
@@ -212,7 +214,6 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
 
 .promo-card--yellow {
   background: var(--yellow);
-  border: 2px solid #11182a;
   color: #11182a;
 }
 

@@ -1,9 +1,9 @@
 <template>
   <section id="github" class="section github" aria-labelledby="github-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>GitHub</span>
+      <span class="section-label fade-in-up text-cyan" data-reveal>GitHub</span>
       <h2 id="github-heading" class="section-title fade-in-up" data-reveal>
-        Stats &amp; <span class="text-blue">activity.</span>
+        Stats &amp; <span class="text-cyan">activity.</span>
       </h2>
 
       <div class="github-grid">
@@ -253,10 +253,10 @@ const linkIcons = {
 /* ── Shared card base ── */
 .gh-card {
   background-color: var(--bg-card);
-  border: 2px solid var(--ink);
-  border-radius: 20px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   padding: 24px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  box-shadow: var(--card-shadow);
   transition:
     border-color 0.25s ease,
     transform 0.25s var(--ease-spring),

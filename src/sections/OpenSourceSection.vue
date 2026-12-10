@@ -1,9 +1,9 @@
 <template>
   <section id="opensource" class="section opensource" aria-labelledby="opensource-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>Open Source</span>
+      <span class="section-label fade-in-up text-violet" data-reveal>Open Source</span>
       <h2 id="opensource-heading" class="section-title fade-in-up" data-reveal>
-        Open source <span class="text-blue">contributions.</span>
+        Open source <span class="text-violet">contributions.</span>
       </h2>
       <div
         class="opensource-grid"
@@ -85,10 +85,10 @@ import { contributions } from '@/data/contributions.js'
 
 .opensource-card {
   padding: 24px;
-  background-color: color-mix(in srgb, var(--item-color) 8%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: color-mix(in srgb, var(--item-color) 13%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   display: flex;
   align-items: flex-start;
@@ -183,7 +183,7 @@ import { contributions } from '@/data/contributions.js'
 
 .tag {
   padding: 4px 10px;
-  background-color: var(--bg-tertiary);
+  background-color: color-mix(in srgb, var(--item-color) 14%, var(--bg-card));
   border-radius: 6px;
   font-size: 0.75rem;
   color: var(--text-secondary);

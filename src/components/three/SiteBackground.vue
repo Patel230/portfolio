@@ -15,7 +15,18 @@ import { prefersReducedMotion } from '@/utils/motion.js'
 // and renders a single static frame under reduced motion.
 const canvasRef = ref(/** @type {HTMLCanvasElement | null} */ (null))
 
-const PALETTE = ['#045df3', '#ffbedc', '#fdd70d', '#e17e1b', '#2f7bff', '#fef8e5']
+const PALETTE = [
+  '#045df3',
+  '#2f7bff',
+  '#ec4899',
+  '#8b5cf6',
+  '#06b6d4',
+  '#ffbedc',
+  '#fdd70d',
+  '#e17e1b',
+  '#22c55e',
+  '#fef8e5'
+]
 
 // Deterministic pseudo-random so the field is stable between renders.
 function mulberry32(seed) {

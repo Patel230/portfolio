@@ -1,9 +1,9 @@
 <template>
   <section id="contact" class="section contact" aria-labelledby="contact-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>Contact</span>
+      <span class="section-label fade-in-up text-violet" data-reveal>Contact</span>
       <h2 id="contact-heading" class="section-title fade-in-up" data-reveal>
-        Let's <span class="text-blue">talk.</span>
+        Let's <span class="text-violet">talk.</span>
       </h2>
       <div class="contact-grid" role="list" :aria-label="`${contactItems.length} contact methods`">
         <a
@@ -66,10 +66,10 @@ import { contactItems } from '@/data/contact.js'
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  background-color: color-mix(in srgb, var(--item-color, var(--accent)) 8%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: color-mix(in srgb, var(--item-color, var(--accent)) 14%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   will-change: transform;
   position: relative;

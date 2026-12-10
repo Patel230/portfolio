@@ -224,10 +224,10 @@ const filteredPocs = computed(() => {
 
 .poc-card {
   padding: 24px;
-  background-color: color-mix(in srgb, var(--poc-color) 7%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: color-mix(in srgb, var(--poc-color) 12%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   display: flex;
   flex-direction: column;
@@ -341,7 +341,7 @@ const filteredPocs = computed(() => {
 
 .poc-tags .tag {
   padding: 4px 12px;
-  background-color: var(--bg-card);
+  background-color: color-mix(in srgb, var(--poc-color) 14%, var(--bg-card));
   border: 1px solid var(--border);
   border-radius: 20px;
   font-size: 0.75rem;

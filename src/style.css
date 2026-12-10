@@ -43,6 +43,10 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-hard: #11182a;
+  /* Uniform card system (all card types share these) */
+  --card-border: 2px solid var(--ink);
+  --card-radius: 20px;
+  --card-shadow: 5px 5px 0 var(--shadow-hard);
   --glow-opacity: 0.16;
   --nav-bg: rgba(255, 255, 255, 0.92);
   --nav-bg-scrolled: rgba(255, 255, 255, 0.97);
@@ -228,6 +232,30 @@ img {
 
 .text-blue {
   color: var(--accent);
+}
+
+.text-pink {
+  color: #be185d;
+}
+
+.text-violet {
+  color: #7c3aed;
+}
+
+.text-cyan {
+  color: #0e7490;
+}
+
+:root[data-theme='dark'] .text-pink {
+  color: #f472b6;
+}
+
+:root[data-theme='dark'] .text-violet {
+  color: #a78bfa;
+}
+
+:root[data-theme='dark'] .text-cyan {
+  color: #22d3ee;
 }
 
 .title-icon {

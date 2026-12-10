@@ -1,9 +1,9 @@
 <template>
   <section id="about" class="section about" aria-labelledby="about-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>About</span>
+      <span class="section-label fade-in-up text-violet" data-reveal>About</span>
       <h2 id="about-heading" class="section-title fade-in-up" data-reveal>
-        A little <span class="text-blue">about me.</span>
+        A little <span class="text-violet">about me.</span>
       </h2>
       <div class="about-content">
         <div class="about-text">
@@ -142,13 +142,25 @@
   flex-direction: column;
   gap: 4px;
   padding: 16px;
-  background-color: color-mix(in srgb, var(--accent) 6%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: hidden;
+}
+
+.info-item:nth-child(1) {
+  background-color: color-mix(in srgb, #7c3aed 10%, var(--bg-card));
+}
+
+.info-item:nth-child(2) {
+  background-color: color-mix(in srgb, #0891b2 10%, var(--bg-card));
+}
+
+.info-item:nth-child(3) {
+  background-color: color-mix(in srgb, #db2777 10%, var(--bg-card));
 }
 
 .info-item::after {

@@ -3,6 +3,7 @@
     <section class="blog-hero">
       <div class="container">
         <router-link to="/" class="back-link"> ← Back </router-link>
+        <p class="blog-pill">Story</p>
         <h1 class="blog-title">Journey</h1>
         <p class="blog-subtitle">
           A poor boy from a farming village. A folk singing dream. And a very long road to
@@ -67,6 +68,28 @@ const posts = rawPosts.map(post => ({
   transform: translateX(-4px);
 }
 
+.blog-pill {
+  display: inline-block;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.blog-title {
+  text-align: center;
+}
+
+.blog-subtitle {
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+}
+
 .blog-title {
   font-family: var(--font-display);
   font-size: 2rem;
@@ -85,7 +108,7 @@ const posts = rawPosts.map(post => ({
 }
 
 .posts-list {
-  max-width: 780px;
+  max-width: 720px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -136,7 +159,7 @@ const posts = rawPosts.map(post => ({
 
 .post-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 40px;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 20px;
@@ -144,9 +167,9 @@ const posts = rawPosts.map(post => ({
 }
 
 .post-body :deep(p) {
-  font-size: 0.95rem;
+  font-size: 19px;
   color: var(--text-secondary);
-  line-height: 1.9;
+  line-height: 30px;
   margin-bottom: 16px;
 }
 

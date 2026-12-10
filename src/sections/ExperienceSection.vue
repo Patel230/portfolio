@@ -1,9 +1,9 @@
 <template>
   <section id="experience" class="section experience" aria-labelledby="experience-heading">
     <div class="container">
-      <span class="section-label fade-in-up" data-reveal>Experience</span>
+      <span class="section-label fade-in-up text-cyan" data-reveal>Experience</span>
       <h2 id="experience-heading" class="section-title fade-in-up" data-reveal>
-        Where I've <span class="text-blue">worked.</span>
+        Where I've <span class="text-cyan">worked.</span>
       </h2>
       <div class="timeline">
         <article
@@ -151,10 +151,10 @@ const jobs = [
 
 .timeline-card {
   padding: 20px 22px;
-  background-color: color-mix(in srgb, var(--job-color) 7%, var(--bg-card));
-  border: 2px solid var(--ink);
-  border-radius: 20px;
-  box-shadow: 5px 5px 0 var(--shadow-hard);
+  background-color: color-mix(in srgb, var(--job-color) 12%, var(--bg-card));
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   transition: all 0.25s var(--ease-spring);
   /* Layered depth for the v-tilt hover (children pop toward viewer) */
   transform-style: preserve-3d;
@@ -252,7 +252,7 @@ const jobs = [
 
 .tech-chip {
   padding: 4px 10px;
-  background-color: var(--bg-card);
+  background-color: color-mix(in srgb, var(--job-color) 16%, var(--bg-card));
   border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 0.72rem;

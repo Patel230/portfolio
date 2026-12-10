@@ -20,9 +20,9 @@
           >
         </h1>
         <p class="hero-description">
-          I build production-ready full-stack applications with AI at their core — Python,
-          TypeScript and Go — and show you exactly how they run.<br class="hero-br-x" />
-          I founded
+          I build production-ready full-stack applications with AI — Python, TypeScript and Go — and
+          show you exactly how they run.<br class="hero-br-x" />
+          Founder of
           <a
             class="inline-link"
             href="https://graycodeai.com/"
@@ -32,7 +32,7 @@
               ><Icon name="bot" :size="15" /></span
             >GrayCodeAI</a
           >
-          and
+          (Reflect) and
           <a
             class="inline-link"
             href="https://gateandtech.in/"
@@ -41,7 +41,7 @@
             ><span class="inline-chip chip-yellow" aria-hidden="true"
               ><Icon name="graduation-cap" :size="15" /></span
             >GATEAndTech</a
-          >, co-created
+          >; co-created
           <a
             class="inline-link"
             href="https://graphdone.com/"
@@ -51,25 +51,7 @@
               ><Icon name="git-branch" :size="15" /></span
             >GraphDone</a
           >
-          and build
-          <a
-            class="inline-link"
-            href="https://github.com/GrayCodeAI/reflect"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span class="inline-chip chip-orange" aria-hidden="true"
-              ><Icon name="cpu" :size="15" /></span
-            >Reflect</a
-          >, a GrayCodeAI product, at
-          <a
-            class="inline-link"
-            href="https://riverraftlabs.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><span class="inline-chip chip-blue" aria-hidden="true"
-              ><Icon name="sparkles" :size="15" /></span
-            >RiverRaftLabs</a
-          >. Before that, I built backend systems for 100+ autonomous tractors at
+          at RiverRaftLabs. Previously, I built backend systems for 100+ autonomous tractors at
           <a
             class="inline-link"
             href="https://www.monarchone.ai/"
@@ -78,7 +60,8 @@
             ><span class="inline-chip chip-orange" aria-hidden="true"
               ><Icon name="tractor" :size="15" /></span
             >Monarch Tractor</a
-          >.
+          >
+          (Enlume Inc).
         </p>
         <div class="hero-links">
           <a href="#projects" class="btn btn-primary">
@@ -98,10 +81,7 @@
         class="hero-scene fade-in-up"
         data-reveal
         @mousemove="onSceneMove"
-        @mouseenter="stopHeroTimer"
         @mouseleave="onSceneLeave"
-        @focusin="stopHeroTimer"
-        @focusout="startHeroTimer"
       >
         <div class="scene-grid" aria-hidden="true"></div>
         <svg class="scene-sun" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -136,47 +116,239 @@
         </svg>
         <div class="scene-building building-l" aria-hidden="true"></div>
         <div class="scene-building building-r" aria-hidden="true"></div>
-        <a
+        <div
           ref="sceneCardRef"
-          class="scene-card"
-          :href="heroSlides[heroIndex].href"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`${heroSlides[heroIndex].label} — ${heroSlides[heroIndex].sub}`"
+          class="scene-building-wrap"
+          role="img"
+          aria-label="Illustration of a blue pixel building where small mascots build coding agents, products and tools on every floor"
         >
-          <span class="scene-card-media">
-            <img
-              v-for="(slide, i) in heroSlides"
-              :key="slide.src"
-              :src="slide.src"
-              alt=""
-              aria-hidden="true"
-              width="640"
-              height="400"
-              :fetchpriority="i === 0 ? 'high' : 'auto'"
-              decoding="async"
-              class="scene-slide"
-              :class="{ 'is-active': i === heroIndex }"
-              @error="handleImageError"
+          <svg
+            class="scene-building-svg"
+            viewBox="0 0 480 560"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="236" y="14" width="8" height="34" class="bld-accent" />
+            <circle cx="240" cy="12" r="9" class="bld-pinkdot" />
+            <rect x="24" y="44" width="432" height="26" rx="6" class="bld-main" />
+            <rect x="48" y="70" width="384" height="474" rx="6" class="bld-main" />
+
+            <rect x="68" y="90" width="344" height="104" class="bld-floor" />
+            <g class="mascot">
+              <rect x="96" y="112" width="56" height="62" rx="24" class="bld-ghost" />
+              <circle cx="114" cy="138" r="4" class="bld-eye" />
+              <circle cx="134" cy="138" r="4" class="bld-eye" />
+              <circle cx="106" cy="150" r="4.5" class="bld-cheek" />
+              <circle cx="142" cy="150" r="4.5" class="bld-cheek" />
+              <rect
+                x="148"
+                y="142"
+                width="24"
+                height="10"
+                rx="5"
+                class="bld-ghost"
+                transform="rotate(24 160 147)"
+              />
+            </g>
+            <rect x="196" y="104" width="128" height="72" rx="6" class="bld-term" />
+            <rect x="196" y="104" width="128" height="16" rx="6" class="bld-termbar" />
+            <circle cx="208" cy="112" r="3" fill="#06b6d4" />
+            <circle cx="220" cy="112" r="3" fill="#f9a8d4" />
+            <circle cx="232" cy="112" r="3" fill="#fdd70d" />
+            <rect x="208" y="130" width="70" height="6" fill="#67e8f9" />
+            <rect x="208" y="144" width="92" height="6" fill="#67e8f9" />
+            <rect x="208" y="158" width="54" height="6" fill="#f9a8d4" />
+            <rect x="266" y="156" width="8" height="11" fill="#fdd70d" class="term-cursor" />
+            <rect x="348" y="168" width="52" height="6" class="bld-shelf" />
+            <rect
+              x="352"
+              y="138"
+              width="10"
+              height="30"
+              fill="#fdd70d"
+              stroke="#11182a"
+              stroke-width="2"
             />
-          </span>
-          <span :key="heroIndex" class="scene-card-bar">
-            <Icon name="git-branch" :size="16" aria-hidden="true" />
-            {{ heroSlides[heroIndex].label }}
-            <span class="scene-card-sub">{{ heroSlides[heroIndex].sub }}</span>
-          </span>
-        </a>
-        <div class="scene-dots" role="group" aria-label="Hero screenshots">
-          <button
-            v-for="(slide, i) in heroSlides"
-            :key="slide.label"
-            type="button"
-            class="scene-dot"
-            :class="{ 'is-active': i === heroIndex }"
-            :aria-label="`Show ${slide.label} screenshot`"
-            :aria-current="i === heroIndex ? 'true' : undefined"
-            @click="goSlide(i)"
-          ></button>
+            <rect
+              x="366"
+              y="132"
+              width="10"
+              height="36"
+              fill="#f9a8d4"
+              stroke="#11182a"
+              stroke-width="2"
+            />
+            <rect
+              x="380"
+              y="142"
+              width="10"
+              height="26"
+              fill="#67e8f9"
+              stroke="#11182a"
+              stroke-width="2"
+            />
+            <rect x="306" y="96" width="4" height="16" fill="#11182a" />
+            <polygon points="292,116 320,116 314,102 298,102" fill="#11182a" />
+
+            <rect x="68" y="214" width="344" height="104" class="bld-floor" />
+            <g class="mascot" style="animation-delay: 0.6s">
+              <rect x="96" y="236" width="56" height="62" rx="24" class="bld-ghost" />
+              <circle cx="114" cy="262" r="4" class="bld-eye" />
+              <circle cx="134" cy="262" r="4" class="bld-eye" />
+              <circle cx="106" cy="274" r="4.5" class="bld-cheek" />
+              <circle cx="142" cy="274" r="4.5" class="bld-cheek" />
+              <rect
+                x="148"
+                y="266"
+                width="24"
+                height="10"
+                rx="5"
+                class="bld-ghost"
+                transform="rotate(24 160 271)"
+              />
+            </g>
+            <rect x="196" y="228" width="124" height="68" rx="6" class="bld-screen" />
+            <polygon points="248,246 248,274 272,260" fill="#ec4899" />
+            <rect x="204" y="286" width="108" height="6" fill="#67e8f9" />
+            <rect x="252" y="296" width="12" height="14" fill="#11182a" />
+            <rect x="232" y="310" width="52" height="6" fill="#11182a" />
+            <rect
+              x="168"
+              y="286"
+              width="34"
+              height="22"
+              rx="4"
+              fill="#ffffff"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <circle cx="185" cy="297" r="6" fill="#fdd70d" stroke="#11182a" stroke-width="2" />
+            <ellipse cx="371" cy="262" rx="10" ry="18" fill="#22c55e" />
+            <ellipse
+              cx="352"
+              cy="270"
+              rx="8"
+              ry="14"
+              fill="#22c55e"
+              transform="rotate(-24 352 270)"
+            />
+            <ellipse
+              cx="390"
+              cy="270"
+              rx="8"
+              ry="14"
+              fill="#22c55e"
+              transform="rotate(24 390 270)"
+            />
+            <rect
+              x="356"
+              y="282"
+              width="30"
+              height="34"
+              class="bld-accent"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+
+            <rect x="68" y="338" width="344" height="104" class="bld-floor" />
+            <g class="mascot" style="animation-delay: 1.2s">
+              <rect x="96" y="360" width="56" height="62" rx="24" class="bld-ghost" />
+              <circle cx="114" cy="386" r="4" class="bld-eye" />
+              <circle cx="134" cy="386" r="4" class="bld-eye" />
+              <circle cx="106" cy="398" r="4.5" class="bld-cheek" />
+              <circle cx="142" cy="398" r="4.5" class="bld-cheek" />
+              <rect
+                x="148"
+                y="390"
+                width="26"
+                height="10"
+                rx="5"
+                class="bld-ghost"
+                transform="rotate(10 161 395)"
+              />
+            </g>
+            <rect x="190" y="352" width="170" height="80" rx="6" class="bld-board" />
+            <rect x="204" y="406" width="140" height="6" class="bld-accent" />
+            <rect x="212" y="404" width="16" height="20" fill="#8b5cf6" />
+            <rect x="236" y="392" width="16" height="32" fill="#06b6d4" />
+            <rect x="260" y="382" width="16" height="42" fill="#ec4899" />
+            <rect
+              x="322"
+              y="380"
+              width="26"
+              height="26"
+              fill="#fdd70d"
+              stroke="#11182a"
+              stroke-width="2"
+              transform="rotate(8 335 393)"
+            />
+            <rect
+              x="376"
+              y="408"
+              width="24"
+              height="20"
+              fill="#f9a8d4"
+              stroke="#11182a"
+              stroke-width="2"
+            />
+
+            <rect x="68" y="462" width="344" height="64" class="bld-floor" />
+            <g class="mascot" style="animation-delay: 1.8s">
+              <rect x="92" y="472" width="44" height="48" rx="18" class="bld-ghost" />
+              <circle cx="106" cy="490" r="3.5" class="bld-eye" />
+              <circle cx="122" cy="490" r="3.5" class="bld-eye" />
+              <circle cx="100" cy="500" r="4" class="bld-cheek" />
+              <circle cx="128" cy="500" r="4" class="bld-cheek" />
+            </g>
+            <rect
+              x="210"
+              y="488"
+              width="64"
+              height="32"
+              fill="#fdd70d"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <rect
+              x="204"
+              y="478"
+              width="76"
+              height="14"
+              fill="#d97706"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <polygon points="242,496 250,504 242,514 234,504" fill="#ec4899" />
+            <rect
+              x="300"
+              y="492"
+              width="38"
+              height="28"
+              fill="#f9a8d4"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <rect
+              x="306"
+              y="466"
+              width="30"
+              height="26"
+              fill="#67e8f9"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <rect
+              x="362"
+              y="470"
+              width="38"
+              height="56"
+              rx="4"
+              class="bld-accent"
+              stroke="#11182a"
+              stroke-width="3"
+            />
+            <circle cx="392" cy="500" r="3.5" fill="#fdd70d" />
+          </svg>
         </div>
         <a
           class="scene-tag tag-reflect"
@@ -214,100 +386,26 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref } from 'vue'
 import { ArrowDown as LucideArrowDown } from 'lucide-vue-next'
 import { Icon } from '@/components'
-import { handleImageError } from '@/utils/galleryImages.js'
 import { prefersReducedMotion } from '@/utils/motion.js'
-
-// Best project screenshots, auto-rotating every 10s (paused on hover,
-// focus, hidden tab, or reduced motion).
-const heroSlides = [
-  {
-    src: '/images/gallery/graycodeai/01-thumb.webp',
-    label: 'graycodeai.com',
-    sub: 'founded by Lakshman Patel · Reflect & Relay',
-    href: 'https://graycodeai.com/'
-  },
-  {
-    src: '/images/gallery/gateandtech/01-thumb.webp',
-    label: 'gateandtech.in',
-    sub: 'EdTech platform founded by Lakshman Patel',
-    href: 'https://gateandtech.in/'
-  },
-  {
-    src: '/images/gallery/tracker/01-thumb.webp',
-    label: 'tracker.lakshmanp.com',
-    sub: 'job hunt, run like a pipeline',
-    href: 'https://tracker.lakshmanp.com/'
-  },
-  {
-    src: '/images/gallery/gate2027/01-thumb.webp',
-    label: 'gate2027.gateandtech.in',
-    sub: 'daily GATE practice that sticks',
-    href: 'https://gate2027.gateandtech.in/'
-  },
-  {
-    src: '/images/gallery/postly/01-thumb.webp',
-    label: 'postlysocial.net',
-    sub: 'one post, every platform',
-    href: 'https://postlysocial.net/'
-  }
-]
-const heroIndex = ref(0)
-let heroTimer = null
-
-function stopHeroTimer() {
-  if (heroTimer) {
-    clearInterval(heroTimer)
-    heroTimer = null
-  }
-}
-
-function startHeroTimer() {
-  stopHeroTimer()
-  if (prefersReducedMotion()) return
-  heroTimer = setInterval(() => {
-    if (!document.hidden) heroIndex.value = (heroIndex.value + 1) % heroSlides.length
-  }, 10000)
-}
-
-function goSlide(i) {
-  heroIndex.value = i
-  startHeroTimer()
-}
-
-function onHeroVisibility() {
-  if (document.hidden) stopHeroTimer()
-  else startHeroTimer()
-}
-
-onMounted(() => {
-  startHeroTimer()
-  document.addEventListener('visibilitychange', onHeroVisibility)
-})
-
-onBeforeUnmount(() => {
-  stopHeroTimer()
-  document.removeEventListener('visibilitychange', onHeroVisibility)
-})
 
 const sceneCardRef = ref(/** @type {HTMLElement | null} */ (null))
 const finePointer =
   typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: fine)').matches
 
-// Subtle 3D tilt of the screenshot card as the pointer crosses the scene.
+// Subtle 3D tilt of the building illustration as the pointer crosses the scene.
 function onSceneMove(e) {
   if (!finePointer || prefersReducedMotion() || !sceneCardRef.value) return
   const rect = /** @type {HTMLElement} */ (e.currentTarget).getBoundingClientRect()
   const px = (e.clientX - rect.left) / rect.width - 0.5
   const py = (e.clientY - rect.top) / rect.height - 0.5
-  sceneCardRef.value.style.transform = `perspective(900px) rotate(-2deg) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg)`
+  sceneCardRef.value.style.transform = `perspective(900px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg)`
 }
 
 function onSceneLeave() {
   if (sceneCardRef.value) sceneCardRef.value.style.transform = ''
-  startHeroTimer()
 }
 </script>
 
@@ -651,115 +749,112 @@ function onSceneLeave() {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 12%, 32% 12%, 32% 0);
 }
 
-.scene-card {
+.scene-building-wrap {
   position: absolute;
-  z-index: 2;
-  left: 15%;
-  top: -6%;
-  width: 70%;
-  display: block;
-  background: var(--cream);
-  border: 3px solid var(--accent);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: -6px 6px 0 #11182a;
-  transform: rotate(-2deg);
-  transition: transform 0.2s var(--ease-spring);
+  z-index: 1;
+  left: 13%;
+  top: -4%;
+  width: 68%;
+  height: 108%;
+  will-change: transform;
 }
 
-.scene-card:hover {
-  transform: rotate(-1deg) translateY(-4px);
-}
-
-.scene-card-media {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  background: #0d1117;
-  overflow: hidden;
-}
-
-.scene-slide {
-  position: absolute;
-  inset: 0;
+.scene-building-svg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   display: block;
-  opacity: 0;
-  transition: opacity 0.7s ease;
+  overflow: visible;
 }
 
-.scene-slide.is-active {
-  opacity: 1;
+.bld-main {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 5;
 }
 
-.scene-dots {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 1%;
-  display: flex;
-  gap: 12px;
-  z-index: 4;
+.bld-accent {
+  fill: var(--accent);
 }
 
-/* 28px hit area with an 11px diamond drawn inside (touch-friendly). */
-.scene-dot {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.bld-pinkdot {
+  fill: #ffbedc;
+  stroke: var(--ink);
+  stroke-width: 3;
 }
 
-.scene-dot::before {
-  content: '';
-  width: 11px;
-  height: 11px;
-  transform: rotate(45deg);
-  border: 1.5px solid var(--ink);
-  background: transparent;
-  transition: background-color 0.2s ease;
+.bld-floor {
+  fill: #fef8e5;
+  stroke: var(--ink);
+  stroke-width: 4;
 }
 
-.scene-dot.is-active::before {
-  background: var(--accent);
+.bld-ghost {
+  fill: #ffffff;
+  stroke: var(--ink);
+  stroke-width: 3.5;
 }
 
-.scene-dot:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.bld-eye {
+  fill: #11182a;
 }
 
-.scene-card-bar {
-  animation: barIn 0.45s ease;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--cream);
-  border-top: 3px solid var(--accent);
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: #141414;
+.bld-cheek {
+  fill: #ffbedc;
 }
 
-.scene-card-sub {
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
+.bld-term {
+  fill: #141a2e;
+  stroke: var(--ink);
+  stroke-width: 3;
 }
 
-@media (max-width: 767px) {
-  .scene-card-sub {
-    display: none;
+.bld-termbar {
+  fill: #232a44;
+}
+
+.bld-screen {
+  fill: #dbeafe;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.bld-board {
+  fill: #ffffff;
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.bld-shelf {
+  fill: var(--accent);
+}
+
+.mascot {
+  animation: mascotBob 2.6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes mascotBob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.term-cursor {
+  animation: cursorBlink 1.1s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
   }
 }
 
@@ -850,20 +945,10 @@ function onSceneLeave() {
   background-position: top center;
 }
 
-@keyframes barIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .scene-cloud,
-  .scene-card-bar {
+  .mascot,
+  .term-cursor {
     animation: none;
   }
 }
