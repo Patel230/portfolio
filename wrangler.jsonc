@@ -2,5 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "lakshman-portfolio",
   "pages_build_output_dir": "dist",
-  "compatibility_date": "2026-09-22"
+  "compatibility_date": "2026-09-22",
+  "account_id": "da34740bf966abf292989efebee12261",
+  "kv_namespaces": [
+    { "binding": "VISITOR_COUNTER", "id": "8b6b771d998d45c0bd6ec6176569dbc6" }
+  ]
 }
