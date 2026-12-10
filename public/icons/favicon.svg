@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0d0d0d"/>
-  <text x="16" y="23" font-family="monospace" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="middle">{LP}</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <rect width="96" height="96" rx="20" fill="#045df3" />
+  <rect x="72" y="9" width="12" height="12" fill="#ffbedc" />
+  <path fill="#ffffff" d="M18 22h11v44h24v11H18z" />
+  <path fill="#ffffff" d="M56 22h11v44H56z M56 22h26v11H56z M71 22h11v22H71z M56 44h26v11H56z" />
 </svg>
