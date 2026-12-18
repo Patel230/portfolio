@@ -55,7 +55,7 @@
             <span class="row-meta">
               <span v-if="project.stars" class="row-stars">
                 <Icon name="github" :size="14" aria-hidden="true" />
-                {{ project.stars }} {{ project.stars === 1 ? 'star' : 'stars' }}
+                {{ project.stars }} stars
               </span>
               <span class="row-pill" :style="{ '--tag-color': project.color }">
                 {{ project.tech[0] }}
@@ -224,12 +224,7 @@ a.project-row:hover {
   object-fit: cover;
   display: block;
   opacity: 0;
-  transition:
-    opacity 0.4s ease,
-    transform 0.45s var(--ease-spring);
-}
-a.project-row:hover .row-thumb-img {
-  transform: scale(1.04);
+  transition: opacity 0.7s ease;
 }
 
 .row-thumb-img.is-active {
@@ -271,6 +266,10 @@ a.project-row:hover .row-thumb-img {
   line-height: 1.55;
   font-weight: 500;
   color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .row-meta {

@@ -13,7 +13,7 @@ export const projects = [
     thumb: '/images/fresh/reflect-thumb.webp',
     stars: 7,
     description:
-      'A terminal coding agent with a choice of AI models, plugin profiles, and live service controls.',
+      'Model-agnostic terminal coding agent from GrayCodeAI. Version 1.1 adds configurable plugin profiles and live service management.',
     tech: ['Go', 'AI Agents', 'MCP', 'CLI'],
     featured: true,
     link: 'https://github.com/GrayCodeAI/reflect',
@@ -27,7 +27,7 @@ export const projects = [
     galleryId: 'graphdone',
     stars: 2,
     description:
-      'People and AI agents share one task graph. Host it yourself or use the Cloudflare app.',
+      'One graph of work where people and AI agents collaborate as peers — self-host the open-source React, GraphQL, and MCP core or use the Cloudflare-hosted app.',
     tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'D1'],
     featured: true,
     link: 'https://graphdone.com/',
@@ -111,7 +111,7 @@ export const projects = [
     thumb: '/images/fresh/trace-thumb.webp',
     stars: 1,
     description:
-      'A Go CLI that saves each coding agent turn locally so you can trace, rewind, or fork changes.',
+      'Local history for coding agents — every turn captured locally, with rewrite-proof line blame, rewind/fork per turn, and verified project memory in one fast Go CLI.',
     tech: ['Go', 'SQLite', 'CLI', 'MCP'],
     featured: true,
     link: 'https://usetrace.si/',

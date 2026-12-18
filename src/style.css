@@ -127,8 +127,8 @@ body {
 
 :root[data-theme='dark'] body {
   background-image:
-    radial-gradient(ellipse at 78% 18rem, rgba(92, 55, 166, 0.26), transparent 36rem),
-    radial-gradient(ellipse at 12% 33rem, rgba(30, 91, 116, 0.1), transparent 30rem);
+    radial-gradient(ellipse at 78% 8%, rgba(92, 55, 166, 0.18), transparent 34rem),
+    radial-gradient(ellipse at 12% 38%, rgba(30, 91, 116, 0.1), transparent 30rem);
 }
 
 /* (Dark-theme noise/ambient-glow overlays removed in the light redesign.) */
@@ -783,16 +783,23 @@ img {
   filter: saturate(1.35);
   z-index: 0;
 }
-[data-theme='dark'] .site-bg {
+:root[data-theme='dark'] .site-bg {
   opacity: 0.54;
   filter: saturate(1.5);
 }
+
+:root[data-theme='dark'] .hero .raft-panel {
+  background: color-mix(in srgb, var(--bg-card) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
 @media (max-width: 700px) {
   .site-bg {
     opacity: 0.46;
     filter: saturate(1.2);
   }
-  [data-theme='dark'] .site-bg {
+  :root[data-theme='dark'] .site-bg {
     opacity: 0.3;
     filter: saturate(1.35);
   }
