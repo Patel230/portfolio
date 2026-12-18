@@ -23,7 +23,6 @@
       >
         <li v-for="project in featuredProjects" :key="project.id" class="fade-in-up" data-reveal>
           <button
-            v-tilt="6"
             class="gallery-item depth-card"
             :style="{ '--depth-accent': project.color }"
             :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
@@ -139,9 +138,10 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   display: block;
   width: 100%;
   padding: 10px 10px 12px;
-  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-sm);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -151,7 +151,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .image-wrapper {
   display: block;
   aspect-ratio: 16 / 9;
-  border-radius: var(--card-radius);
+  border-radius: calc(var(--card-radius) - 6px);
   overflow: hidden;
   border: var(--card-border);
   background: var(--bg-tertiary);
@@ -162,7 +162,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s var(--ease-spring);
+  transition: transform 0.5s var(--ease-out-expo);
 }
 
 .gallery-item:hover .gallery-image {

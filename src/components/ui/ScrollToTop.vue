@@ -79,7 +79,7 @@ onUnmounted(() => {
   right: 24px;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: 14px;
   background-color: var(--bg-card);
   color: var(--ink);
   border: var(--card-border);
@@ -87,15 +87,15 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: -3px 3px 0 var(--pink);
+  box-shadow: var(--shadow-md);
   transition: all 0.3s var(--ease-spring);
   z-index: 100;
 }
 
 .scroll-to-top:hover {
-  transform: translate(-3px, 3px);
+  transform: translateY(-3px);
   color: var(--accent);
-  box-shadow: 0 0 0 var(--pink);
+  box-shadow: var(--shadow-lg);
 }
 
 .progress-ring {

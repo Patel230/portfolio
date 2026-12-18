@@ -129,6 +129,6 @@ export const skillCategories = [
     name: 'Mobile',
     icon: 'smartphone',
     color: '#64748b',
-    skills: ['React Native', 'Expo', 'Firebase', 'Swift', 'Kotlin']
+    skills: ['React Native', 'Expo', 'Firebase']
   }
 ]

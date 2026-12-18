@@ -9,7 +9,6 @@
         <a
           v-for="(item, index) in contactItems"
           :key="item.label"
-          v-tilt="6"
           :href="item.href"
           :target="item.external ? '_blank' : undefined"
           :rel="item.external ? 'noopener noreferrer' : undefined"
@@ -39,7 +38,7 @@ import { contactItems } from '@/data/contact.js'
 
 <style scoped>
 .contact {
-  background-color: var(--bg-secondary);
+  background-color: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
 }
 
 .title-icon {
@@ -60,11 +59,10 @@ import { contactItems } from '@/data/contact.js'
   align-items: center;
   gap: 14px;
   padding: 16px 20px;
-  background-color: color-mix(in srgb, var(--item-color, var(--accent)) 14%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--item-color, var(--accent)) 6%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
   transition: all 0.25s var(--ease-spring);
-  will-change: transform;
   position: relative;
   overflow: hidden;
 }
@@ -102,7 +100,7 @@ import { contactItems } from '@/data/contact.js'
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 13px;
   flex-shrink: 0;
   background-color: color-mix(in srgb, var(--item-color) 15%, transparent);
   color: color-mix(in srgb, var(--item-color) 65%, var(--text-primary));
@@ -130,7 +128,7 @@ import { contactItems } from '@/data/contact.js'
 .contact-value {
   font-size: 0.9rem;
   color: var(--text-primary);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 /* Tablet (768px - 1023px) */

@@ -51,7 +51,7 @@
     <meta name="twitter:site" content="@Lakshman2302" />
     
     <!-- Theme Color -->
-    <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d0b18" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="msapplication-TileColor" content="#045df3" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
@@ -121,16 +121,16 @@
     <!-- Critical CSS Inline -->
     <style>
       /* Critical styles for above-the-fold content */
-      html { background-color: #f3f2ee; }
+      html { background-color: #f8f8fc; }
       body {
         margin: 0;
         font-family: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-        background-color: #ffffff;
-        color: #141414;
+        background-color: var(--bg-primary, #f8f8fc);
+        color: var(--text-primary, #1d1c31);
       }
-      html[data-theme='dark'] { background-color: #0c0d10; }
-      html[data-theme='dark'] body { background-color: #0c0d10; color: #f3f2ee; }
-      html[data-theme='dark'] .loading-screen { background-color: #0c0d10; }
+      html[data-theme='dark'] { background-color: #0d0b18; }
+      html[data-theme='dark'] body { background-color: #0d0b18; color: #f5f3ff; }
+      html[data-theme='dark'] .loading-screen { background-color: #0d0b18; }
       #app { min-height: 100vh; }
       .loading-screen {
         position: fixed;

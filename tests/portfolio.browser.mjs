@@ -62,8 +62,14 @@ test('traps focus in the mobile navigation and project gallery, then restores it
     const project = page.getByRole('button', { name: /^Open .* gallery/ }).first()
     await project.waitFor()
 
-    const menu = page.getByRole('button', { name: 'Toggle navigation menu' })
+    const menu = page.getByRole('button', { name: 'Open navigation menu' })
     await menu.click()
+    assert.equal(
+      await page
+        .getByRole('button', { name: 'Close navigation menu' })
+        .getAttribute('aria-expanded'),
+      'true'
+    )
     const links = page.locator('#nav-menu')
     const first = links.getByRole('link', { name: 'Home', exact: true })
     const last = links.getByRole('link', { name: 'Contact', exact: true })
@@ -204,7 +210,7 @@ test('switches featured projects on mobile and links back to homepage sections',
     const buttons = group.getByRole('button')
     await buttons.first().waitFor()
     assert.equal(await buttons.count(), 3)
-    for (const [index, name] of ['Reflect', 'Vaultly', 'Tracker'].entries()) {
+    for (const [index, name] of ['GrayCodeAI', 'Vaultly', 'Tracker'].entries()) {
       const button = buttons.nth(index)
       await button.tap()
       assert.equal(await button.getAttribute('aria-pressed'), 'true')
@@ -212,7 +218,10 @@ test('switches featured projects on mobile and links back to homepage sections',
       assert.match(await panel.innerText(), new RegExp(name))
     }
     await buttons.first().press('Space')
-    assert.match(await panel.innerText(), /Reflect/)
+    assert.equal(
+      await panel.getByRole('link', { name: /GrayCodeAI/ }).getAttribute('href'),
+      'https://graycodeai.com/'
+    )
 
     for (const [label, id] of [
       ['Projects', 'projects'],

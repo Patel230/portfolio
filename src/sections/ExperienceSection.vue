@@ -15,7 +15,7 @@
           :style="{ '--job-color': job.color }"
         >
           <div class="timeline-marker" aria-hidden="true" />
-          <div v-tilt="5" class="timeline-card depth-card">
+          <div class="timeline-card depth-card">
             <div class="job-head">
               <h3 class="job-role">
                 {{ job.role }} <span class="job-at">@</span>
@@ -104,7 +104,7 @@ const jobs = [
 
 <style scoped>
 .experience {
-  background-color: var(--bg-secondary);
+  background-color: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
 }
 
 .title-icon {
@@ -152,24 +152,11 @@ const jobs = [
 .timeline-card {
   --depth-accent: var(--job-color);
   padding: 20px 22px;
-  background-color: color-mix(in srgb, var(--job-color) 12%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--job-color) 5%, var(--bg-card));
+  box-shadow: var(--shadow-sm);
   border: var(--card-border);
   border-radius: var(--card-radius);
   transition: all 0.25s var(--ease-spring);
-  /* Layered depth for the v-tilt hover (children pop toward viewer) */
-  transform-style: preserve-3d;
-}
-
-.timeline-card .job-head {
-  transform: translateZ(26px);
-}
-
-.timeline-card .job-points {
-  transform: translateZ(14px);
-}
-
-.timeline-card .job-tech {
-  transform: translateZ(18px);
 }
 
 .timeline-card:hover {
@@ -248,8 +235,8 @@ a.job-company:hover {
 .tech-chip {
   padding: 4px 10px;
   background-color: color-mix(in srgb, var(--job-color) 16%, var(--bg-card));
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--job-color) 30%, var(--border));
+  border-radius: 999px;
   font-size: 0.72rem;
   color: var(--text-secondary);
 }

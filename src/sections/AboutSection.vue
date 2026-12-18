@@ -62,16 +62,16 @@
           </p>
         </div>
         <aside class="about-info" aria-label="Personal Information">
-          <div v-tilt="7" class="info-item fade-in-up stagger-1" data-reveal>
+          <div class="info-item fade-in-up stagger-1" data-reveal>
             <span class="info-label">Education</span>
             <span class="info-value">M.Tech Information Security</span>
             <span class="info-sub">ABV-IIITM Gwalior</span>
           </div>
-          <div v-tilt="7" class="info-item fade-in-up stagger-2" data-reveal>
+          <div class="info-item fade-in-up stagger-2" data-reveal>
             <span class="info-label">Location</span>
             <span class="info-value">Bengaluru, India</span>
           </div>
-          <div v-tilt="7" class="info-item fade-in-up stagger-3" data-reveal>
+          <div class="info-item fade-in-up stagger-3" data-reveal>
             <span class="info-label">Status</span>
             <span class="info-value">
               <span class="status-indicator" aria-hidden="true" />
@@ -88,13 +88,13 @@
 
 <style scoped>
 .about {
-  background-color: var(--bg-secondary);
+  background-color: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
 }
 
 .about-content {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 60px;
+  gap: clamp(28px, 5vw, 60px);
 }
 
 .about-text p {
@@ -145,22 +145,22 @@
   background-color: var(--bg-card);
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--shadow-sm);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: hidden;
 }
 
 .info-item:nth-child(1) {
-  background-color: color-mix(in srgb, #7c3aed 10%, var(--bg-card));
+  background-color: color-mix(in srgb, #7c3aed 5%, var(--bg-card));
 }
 
 .info-item:nth-child(2) {
-  background-color: color-mix(in srgb, #0891b2 10%, var(--bg-card));
+  background-color: color-mix(in srgb, #0891b2 5%, var(--bg-card));
 }
 
 .info-item:nth-child(3) {
-  background-color: color-mix(in srgb, #db2777 10%, var(--bg-card));
+  background-color: color-mix(in srgb, #db2777 5%, var(--bg-card));
 }
 
 .info-item::after {
@@ -178,7 +178,7 @@
 
 .info-item:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  box-shadow: var(--shadow-md);
 }
 
 .info-item:hover::after {

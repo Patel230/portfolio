@@ -25,7 +25,6 @@
         <ul id="gallery-results" class="gallery-grid" role="list" aria-label="Gallery projects">
           <li v-for="project in filteredProjects" :key="project.id">
             <button
-              v-tilt="6"
               class="gallery-item depth-card"
               :style="{ '--depth-accent': project.color }"
               :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
@@ -99,9 +98,10 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   display: block;
   width: 100%;
   padding: 10px 10px 12px;
-  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-sm);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -112,7 +112,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  border-radius: var(--card-radius);
+  border-radius: calc(var(--card-radius) - 6px);
   overflow: hidden;
   border: var(--card-border);
   background: var(--bg-tertiary);
@@ -183,9 +183,9 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   font-weight: 500;
   color: var(--text-secondary);
   background: var(--bg-card);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--border);
   padding: 3px 9px;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 .gallery-item:focus-visible {

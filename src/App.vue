@@ -55,7 +55,7 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function scheduleBackground() {
   cancelBackgroundLoad?.()
-  if (route.name !== 'Home' || motionPreference.matches) {
+  if (!route.name || motionPreference.matches) {
     showBackground.value = false
     return
   }
@@ -132,7 +132,7 @@ main {
   height: 420px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 2;
+  z-index: 0;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
   opacity: var(--glow-opacity, 0.28);
   transform: translate(-50%, -50%);

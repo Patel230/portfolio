@@ -14,7 +14,6 @@
         <div
           v-for="(item, index) in stackItems"
           :key="item.name"
-          v-tilt="6"
           class="stack-card depth-card fade-in-up"
           :class="`stagger-${Math.min(index + 1, 6)}`"
           data-reveal
@@ -23,8 +22,8 @@
           <div
             class="stack-icon"
             :style="{
-              backgroundColor: item.color,
-              color: '#ffffff'
+              backgroundColor: `color-mix(in srgb, ${item.color} 14%, var(--bg-card))`,
+              color: item.color
             }"
           >
             <svg
@@ -71,10 +70,13 @@ import { stackItems } from '@/data/portfolioStack.js'
 .stack-card {
   --depth-accent: var(--stack-color);
   padding: 28px;
-  background-color: color-mix(in srgb, var(--stack-color) 12%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--stack-color) 6%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  transition: all var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -102,21 +104,21 @@ import { stackItems } from '@/data/portfolioStack.js'
 }
 
 .stack-icon {
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow-hard);
-  transform: rotate(-3deg);
+  border: 1px solid color-mix(in srgb, var(--stack-color) 20%, var(--border));
+  background: color-mix(in srgb, var(--stack-color) 14%, var(--bg-card));
+  color: color-mix(in srgb, var(--stack-color) 75%, var(--text-primary));
   width: 56px;
   height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 14px;
   margin: 0 auto 16px;
   transition: transform 0.25s var(--ease-spring);
 }
 
 .stack-card:hover .stack-icon {
-  transform: scale(1.08) rotate(4deg);
+  transform: translateY(-2px);
 }
 
 .stack-name {
