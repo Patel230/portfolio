@@ -3,7 +3,7 @@
     <div class="container footer-grid fade-in-up" data-reveal>
       <div class="footer-brandcol">
         <p class="footer-wordmark">Lakshman Patel</p>
-        <p class="footer-tagline">I build real things with AI — and ship them end to end.</p>
+        <p class="footer-tagline">Full Stack AI Engineer · Bengaluru, India</p>
         <p class="footer-legal">© {{ currentYear }} Lakshman Patel. All rights reserved.</p>
         <p class="footer-built">
           Built by <UserRound class="footer-built-icon" :size="14" aria-hidden="true" /> humans,
@@ -18,7 +18,9 @@
         <router-link to="/#gallery">Gallery</router-link>
         <router-link to="/#about">About</router-link>
         <router-link to="/creations">Creations</router-link>
+        <router-link to="/lab">Engineering lab</router-link>
         <router-link to="/blog">Journey</router-link>
+        <a href="/lakshman-patel-resume.pdf" download>Résumé (PDF)</a>
       </nav>
 
       <nav class="footer-links-col" aria-label="Follow">

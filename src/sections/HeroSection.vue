@@ -8,50 +8,51 @@
         </p>
         <p class="hero-sticker">
           <span class="hero-sticker-dot" aria-hidden="true"></span>
-          Currently @
+          Full Stack AI Engineer @
           <a href="https://omninode.ai/" target="_blank" rel="noopener noreferrer">OmniNode</a>
         </p>
         <h1 id="hero-title" class="hero-title">
-          I build real things<br class="hero-br" />
-          with AI.
-          <span class="text-blue"
-            >And ship<br class="hero-br" />
-            them end to end.</span
-          >
+          I build AI agents<br />
+          and the tools<br />
+          <span class="hero-highlight">they run on.</span>
         </h1>
         <p class="hero-description">
-          Production-ready apps, agent systems, and developer tools — built with Python, TypeScript,
-          Go, AWS, and Cloudflare.
+          I’m Lakshman Patel, an engineer in Bengaluru. I built cloud systems for autonomous
+          tractors. Now I build open-source tools for developers.
         </p>
-        <div class="hero-affiliations" role="group" aria-label="Founder of">
-          <span class="hero-affiliation-label">Founder of</span>
-          <a
-            v-for="brand in brands"
-            :key="brand.name"
-            class="brand-chip"
-            :href="brand.href"
-            target="_blank"
-            rel="noopener noreferrer"
-            :style="{ '--brand-color': brand.color }"
-          >
-            <span class="brand-icon" aria-hidden="true"
-              ><Icon :name="brand.icon" :size="14"
-            /></span>
-            {{ brand.name }}
-          </a>
-        </div>
         <div class="hero-links">
           <a href="#projects" class="btn btn-primary">
             See my work
             <LucideArrowDown class="btn-arrow" aria-hidden="true" />
           </a>
           <a href="#contact" class="hero-ghost">Get in touch <span aria-hidden="true">→</span></a>
+          <div class="hero-socials">
+            <a
+              v-for="profile in profiles"
+              :key="profile.label"
+              :href="profile.href"
+              :aria-label="profile.label + ' profile'"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon :name="profile.icon" :size="20" aria-hidden="true" />
+            </a>
+          </div>
         </div>
-        <p class="hero-stats-line">
-          <strong>3+</strong> years experience <span aria-hidden="true">·</span>
-          <strong>30+</strong> projects shipped <span aria-hidden="true">·</span>
-          <strong>17K+</strong> GitHub contributions in 2026
-        </p>
+        <ul class="hero-stats-line">
+          <li>
+            <a href="#impact"><strong>100+</strong>tractors supported</a>
+          </li>
+          <li>
+            <router-link to="/creations"><strong>30+</strong>projects</router-link>
+          </li>
+          <li>
+            <a href="#github"
+              ><strong>{{ contributions }}</strong
+              >GitHub contributions · {{ year.year }}</a
+            >
+          </li>
+        </ul>
       </div>
 
       <div class="hero-scene fade-in-up" data-reveal>
@@ -87,26 +88,10 @@
           <circle cx="700" cy="150" r="12" class="gn-pulse" style="animation-delay: 1.6s" />
         </svg>
 
-        <div class="raft-panel">
-          <svg aria-hidden="true" class="raft-deco deco-tl" viewBox="0 0 48 48" focusable="false">
-            <polygon
-              points="24,3 43,24 24,45 5,24"
-              fill="#38bdf8"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <rect
-              x="19"
-              y="19"
-              width="10"
-              height="10"
-              fill="#ffffff"
-              transform="rotate(45 24 24)"
-            />
-            <rect x="10" y="10" width="7" height="7" fill="#bae6fd" />
-          </svg>
+        <div ref="panel" class="raft-panel">
+          <CarouselBot />
           <div class="raft-head">
-            <span class="raft-hash" aria-hidden="true">#</span>
+            <span class="raft-hash" aria-hidden="true"><Layers :size="19" /></span>
             <span class="raft-channel">Featured work</span>
             <div class="raft-window" role="group" aria-label="Select featured projects">
               <button
@@ -117,6 +102,10 @@
                 :aria-pressed="slideSet === index"
                 aria-controls="hero-projects"
                 @click="selectProjectSet(index)"
+                @keydown.left.prevent="moveByKey($event, index - 1)"
+                @keydown.right.prevent="moveByKey($event, index + 1)"
+                @keydown.home.prevent="moveByKey($event, 0)"
+                @keydown.end.prevent="moveByKey($event, MESSAGE_SETS.length - 1)"
               />
             </div>
             <button
@@ -124,22 +113,47 @@
               type="button"
               class="raft-pause"
               :aria-label="rotationPaused ? 'Resume featured projects' : 'Pause featured projects'"
-              @click="toggleProjectRotation"
+              @click="rotationPaused = !rotationPaused"
             >
-              <LucidePlay v-if="rotationPaused" :size="12" aria-hidden="true" />
-              <LucidePause v-else :size="12" aria-hidden="true" />
+              <LucidePlay v-if="rotationPaused" :size="16" aria-hidden="true" />
+              <LucidePause v-else :size="16" aria-hidden="true" />
             </button>
+            <span
+              v-if="rotationStart"
+              :key="rotationStart"
+              class="rotation-progress"
+              :style="{ animationDuration: rotationDelay + 'ms' }"
+              aria-hidden="true"
+            />
           </div>
-          <div id="hero-projects" class="raft-body" aria-live="polite" aria-atomic="true">
+          <div
+            id="hero-projects"
+            class="raft-body"
+            :aria-live="rotationPaused || !rotationAvailable ? 'polite' : 'off'"
+            aria-atomic="true"
+            @pointerenter="hovering = $event.pointerType === 'mouse'"
+            @pointerleave="hovering = false"
+            @focusin="reading = true"
+            @focusout="reading = false"
+            @touchstart.passive="startSwipe"
+            @touchcancel="touchStart = null"
+            @touchend="endSwipe"
+          >
             <div
-              :key="slideSet"
+              v-for="(group, groupIndex) in MESSAGE_SETS"
+              :key="group[0].name"
+              :inert="groupIndex !== slideSet"
               class="raft-messages"
-              :class="{ 'is-switching': slideDirection !== 0 }"
+              :class="{ 'is-switching': slideDirection !== 0 && groupIndex === slideSet }"
               :style="{ '--project-enter-x': `${slideDirection * 16}px` }"
             >
-              <div
-                v-for="(msg, index) in currentMessages"
+              <a
+                v-for="(msg, index) in group"
                 :key="msg.name"
+                :href="msg.href ?? undefined"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="msg.name + ' — ' + msg.text"
                 class="raft-msg"
                 :style="{ '--project-delay': `${index * 55}ms` }"
               >
@@ -161,116 +175,91 @@
                     <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
                     <circle cx="12" cy="3" r="2" :fill="msg.ball" /></svg
                 ></span>
-                <div>
-                  <p class="raft-meta">
-                    <strong
-                      ><a
-                        v-if="msg.href"
-                        :href="msg.href"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >{{ msg.name }}</a
-                      ><template v-else>{{ msg.name }}</template></strong
-                    ><time>{{ msg.time }}</time>
-                  </p>
-                  <p class="raft-msgtext">{{ msg.text }}</p>
-                </div>
-              </div>
+                <span>
+                  <span class="raft-meta">
+                    <strong>{{ msg.name }}</strong
+                    ><small>{{ msg.category }}</small>
+                  </span>
+                  <span class="raft-msgtext">{{ msg.text }}</span>
+                </span>
+                <ArrowUpRight class="out" :size="17" aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <svg aria-hidden="true" class="raft-deco deco-bl" viewBox="0 0 48 48" focusable="false">
-            <rect x="22" y="2" width="4" height="8" fill="#11182a" />
-            <circle cx="24" cy="4" r="4" fill="#8b5cf6" stroke="#11182a" stroke-width="2" />
-            <rect
-              x="8"
-              y="10"
-              width="32"
-              height="26"
-              rx="6"
-              fill="#ffffff"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <rect x="14" y="18" width="20" height="10" rx="5" fill="#141a2e" />
-            <circle cx="19" cy="23" r="2.4" fill="#c4b5fd" />
-            <circle cx="29" cy="23" r="2.4" fill="#c4b5fd" />
-            <rect
-              x="16"
-              y="36"
-              width="16"
-              height="8"
-              rx="3"
-              fill="#ffffff"
-              stroke="#11182a"
-              stroke-width="2.5"
-            />
-          </svg>
-          <svg aria-hidden="true" class="raft-deco deco-br" viewBox="0 0 48 48" focusable="false">
-            <rect
-              x="10"
-              y="8"
-              width="28"
-              height="28"
-              rx="6"
-              fill="#fdba74"
-              stroke="#11182a"
-              stroke-width="3"
-            />
-            <rect x="16" y="18" width="6" height="10" fill="#11182a" />
-            <rect x="27" y="18" width="6" height="10" fill="#11182a" />
-            <rect x="17" y="31" width="14" height="4" fill="#11182a" />
-            <rect
-              x="20"
-              y="2"
-              width="8"
-              height="6"
-              fill="#fdd70d"
-              stroke="#11182a"
-              stroke-width="2"
-            />
-          </svg>
+          <router-link class="lab-launch" to="/lab"
+            ><FlaskConical :size="17" aria-hidden="true" />Explore the engineering lab<ArrowRight
+              :size="17"
+              aria-hidden="true"
+          /></router-link>
         </div>
       </div>
     </div>
-    <div class="hero-ground" aria-hidden="true"></div>
-    <div class="hero-fringe" aria-hidden="true"></div>
+    <div class="founders-strip">
+      <div class="hero-affiliations" role="group" aria-label="Founder of">
+        <span class="hero-affiliation-label">Founder of</span>
+        <a
+          v-for="brand in brands"
+          :key="brand.name"
+          class="brand-chip"
+          :href="brand.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          :style="{ '--brand-color': brand.color }"
+        >
+          <span class="brand-icon" aria-hidden="true"><Icon :name="brand.icon" :size="19" /></span>
+          {{ brand.name }}
+        </a>
+      </div>
+    </div>
   </section>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import {
   ArrowDown as LucideArrowDown,
+  Layers,
+  ArrowUpRight,
+  ArrowRight,
+  FlaskConical,
   Pause as LucidePause,
   Play as LucidePlay
 } from 'lucide-vue-next'
 import { Icon } from '@/components'
 
-import { prefersReducedMotion } from '@/utils/motion.js'
+import { projects } from '@/data/projects.js'
 
+import CarouselBot from '@/components/CarouselBot.vue'
+import { contactItems } from '@/data/contact.js'
+import years from '@/data/githubYears.json'
+const year = years[0]
+const contributions = year.months.reduce((sum, value) => sum + value, 0).toLocaleString('en-US')
+const profiles = contactItems.filter(c => ['GitHub', 'LinkedIn'].includes(c.label))
+
+const projectLinks = new Map(projects.map(project => [project.title, project.link]))
 const MESSAGE_SETS = [
   [
     {
       name: 'GrayCodeAI',
       href: 'https://graycodeai.com/',
-      time: '10:32 AM',
-      text: 'Open-source AI tools for people and agents building together.',
+      category: 'AI tools',
+      text: 'Build with open-source coding agents.',
       avatarClass: 'av-pink',
       eye: '#67e8f9',
       ball: '#ec4899'
     },
     {
       name: 'Relay',
-      time: '10:32 AM',
-      text: 'All providers, one interface. Keys never shown.',
+      category: 'LLM runtime',
+      text: 'Connect multiple AI providers through one API.',
       avatarClass: 'av-violet',
       eye: '#c4b5fd',
       ball: '#8b5cf6'
     },
     {
       name: 'GraphDone',
-      time: '10:33 AM',
-      text: 'Graph updated — agents and humans in sync.',
+      category: 'Collaboration',
+      text: 'Plan work with teammates and AI agents.',
       avatarClass: 'av-cyan',
       eye: '#f472b6',
       ball: '#06b6d4'
@@ -279,24 +268,24 @@ const MESSAGE_SETS = [
   [
     {
       name: 'Vaultly',
-      time: '10:33 AM',
-      text: 'Key used. Key never seen. Logged.',
+      category: 'Security',
+      text: 'Give agents access without exposing keys.',
       avatarClass: 'av-yellow',
       eye: '#fdd70d',
       ball: '#e17e1b'
     },
     {
       name: 'Trace',
-      time: '10:34 AM',
-      text: 'Every turn remembered. Rewind any line.',
+      category: 'Developer tools',
+      text: 'Rewind an edit to the agent turn that made it.',
       avatarClass: 'av-cyan',
       eye: '#67e8f9',
       ball: '#06b6d4'
     },
     {
       name: 'Postly',
-      time: '10:34 AM',
-      text: 'One post. Every platform. Scheduled.',
+      category: 'Publishing',
+      text: 'Schedule posts across social platforms.',
       avatarClass: 'av-pink',
       eye: '#f472b6',
       ball: '#ec4899'
@@ -305,30 +294,32 @@ const MESSAGE_SETS = [
   [
     {
       name: 'GATE 2027',
-      time: '10:35 AM',
-      text: 'Daily practice. 54 full tests.',
+      category: 'Education',
+      text: 'Practice daily with 54 full mock exams.',
       avatarClass: 'av-yellow',
       eye: '#fdd70d',
       ball: '#e17e1b'
     },
     {
       name: 'Miles',
-      time: '10:35 AM',
-      text: 'Tolls, trips and income — accounted for.',
+      category: 'Finance',
+      text: 'Track trips, tolls and earnings together.',
       avatarClass: 'av-violet',
       eye: '#c4b5fd',
       ball: '#8b5cf6'
     },
     {
       name: 'Tracker',
-      time: '10:36 AM',
-      text: 'Organize job applications, interviews, and reminders.',
+      category: 'Careers',
+      text: 'Organize applications and interview reminders.',
       avatarClass: 'av-cyan',
       eye: '#67e8f9',
       ball: '#06b6d4'
     }
   ]
-]
+].map(group =>
+  group.map(message => ({ ...message, href: message.href ?? projectLinks.get(message.name) }))
+)
 const brands = [
   { name: 'RiverRaftLabs', href: 'https://riverraftlabs.com/', icon: 'sparkles', color: '#625be7' },
   { name: 'GrayCodeAI', href: 'https://graycodeai.com/', icon: 'bot', color: '#df6090' },
@@ -345,63 +336,103 @@ const brands = [
 
 const slideSet = ref(0)
 const slideDirection = ref(0)
-const currentMessages = computed(() => MESSAGE_SETS[slideSet.value])
-const rotationAvailable = !prefersReducedMotion()
+const panel = ref(null)
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const rotationAvailable = ref(!motion.matches)
 const rotationPaused = ref(false)
-let rotationTimer = null
+const reading = ref(false)
+const hovering = ref(false)
+const visible = ref(false)
+let observer
+let rotationTimer
+const rotationDelay = 10000
+const rotationStart = ref(0)
+let cycle = 0
+let touchStart = null
 
-function stopProjectRotation() {
-  if (rotationTimer) clearInterval(rotationTimer)
-  rotationTimer = null
+function wrapIndex(index) {
+  return (index + MESSAGE_SETS.length) % MESSAGE_SETS.length
 }
 
-function startProjectRotation() {
-  stopProjectRotation()
-  if (rotationPaused.value || !rotationAvailable || document.hidden) return
+function moveByKey(event, index) {
+  const next = wrapIndex(index)
+  event.currentTarget.parentElement.children[next].focus()
+  selectProjectSet(next)
+}
 
-  rotationTimer = setInterval(() => {
+function startSwipe(event) {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null
+}
+
+function endSwipe(event) {
+  const start = touchStart
+  touchStart = null
+  if (!start || event.touches.length) return
+  const end = event.changedTouches[0]
+  const dx = end.clientX - start.clientX
+  const dy = end.clientY - start.clientY
+  if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+  if (event.cancelable) event.preventDefault()
+  selectProjectSet(wrapIndex(slideSet.value - Math.sign(dx)))
+}
+
+function scheduleRotation() {
+  clearTimeout(rotationTimer)
+  rotationStart.value = 0
+  if (
+    !visible.value ||
+    document.hidden ||
+    rotationPaused.value ||
+    !rotationAvailable.value ||
+    reading.value ||
+    hovering.value
+  )
+    return
+  rotationStart.value = ++cycle
+  rotationTimer = setTimeout(() => {
     selectProjectSet((slideSet.value + 1) % MESSAGE_SETS.length)
-  }, 10000)
-}
-
-function toggleProjectRotation() {
-  rotationPaused.value = !rotationPaused.value
-  if (rotationPaused.value) stopProjectRotation()
-  else startProjectRotation()
-}
-
-function onProjectVisibilityChange() {
-  if (document.hidden) stopProjectRotation()
-  else startProjectRotation()
+  }, rotationDelay)
 }
 
 function selectProjectSet(index) {
-  if (index === slideSet.value) {
-    startProjectRotation()
-    return
+  if (index !== slideSet.value) {
+    slideDirection.value = Math.sign(index - slideSet.value)
+    slideSet.value = index
   }
+  scheduleRotation()
+}
 
-  slideDirection.value = Math.sign(index - slideSet.value)
-  slideSet.value = index
-  startProjectRotation()
+function syncMotion() {
+  rotationAvailable.value = !motion.matches
 }
 
 const groupLabel = group => 'Show ' + group.map(project => project.name).join(', ')
+watch([rotationAvailable, rotationPaused, visible, reading, hovering], scheduleRotation)
 
 onMounted(() => {
-  document.addEventListener('visibilitychange', onProjectVisibilityChange)
-  startProjectRotation()
+  document.addEventListener('visibilitychange', scheduleRotation)
+  motion.addEventListener('change', syncMotion)
+  if ('IntersectionObserver' in window && panel.value) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible.value = entry.isIntersecting
+    })
+    observer.observe(panel.value)
+  } else visible.value = true
 })
 
 onUnmounted(() => {
-  document.removeEventListener('visibilitychange', onProjectVisibilityChange)
-  stopProjectRotation()
+  document.removeEventListener('visibilitychange', scheduleRotation)
+  motion.removeEventListener('change', syncMotion)
+  observer?.disconnect()
+  clearTimeout(rotationTimer)
 })
 </script>
 
 <style scoped>
 .hero {
-  background-color: transparent;
+  background:
+    radial-gradient(ellipse at 78% 42%, var(--accent-glow), transparent 45%),
+    linear-gradient(90deg, color-mix(in srgb, var(--bg-primary) 86%, transparent), transparent 80%);
   overflow: hidden;
   position: relative;
 }
@@ -424,16 +455,18 @@ onUnmounted(() => {
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .hero-inner {
     flex-direction: row;
     align-items: center;
-    min-height: 700px;
-    padding: 56px 0 14px max(40px, calc(50% - 625px));
+    max-width: 1350px;
+    margin: auto;
+    gap: clamp(30px, 5vw, 80px);
+    padding: clamp(46px, 4.7vw, 74px) 48px;
   }
 
   .hero-text {
-    width: 620px;
+    width: 48%;
     flex-shrink: 0;
     padding: 0;
   }
@@ -465,44 +498,33 @@ onUnmounted(() => {
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 36px;
+  font-size: clamp(34px, 10.9vw, 68px);
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
   color: var(--ink);
 }
-
-@media (min-width: 480px) {
+.hero-highlight {
+  background: linear-gradient(107deg, #5852dc 4%, #943fc4 55%, #c43874);
+  background-clip: text;
+  color: transparent;
+}
+[data-theme='dark'] .hero-highlight {
+  background-image: linear-gradient(108deg, #9999ff, #c6a4ff 50%, #ff92b9);
+}
+@media (forced-colors: active) {
+  .hero-highlight {
+    color: CanvasText;
+  }
+}
+@media (min-width: 1024px) {
   .hero-title {
-    font-size: 40px;
-    line-height: 44px;
+    font-size: clamp(50px, 5.25vw, 72px);
   }
 }
-
-.hero-br {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .hero-title {
-    font-size: 56px;
-    line-height: 60px;
-  }
-
-  .hero-br {
-    display: inline;
-  }
-}
-
-@media (min-width: 1280px) {
-  .hero-title {
-    font-size: 64px;
-    line-height: 68px;
-  }
-}
-
 .hero-description {
-  max-width: 600px;
+  max-width: 50ch;
+  text-wrap: balance;
   padding-top: 24px;
   font-size: 18px;
   line-height: 1.65;
@@ -511,51 +533,71 @@ onUnmounted(() => {
 
 @media (min-width: 640px) {
   .hero-description {
-    padding-top: 28px;
-    font-size: 20px;
+    padding-top: 22px;
+    font-size: clamp(17px, 1.38vw, 19px);
   }
 }
 
+.founders-strip {
+  background: var(--glass-bg);
+  border-block: 1px solid var(--border);
+}
 .hero-affiliations {
+  max-width: 1350px;
+  padding: 20px 48px;
+  margin: auto;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-  max-width: 600px;
+  gap: 12px;
 }
 .hero-affiliation-label {
-  flex-basis: 100%;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font: 650 0.75rem var(--font-mono);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 .brand-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px 5px 5px;
-  border: 1px solid color-mix(in srgb, var(--brand-color) 34%, var(--border));
-  border-radius: 11px;
-  background: color-mix(in srgb, var(--brand-color) 10%, var(--bg-card));
-  font-size: 12px;
+  gap: 9px;
+  min-height: 44px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  letter-spacing: -0.025em;
   font-weight: 700;
   color: var(--text-primary);
-  transition:
-    transform 0.2s var(--ease-spring),
-    border-color 0.2s;
 }
 .brand-chip:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand-color);
+  color: var(--accent-hover);
+}
+@media (max-width: 1150px) {
+  .hero-affiliations {
+    padding: 20px 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 18px;
+  }
+  .hero-affiliation-label {
+    grid-column: 1/-1;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 570px) {
+  .hero-affiliations {
+    padding: 20px 16px;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+  }
+  .brand-chip {
+    gap: 6px;
+    font-size: clamp(12px, 3.55vw, 15px);
+  }
 }
 .brand-icon {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
   border-radius: 7px;
   background: color-mix(in srgb, var(--brand-color) 17%, transparent);
   color: var(--brand-color);
@@ -569,10 +611,6 @@ onUnmounted(() => {
   flex-wrap: wrap;
   gap: 16px 28px;
   padding-top: 28px;
-}
-
-[data-theme='dark'] .hero-links .btn-primary {
-  --accent-fill: #755ff0;
 }
 
 .btn-arrow {
@@ -603,46 +641,122 @@ onUnmounted(() => {
   transform: translateX(4px);
 }
 
-.hero-stats-line {
-  padding-top: 26px;
-  font-size: 15px;
-  font-weight: 500;
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-socials a {
+  display: grid;
+  place-items: center;
   color: var(--text-secondary);
+  height: 42px;
+  width: 42px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 50%;
 }
-
+.hero-socials a:hover {
+  color: var(--accent-hover);
+  border-color: var(--border-hover);
+}
+.hero-stats-line {
+  list-style: none;
+  display: flex;
+  gap: clamp(16px, 2.5vw, 40px);
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 21px;
+}
+.hero-stats-line a {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
 .hero-stats-line strong {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  display: block;
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin-bottom: 5px;
   color: var(--ink);
-  margin-right: 2px;
+}
+.hero-stats-line a:hover strong {
+  color: var(--accent-hover);
+}
+@media (max-width: 1120px) {
+  .hero-links {
+    gap: 12px;
+  }
+  .hero-ghost,
+  .hero-links .btn {
+    font-size: 16px;
+  }
+}
+@media (max-width: 639px) {
+  .hero-inner {
+    padding-top: 34px;
+  }
+  .hero-stats-line {
+    display: grid;
+    grid-template-columns: 1fr 0.75fr 1.5fr;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+  .hero-stats-line a {
+    font-size: 12px;
+  }
+  .hero-socials a {
+    width: 35px;
+    height: 35px;
+  }
+  .hero-sticker {
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.55;
+    padding-top: 16px;
+  }
+  .hero-links {
+    padding-top: 20px;
+    gap: 10px;
+  }
+  .hero-links .btn,
+  .hero-ghost {
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .hero-links .btn {
+    padding-inline: 14px;
+  }
 }
 
-.hero-stats-line span[aria-hidden='true'] {
-  margin: 0 5px;
+@media (max-width: 379px) {
+  .hero-socials {
+    display: none;
+  }
 }
-
-/* ── Scene (right visual) ── */
 .hero-scene {
   position: relative;
   width: 100%;
-  max-width: 787px;
-  aspect-ratio: 787 / 558;
-  margin: 40px auto 0;
+  max-width: 650px;
+  min-width: 0;
+  padding: 96px 0 64px;
+  margin: 28px auto 0;
 }
-
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .hero-scene {
-    position: absolute;
-    bottom: 0;
-    left: calc(max(40px, 50% - 625px) + 573px);
-    width: min(787px, calc(100% - max(40px, 50% - 625px) - 573px));
-    max-width: none;
     margin: 0;
   }
 }
 
-/* Soft blue spotlight behind the screenshot card */
 .hero-scene::before {
   content: '';
   position: absolute;
@@ -654,7 +768,8 @@ onUnmounted(() => {
 
 .scene-grid {
   position: absolute;
-  inset: 0;
+  inset: -10% -12%;
+  mask-image: radial-gradient(ellipse, #000 35%, transparent 75%);
   background-image:
     radial-gradient(var(--grid-dot) 1.2px, transparent 1.3px),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -663,15 +778,6 @@ onUnmounted(() => {
     26px 26px,
     64px 64px,
     64px 64px;
-}
-
-@keyframes cloudDrift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(var(--dx, 24px));
-  }
 }
 
 .scene-graph {
@@ -720,48 +826,17 @@ onUnmounted(() => {
   }
 }
 
-.monitor-shot {
-  opacity: 0;
-  transition: opacity 0.7s ease;
-}
-
-.monitor-shot.is-active {
-  opacity: 1;
-}
-
-.bld-robot {
-  fill: #ffffff;
-  stroke: var(--ink);
-  stroke-width: 3.5;
-}
-
-.bld-visor {
-  fill: #141a2e;
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
-
-.bld-label {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  fill: #11182a;
-  letter-spacing: 0.08em;
-}
-
 .raft-panel {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  left: 7%;
-  top: 2%;
-  width: 86%;
   background: var(--bg-card);
-  border: var(--card-border);
+  border: 1px solid var(--border-hover);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-lg);
 }
 
 .raft-head {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -769,17 +844,37 @@ onUnmounted(() => {
   border-bottom: 1px solid var(--border);
 }
 
+.rotation-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #c379ec, #27c6b5);
+  transform-origin: left;
+  animation: rotation-progress linear forwards;
+  pointer-events: none;
+}
+@keyframes rotation-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .raft-hash {
   width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
-  background: var(--yellow);
+  background: var(--accent-glow);
   border-radius: 10px;
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 700;
-  color: #11182a;
+  color: var(--accent-hover);
   flex: 0 0 auto;
 }
 
@@ -793,9 +888,10 @@ onUnmounted(() => {
 .raft-pause {
   display: grid;
   place-items: center;
-  width: 24px;
+  width: 32px;
   height: 32px;
-  background: transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
   color: var(--accent);
 }
 
@@ -810,19 +906,23 @@ onUnmounted(() => {
   place-items: center;
   width: 30px;
   height: 32px;
-  color: var(--ink);
+  border-radius: 9px;
+  color: var(--text-muted);
   background: transparent;
 }
 
 .raft-window button::before {
   content: '';
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
   border: 1.5px solid currentColor;
 }
 
-.raft-window button:hover {
+.raft-window button:hover,
+.raft-pause:hover {
   color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .raft-window button[aria-pressed='true'] {
@@ -832,6 +932,7 @@ onUnmounted(() => {
 .raft-window button[aria-pressed='true']::before {
   background: currentColor;
   transform: scale(1.18);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .raft-window button:focus-visible {
@@ -839,28 +940,57 @@ onUnmounted(() => {
 }
 
 @media (pointer: coarse) {
-  .raft-window button {
+  .raft-window button,
+  .raft-pause {
     width: 40px;
     height: 44px;
   }
 }
 
 .raft-body {
+  touch-action: pan-y pinch-zoom;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   padding: 22px 24px 26px;
   overflow: hidden;
 }
 
 .raft-messages {
+  grid-area: 1 / 1;
+  justify-content: space-between;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+/* Reserve the tallest slide's space without exposing its links while hidden. */
+.raft-messages[inert] {
+  visibility: hidden;
+}
+
 .raft-msg {
   display: flex;
   gap: 14px;
-  align-items: flex-start;
+  align-items: center;
   text-align: left;
+  padding: 8px;
+  margin: -8px;
+  border-radius: 14px;
+  transition: background-color 0.18s ease;
+}
+.raft-msg:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.raft-msg:is(:hover, :focus-visible) strong {
+  color: var(--accent);
+}
+.raft-avatar {
+  transition: transform 0.25s var(--ease-spring);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .raft-msg:is(:hover, :focus-visible) .raft-avatar {
+    transform: translateY(-2px) rotate(-5deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -928,6 +1058,7 @@ onUnmounted(() => {
 }
 
 .raft-meta {
+  display: block;
   margin: 0;
   font-size: 16px;
   line-height: 1.3;
@@ -938,63 +1069,58 @@ onUnmounted(() => {
   font-weight: 700;
 }
 
-.raft-meta time {
+.raft-meta small {
   margin-left: 8px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
 
 .raft-msgtext {
+  display: block;
   margin: 3px 0 0;
-  font-size: 16.5px;
+  font-size: 15.5px;
   line-height: 1.45;
   color: var(--text-secondary);
 }
 
-.raft-deco {
-  position: absolute;
-  z-index: 3;
-  filter: drop-shadow(4px 4px 0 rgba(17, 24, 42, 0.85));
-  pointer-events: none;
+.out {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--text-muted);
 }
-
-.deco-tl {
-  top: -44px;
-  left: -26px;
-  width: 62px;
-  transform: rotate(-8deg);
+.raft-msg:hover .out {
+  color: var(--accent);
 }
-
-.deco-bl {
-  bottom: -26px;
-  left: -20px;
-  width: 56px;
-  transform: rotate(5deg);
+.lab-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  color: var(--accent-hover);
+  border-top: var(--card-border);
+  font-size: 14px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
 }
-
-.deco-br {
-  bottom: -30px;
-  right: -16px;
-  width: 60px;
-  transform: rotate(7deg);
+.lab-launch:hover {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
 }
-
 @media (max-width: 767px) {
   .hero-scene {
-    aspect-ratio: auto;
-    padding: 18px 0 44px;
+    padding: 62px 0 40px;
+    margin-top: 30px;
   }
-  .raft-panel {
-    position: relative;
-    left: 0;
-    top: 0;
-    width: 100%;
+  .out {
+    display: none;
   }
-  .raft-window button {
-    width: 26px;
-    height: 34px;
+  .raft-window button,
+  .raft-pause {
+    width: 34px;
+    height: 40px;
   }
   .raft-hash {
     width: 28px;
@@ -1013,55 +1139,47 @@ onUnmounted(() => {
   }
 
   .raft-head {
-    gap: 8px;
-    padding-inline: 12px;
+    gap: 6px;
+    padding: 9px 10px;
   }
 
   .raft-channel {
     font-size: 17px;
   }
-
-  .deco-tl {
-    width: 46px;
-    top: -32px;
-    left: -10px;
-  }
-
-  .deco-bl {
-    width: 42px;
-  }
-
-  .deco-br {
-    width: 46px;
-  }
 }
-
-@media (max-width: 374px) {
+@media (max-width: 379px) {
   .raft-hash {
     display: none;
+  }
+  .raft-msg {
+    gap: 10px;
+  }
+  .raft-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .raft-meta small {
+    display: none;
+  }
+  .raft-body {
+    padding-inline: 12px;
+  }
+  .raft-window button,
+  .raft-pause {
+    width: 31px;
+  }
+  .raft-head {
+    gap: 3px;
   }
   .raft-channel {
     font-size: 15px;
   }
 }
-.hero-ground {
-  height: 14px;
-  background: var(--accent);
-}
-
-.hero-fringe {
-  height: 60px;
-  background-color: var(--accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='60' viewBox='0 0 1920 60'%3E%3Cdefs%3E%3Cpattern id='p' width='96' height='60' patternUnits='userSpaceOnUse'%3E%3Crect x='0' y='20' width='48' height='18' fill='%23ffffff'/%3E%3Crect x='48' y='38' width='48' height='18' fill='%23ffffff'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1920' height='60' fill='%23045df3'/%3E%3Crect width='1920' height='60' fill='url(%23p)'/%3E%3C/svg%3E");
-  background-size: 1920px 60px;
-  background-repeat: repeat-x;
-  background-position: top center;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .scene-cloud,
-  .mascot,
-  .term-cursor {
+  .graph-edges line,
+  .graph-edges polyline,
+  .gn-pulse {
     animation: none;
   }
 }

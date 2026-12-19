@@ -6,6 +6,7 @@
         Stats &amp; <span class="text-cyan">activity.</span>
       </h2>
 
+      <GitHubYear />
       <div class="github-grid">
         <!-- Stats Card -->
         <div class="gh-card depth-card stats-card fade-in-up stagger-1" data-reveal>
@@ -182,6 +183,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import GitHubYear from '@/components/GitHubYear.vue'
 import {
   BarChart2 as LucideBarChart2,
   Flame as LucideFlame,

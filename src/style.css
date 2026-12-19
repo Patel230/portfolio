@@ -1,3 +1,18 @@
+/* Fontsource variable Latin subsets. Licenses are bundled alongside each font. */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-v5.3.1.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-latin-v5.3.1.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -14,7 +29,7 @@
   --bg-card-hover: #f6f5ff;
   --text-primary: #1d1c31;
   --text-secondary: #54536a;
-  --text-muted: #716f86;
+  --text-muted: #646278;
   --ink: #1d1c31;
   --accent: #625be7;
   --accent-hover: #4943c6;
@@ -27,9 +42,9 @@
   --cream: #fff7e7;
   --border: rgba(36, 34, 64, 0.1);
   --border-hover: rgba(98, 91, 231, 0.38);
-  --font-display: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Consolas, monospace;
   --glass-bg: rgba(255, 255, 255, 0.86);
   --glass-border: rgba(36, 34, 64, 0.1);
   --shadow-sm: 0 2px 6px rgba(36, 34, 64, 0.025), 0 12px 30px rgba(36, 34, 64, 0.065);
@@ -72,7 +87,7 @@
   --glow-opacity: 0.3;
   --accent: #b5a7ff;
   --accent-hover: #d0c7ff;
-  --accent-fill: #7864f2;
+  --accent-fill: #755ff0;
   --accent-glow: rgba(139, 103, 255, 0.2);
   --border: rgba(207, 194, 255, 0.13);
   --border-hover: rgba(181, 167, 255, 0.48);
@@ -104,9 +119,16 @@ html {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 body {
@@ -186,6 +208,42 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog.portfolio-modal {
+  margin: auto;
+  padding: 0;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: var(--card-border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  width: min(94vw, 600px);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+}
+dialog.portfolio-modal::backdrop {
+  background: rgba(9, 11, 30, 0.64);
+  backdrop-filter: blur(6px);
+}
+dialog.portfolio-modal button {
+  color: inherit;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.93rem;
+  font-weight: 650;
+  min-height: 42px;
+  min-width: 42px;
+  border-radius: 12px;
+}
+dialog.portfolio-modal button:hover {
+  background: var(--bg-tertiary);
 }
 
 main {
@@ -273,17 +331,15 @@ img {
   position: relative;
 }
 
-/* Eyebrow label above section titles (ansubkhan.com pattern):
-   small uppercase sans, blue by default, orange variant available. */
 .section-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.095em;
   color: var(--accent);
   margin-bottom: 14px;
 }
@@ -327,8 +383,8 @@ img {
 .section-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.08;
-  font-weight: 700;
+  line-height: 1.13;
+  font-weight: 680;
   color: var(--text-primary);
   margin-bottom: 48px;
   letter-spacing: -0.045em;
@@ -516,6 +572,12 @@ img {
    ============================================ */
 
 /* Scroll Reveal Animations */
+[data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 .fade-in {
   opacity: 0;
   transform: translateY(30px);
@@ -638,13 +700,6 @@ img {
   }
 }
 
-/* Desktop (1024px - 1439px) */
-@media (max-width: 1439px) and (min-width: 1024px) {
-  .container {
-    max-width: 960px;
-  }
-}
-
 /* Tablet (768px - 1023px) */
 @media (max-width: 1023px) and (min-width: 768px) {
   .container {
@@ -741,13 +796,6 @@ img {
   .btn {
     font-size: 0.75rem;
     padding: 8px 12px;
-  }
-}
-
-/* iPad Pro / Large Tablets in Landscape */
-@media (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
-  .container {
-    max-width: 900px;
   }
 }
 

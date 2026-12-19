@@ -9,7 +9,7 @@
           </h2>
         </div>
         <router-link to="/gallery" class="gallery-more-link">
-          All gallery
+          Full gallery
           <LucideArrowRight :size="18" aria-hidden="true" />
         </router-link>
       </div>
@@ -38,7 +38,12 @@
                 @error="handleImageError"
               />
             </span>
-            <span class="gallery-name">{{ project.name }}</span>
+            <span class="gallery-name"
+              >{{ project.name }}
+              <span class="image-count" aria-hidden="true">
+                <Images :size="15" />{{ project.images.length }}
+              </span>
+            </span>
           </button>
         </li>
       </TransitionGroup>
@@ -52,7 +57,7 @@
 import { onMounted, ref } from 'vue'
 import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
-import { ArrowRight as LucideArrowRight } from 'lucide-vue-next'
+import { ArrowRight as LucideArrowRight, Images } from 'lucide-vue-next'
 
 // Home shows only the first 9 gallery projects. Load the full dataset
 // lazily so its 38 projects / 428 captions don't bloat the initial Home
@@ -170,8 +175,11 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .gallery-name {
-  display: block;
-  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 4px 0;
   font-size: 17px;
   line-height: 24px;
   font-weight: 600;
@@ -179,7 +187,16 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   transition: color 0.15s ease-out;
 }
 
-.gallery-item:hover .gallery-name {
+.image-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-item:is(:hover, :focus-visible) .gallery-name {
   color: var(--accent-hover);
 }
 

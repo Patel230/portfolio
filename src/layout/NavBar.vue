@@ -95,6 +95,24 @@
           </div>
         </div>
 
+        <button
+          class="nav-link palette-trigger"
+          type="button"
+          aria-label="Open command palette"
+          aria-keyshortcuts="Meta+k Control+k"
+          @click="palette?.open()"
+        >
+          <Search :size="17" aria-hidden="true" /><span>Search</span><kbd>⌘ K</kbd>
+        </button>
+        <a
+          class="nav-link resume-link"
+          href="/lakshman-patel-resume.pdf"
+          download
+          title="Download résumé (PDF)"
+          @click="resetMenu"
+        >
+          <Download :size="17" aria-hidden="true" />Résumé
+        </a>
         <a
           :href="contactLink"
           class="nav-link contact-nav-link"
@@ -145,12 +163,15 @@
       </div>
     </div>
   </nav>
+  <CommandPalette ref="palette" @opening="resetMenu" />
 </template>
 
 <script setup>
 import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { ChevronDown, Moon, Sun } from 'lucide-vue-next'
+import { ChevronDown, Download, Moon, Sun, Search } from 'lucide-vue-next'
+import CommandPalette from '@/components/CommandPalette.vue'
+const palette = ref(/** @type {InstanceType<typeof CommandPalette>|null} */ (null))
 import { useFocusTrap } from '@/composables/useFocusTrap.js'
 import { scrollBehavior } from '@/utils/motion.js'
 
@@ -207,6 +228,7 @@ const navGroups = [
     items: [
       { type: 'section', id: 'projects', label: 'Projects' },
       { type: 'route', to: '/creations', label: 'Creations' },
+      { type: 'route', to: '/lab', label: 'Engineering lab' },
       { type: 'route', to: '/gallery', label: 'Gallery' }
     ]
   },
@@ -442,6 +464,29 @@ watch(
 </script>
 
 <style scoped>
+.resume-link,
+.palette-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.palette-trigger kbd {
+  font: 600 0.76rem var(--font-mono);
+  padding: 3px 5px;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border-radius: 5px;
+}
+@media (min-width: 1024px) {
+  .palette-trigger span {
+    display: none;
+  }
+}
+@media (max-width: 1120px) {
+  .palette-trigger kbd {
+    display: none;
+  }
+}
 .navbar {
   position: fixed;
   top: 0;
@@ -910,6 +955,19 @@ watch(
   .nav-link {
     font-size: 1rem;
     padding: 8px 2px;
+  }
+}
+
+@media (max-width: 359px) {
+  .navbar-content {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .logo {
+    gap: 8px;
+  }
+  .logo-name {
+    font-size: 16px;
   }
 }
 
