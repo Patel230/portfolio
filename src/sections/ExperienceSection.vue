@@ -5,6 +5,7 @@
       <h2 id="experience-heading" class="section-title fade-in-up" data-reveal>
         Where I've <span class="text-cyan">worked.</span>
       </h2>
+      <EngineeringImpact />
       <div class="timeline">
         <article
           v-for="(job, index) in jobs"
@@ -45,6 +46,7 @@
 </template>
 
 <script setup>
+import EngineeringImpact from '@/components/EngineeringImpact.vue'
 const jobs = [
   {
     role: 'AI/ML Infrastructure & Agent Systems Engineer',

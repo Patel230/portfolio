@@ -153,7 +153,8 @@ onMounted(async () => {
     const w = window.innerWidth
     const h = window.innerHeight
     if (!w || !h) return
-    const scale = w < 700 ? 0.58 : 0.76
+    // Keep small geometry crisp on phones and cap the cost of full-screen rendering.
+    const scale = Math.min(1, Math.sqrt(1200000 / (w * h)))
     renderer.setSize(Math.max(1, Math.floor(w * scale)), Math.max(1, Math.floor(h * scale)), false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -192,8 +193,14 @@ onMounted(async () => {
     renderer.render(scene, camera)
   }
 
+  const frameInterval = 1000 / 30
+  let nextFrame = 0
   function loop(now) {
-    if (now - previousFrame >= 1000 / 30) renderFrame(now)
+    if (now >= nextFrame) {
+      renderFrame(now)
+      // Keep fractional frame time so a 60 Hz display doesn't regularly skip a tick.
+      nextFrame = now + frameInterval - ((now - nextFrame) % frameInterval)
+    }
     rafId = requestAnimationFrame(loop)
   }
 
@@ -206,6 +213,7 @@ onMounted(async () => {
       rafId = 0
     } else if (!reducedMotion && !rafId) {
       previousFrame = 0
+      nextFrame = 0
       rafId = requestAnimationFrame(loop)
     }
   }

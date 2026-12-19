@@ -26,7 +26,7 @@
             experiments.
           </span>
           <span class="promo-btn">
-            Explore the lab
+            Visit RiverRaftLabs
             <LucideArrowRight :size="17" aria-hidden="true" />
           </span>
         </span>
@@ -38,8 +38,8 @@
         </span>
         <p class="promo-eyebrow">Open source, by Lakshman</p>
         <p class="promo-big">Reflect. Relay.<br />Trace. Vaultly.</p>
-        <a class="promo-pillbtn" href="#projects">
-          See the projects
+        <a class="promo-pillbtn" href="#opensource">
+          View contributions
           <span class="promo-pillbtn-arrow" aria-hidden="true"
             ><LucideArrowRight :size="14"
           /></span>
