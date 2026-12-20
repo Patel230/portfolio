@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <Transition name="lightbox">
+    <Transition name="lightbox" @before-leave="deactivateDialog">
       <div
         v-if="lightboxOpen"
         ref="lightboxRef"
@@ -16,6 +16,30 @@
         </button>
 
         <div v-if="currentProject" class="lightbox-content">
+          <div class="share-tools">
+            <button type="button" class="copy-link" aria-live="polite" @click="copyLink">
+              <Check v-if="copied" :size="17" aria-hidden="true" />
+              <Link2 v-else :size="17" aria-hidden="true" />
+              {{ copied ? 'Link copied' : 'Copy link' }}
+            </button>
+            <a
+              :href="currentProject.images[carouselIndex].src"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Maximize2 :size="16" aria-hidden="true" /> Full size
+            </a>
+          </div>
+          <input
+            v-if="manual"
+            ref="manualInput"
+            class="manual-link"
+            aria-label="Screenshot link to copy"
+            readonly
+            :value="shareUrl"
+            @keydown.left.stop
+            @keydown.right.stop
+          />
           <div class="lightbox-header">
             <h3 class="lightbox-title">
               {{ currentProject.name }}
@@ -100,10 +124,14 @@
 </template>
 
 <script setup>
+import { computed, nextTick, ref, watch } from 'vue'
 import { useLightbox } from '@/composables/useLightbox.js'
 import { carouselSrcset, thumbSrc } from '@/utils/galleryImages.js'
 import {
   X as LucideX,
+  Link2,
+  Maximize2,
+  Check,
   ChevronLeft as LucideChevronLeft,
   ChevronRight as LucideChevronRight
 } from 'lucide-vue-next'
@@ -131,7 +159,49 @@ const {
   handleImageError
 } = useLightbox(() => props.projects)
 
-defineExpose({ open: openLightbox })
+const emit = defineEmits(['close', 'change'])
+const copied = ref(false)
+const manual = ref(false)
+const manualInput = ref(/** @type {HTMLInputElement | null} */ (null))
+const shareUrl = computed(() => {
+  const url = new URL('/gallery', window.location.origin)
+  url.searchParams.set('project', currentProject.value.id)
+  url.searchParams.set('image', String(carouselIndex.value + 1))
+  return url.href
+})
+
+watch([lightboxOpen, currentProject, carouselIndex], () => {
+  copied.value = false
+  manual.value = false
+  if (lightboxOpen.value) emit('change', currentProject.value.id, carouselIndex.value + 1)
+})
+watch(lightboxOpen, open => {
+  if (!open) emit('close')
+})
+
+// The fade-out can outlast the focus trap. Release modal semantics immediately.
+function deactivateDialog(dialog) {
+  dialog.setAttribute('inert', '')
+  dialog.removeAttribute('aria-modal')
+}
+
+async function copyLink() {
+  const url = shareUrl.value
+  try {
+    await navigator.clipboard.writeText(url)
+    if (url === shareUrl.value && lightboxOpen.value) {
+      copied.value = true
+      manual.value = false
+    }
+  } catch {
+    if (!lightboxOpen.value || url !== shareUrl.value) return
+    manual.value = true
+    await nextTick()
+    manualInput.value?.select()
+  }
+}
+
+defineExpose({ open: openLightbox, isOpen: lightboxOpen })
 </script>
 
 <style scoped>
@@ -170,7 +240,48 @@ defineExpose({ open: openLightbox })
   width: 100%;
   max-width: 900px;
   margin: auto;
-  padding: 5rem 1rem 2rem;
+  padding: 1rem 1rem 2rem;
+  min-width: 0;
+}
+
+.share-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 16px;
+  padding-inline: 64px;
+  justify-content: center;
+}
+
+.share-tools button,
+.share-tools a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  min-height: 44px;
+  background: #242e45;
+  border: 1px solid #56627d;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.share-tools button:hover,
+.share-tools a:hover {
+  background: #384564;
+}
+
+.manual-link {
+  display: block;
+  margin: 0 auto 16px;
+  width: min(100%, 32rem);
+  padding: 10px;
+  background: white;
+  color: #11182a;
+  border-radius: 8px;
 }
 
 .lightbox-header {
@@ -368,13 +479,23 @@ defineExpose({ open: openLightbox })
 }
 
 @media (max-width: 767px) {
+  .share-tools {
+    padding: 0;
+  }
+
+  .share-tools button,
+  .share-tools a {
+    padding-inline: 9px;
+    font-size: 0.8125rem;
+  }
+
   .lightbox-close {
     min-width: 44px;
     min-height: 44px;
   }
 
   .lightbox-content {
-    padding-inline: 12px;
+    padding: 5.5rem 12px 2rem;
   }
 
   .lightbox-header {

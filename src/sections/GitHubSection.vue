@@ -3,9 +3,26 @@
     <div class="container">
       <span class="section-label fade-in-up text-cyan" data-reveal>GitHub</span>
       <h2 id="github-heading" class="section-title fade-in-up" data-reveal>
-        Stats &amp; <span class="text-cyan">activity.</span>
+        Releases &amp; <span class="text-cyan">activity.</span>
       </h2>
 
+      <div class="release-list" aria-label="Selected GitHub releases" role="group">
+        <a
+          v-for="project in releases"
+          :key="project.title"
+          :href="project.link + '/releases/tag/' + project.release"
+          target="_blank"
+          rel="noopener noreferrer"
+          :style="{ '--tint': project.color }"
+        >
+          <span class="release-title"
+            ><GitBranch :size="18" aria-hidden="true" />{{ project.title }}
+            <small>{{ project.release }}</small
+            ><LucideArrowUpRight class="out" :size="17" aria-hidden="true"
+          /></span>
+          <span>{{ project.note }}</span>
+        </a>
+      </div>
       <GitHubYear />
       <div class="github-grid">
         <!-- Stats Card -->
@@ -187,6 +204,7 @@ import GitHubYear from '@/components/GitHubYear.vue'
 import {
   BarChart2 as LucideBarChart2,
   Flame as LucideFlame,
+  GitBranch,
   Code2 as LucideCode2,
   Link as LucideLink,
   ExternalLink as LucideExternalLink,
@@ -198,6 +216,16 @@ import {
   Building2 as LucideBuilding2
 } from 'lucide-vue-next'
 import { githubOrgs, githubLinks } from '@/data/github.js'
+
+import { projects } from '@/data/projects.js'
+
+const notes = new Map([
+  ['Reflect', 'Configure plugin profiles and manage running services from the terminal.'],
+  ['Relay', 'Connect model providers through one API for routing, streaming and retries.']
+])
+const releases = projects
+  .filter(p => notes.has(p.title) && p.release && p.link?.startsWith('https://github.com/'))
+  .map(p => ({ ...p, note: notes.get(p.title) }))
 
 const statsLoaded = ref(false)
 const statsError = ref(false)
@@ -226,10 +254,48 @@ const linkIcons = {
   background-color: transparent;
 }
 
-.title-icon {
-  color: #9ca3af;
-  width: 28px;
-  height: 28px;
+.release-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.release-list a {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--tint) 8%, var(--bg-card)),
+    var(--bg-card)
+  );
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 20px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.release-list a:is(:hover, :focus-visible) {
+  border-color: var(--tint);
+}
+.release-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.release-title small {
+  font: 600 0.78rem var(--font-mono);
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 15%, var(--bg-card));
+}
+.release-title svg:first-child {
+  color: color-mix(in srgb, var(--tint) 72%, var(--text-primary));
+}
+.release-title .out {
+  margin-left: auto;
 }
 
 /* ── Grid layout ── */

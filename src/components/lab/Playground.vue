@@ -4,8 +4,8 @@
       <span class="lab-label"><Bot :size="20" />Local AI playground</span>
       <h2>What are you trying to build?</h2>
       <p>
-        Describe a task to find a tool and try a small example. This demo uses TF-IDF to match your
-        words to three case studies. Everything runs in this tab.
+        Describe a task to find a case study and try an example. This demo uses TF-IDF to match your
+        words to {{ studies.length }} case studies. Everything runs in this tab.
       </p>
       <form @submit.prevent="run">
         <label for="prompt">Your task</label>
@@ -44,12 +44,12 @@
                 ? 'Matched ' + match.terms.join(', ')
                 : task
                   ? 'No matching terms found.'
-                  : 'GraphDone, Reflect and Trace'
+                  : studies.map(study => study.title).join(', ')
             }}
           </p>
         </li>
         <li>
-          <strong>{{ match?.study.title || 'Recommend a tool' }}</strong>
+          <strong>{{ match?.study.title || 'Find a case study' }}</strong>
           <template v-if="match"
             ><p>{{ match.study.decision }}</p>
             <router-link
@@ -62,7 +62,7 @@
             {{
               task
                 ? 'Try a more specific term like “rewind”, “models” or “dependencies”.'
-                : 'Run a task to see the recommendation.'
+                : 'Run a task to see the closest match.'
             }}
           </p>
         </li>

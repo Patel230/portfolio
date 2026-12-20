@@ -12,7 +12,7 @@ export const pageMetadata = {
   '/lab': {
     title: 'Engineering Lab | Lakshman Patel',
     description:
-      'Try a local AI workflow, explore three engineering case studies and their architecture, or navigate the portfolio from a terminal.',
+      'Explore engineering case studies on AI agents and autonomous tractors. Try interactive workflows, architecture diagrams and a local terminal.',
     ogImage: DEFAULT_SHARE_IMAGE
   },
   '/gallery': {

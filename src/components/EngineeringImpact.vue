@@ -2,9 +2,14 @@
   <div id="impact" ref="panel" class="impact">
     <header>
       <h3>Engineering impact <span>at Monarch Tractor</span></h3>
-      <a href="/lakshman-patel-resume.pdf" download
-        ><Download :size="17" />Download résumé <small>PDF</small></a
-      >
+      <div class="actions">
+        <router-link to="/lab?view=cases&project=monarch"
+          ><BookOpen :size="17" aria-hidden="true" />Fleet monitoring case study</router-link
+        >
+        <a href="/lakshman-patel-resume.pdf" download
+          ><Download :size="17" />Download résumé <small>PDF</small></a
+        >
+      </div>
     </header>
     <dl>
       <div v-for="m in metrics" :key="m.label">
@@ -20,7 +25,7 @@
 </template>
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { Download } from 'lucide-vue-next'
+import { Download, BookOpen } from 'lucide-vue-next'
 import { prefersReducedMotion } from '@/utils/motion.js'
 const metrics = [
   { value: 100, suffix: '+', label: 'Autonomous tractors supported' },
@@ -57,11 +62,15 @@ onUnmounted(() => {
   margin-bottom: 32px;
 }
 header,
+.actions,
 a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
+}
+.actions {
+  column-gap: 22px;
 }
 header {
   justify-content: space-between;

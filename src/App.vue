@@ -54,14 +54,17 @@ let cancelBackgroundLoad
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 const finePointer = window.matchMedia('(pointer: fine)')
 const pointerEffects = ref(false)
+const connection = /** @type {Navigator & {connection?: EventTarget & {saveData?: boolean}}} */ (
+  navigator
+).connection
 
 function scheduleBackground() {
   cancelBackgroundLoad?.()
-  if (!route.name || motionPreference.matches) {
+  if (!route.name || motionPreference.matches || connection?.saveData) {
     showBackground.value = false
     return
   }
-  if (showBackground.value) return
+  if (showBackground.value || document.hidden) return
 
   const show = () => {
     showBackground.value = true
@@ -79,12 +82,16 @@ function scheduleBackground() {
 onMounted(() => {
   stopBackgroundWatch = watch(() => route.name, scheduleBackground, { immediate: true })
   motionPreference.addEventListener('change', scheduleBackground)
+  connection?.addEventListener?.('change', scheduleBackground)
+  document.addEventListener('visibilitychange', scheduleBackground)
 })
 
 onUnmounted(() => {
   stopBackgroundWatch?.()
   cancelBackgroundLoad?.()
   motionPreference.removeEventListener('change', scheduleBackground)
+  connection?.removeEventListener?.('change', scheduleBackground)
+  document.removeEventListener('visibilitychange', scheduleBackground)
 })
 
 useScrollReveal('[data-reveal]')

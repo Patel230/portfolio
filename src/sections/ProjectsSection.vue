@@ -8,73 +8,106 @@
             Selected projects
           </p>
           <h2 id="projects-heading" class="section-title">
-            Behind the <span class="text-blue">builds.</span>
+            Engineering <span class="text-blue">case studies.</span>
           </h2>
         </div>
         <div class="projects-head-right">
           <router-link to="/creations" class="projects-more-link">
-            All 30+ creations
+            All {{ pocs.length }} creations
             <LucideArrowRight :size="18" aria-hidden="true" />
           </router-link>
         </div>
       </div>
 
-      <ul class="project-rows" :aria-label="`${featuredProjects.length} featured projects`">
-        <li v-for="project in featuredProjects" :key="project.title" data-reveal class="fade-in-up">
-          <article class="project-row" :style="{ '--project-color': project.color }">
-            <div class="row-thumb">
-              <img
-                :src="project.thumb"
-                alt=""
-                width="640"
-                height="400"
-                loading="lazy"
-                decoding="async"
-                class="row-thumb-img"
-                @error="handleImageError"
-              />
-            </div>
-            <div class="row-main">
-              <div class="stack">
-                <span v-for="tag in project.tech.slice(0, 2)" :key="tag">{{ tag }}</span>
+      <template v-for="group in projectGroups" :key="group.label">
+        <h3 v-if="group.compact" class="extra-heading">{{ group.label }}</h3>
+        <ul class="project-rows" :aria-label="group.label">
+          <li v-for="project in group.items" :key="project.title" data-reveal class="fade-in-up">
+            <article
+              class="project-row"
+              :class="{ compact: !project.study }"
+              :style="{ '--project-color': project.color }"
+            >
+              <div class="row-thumb">
+                <img
+                  :src="project.thumb"
+                  alt=""
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                  class="row-thumb-img"
+                  @error="handleImageError"
+                />
+                <button
+                  v-if="project.galleryId && galleries.has(project.galleryId)"
+                  type="button"
+                  class="open-preview"
+                  :aria-label="'Preview ' + project.title + ' gallery'"
+                  @click="lightbox?.open(galleries.get(project.galleryId), $event.currentTarget)"
+                >
+                  <span
+                    ><Images :size="15" aria-hidden="true" />{{
+                      galleries.get(project.galleryId).images.length
+                    }}</span
+                  >
+                </button>
               </div>
-              <h3 class="row-title">
-                <a :href="project.link || undefined" target="_blank" rel="noopener noreferrer">{{
-                  project.title
-                }}</a>
-                <small v-if="project.release">{{ project.release }}</small>
-              </h3>
-              <p class="row-desc">{{ project.description }}</p>
-            </div>
-            <div class="row-meta">
-              <router-link
-                v-if="project.study"
-                :to="{ path: '/lab', query: { view: 'cases', project: project.study.id } }"
-                :aria-label="'Read ' + project.title + ' case study'"
-              >
-                <BookOpen :size="16" aria-hidden="true" />Case study
-              </router-link>
-              <button
-                v-else-if="project.galleryId && galleries.has(project.galleryId)"
-                type="button"
-                :aria-label="'View ' + project.title + ' screenshots'"
-                @click="lightbox?.open(galleries.get(project.galleryId), $event.currentTarget)"
-              >
-                <Images :size="16" aria-hidden="true" />Screenshots
-              </button>
-              <a
-                :href="project.link || undefined"
-                target="_blank"
-                rel="noopener noreferrer"
-                :aria-label="'Open ' + project.title + (project.isRepo ? ' on GitHub' : ' website')"
-              >
-                {{ project.isRepo ? 'GitHub' : 'Visit site' }}
-                <ArrowUpRight :size="16" aria-hidden="true" />
-              </a>
-            </div>
-          </article>
-        </li>
-      </ul>
+              <div class="row-main">
+                <div v-if="project.study" class="stack">
+                  <strong>{{ project.study.focus }}</strong>
+                  <span v-for="tag in project.tech.slice(0, 2)" :key="tag">{{ tag }}</span>
+                </div>
+                <h3 class="row-title">
+                  <router-link
+                    v-if="project.study"
+                    :to="{ path: '/lab', query: { view: 'cases', project: project.study.id } }"
+                    >{{ project.title }}</router-link
+                  >
+                  <a
+                    v-else
+                    :href="project.link || undefined"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ project.title }}</a
+                  >
+                  <small v-if="project.release">{{ project.release }}</small>
+                </h3>
+                <p v-if="project.study" class="row-desc">{{ project.study.outcome }}</p>
+                <p v-else class="row-desc">{{ project.description }}</p>
+              </div>
+              <div class="row-meta">
+                <router-link
+                  v-if="project.study"
+                  :to="{ path: '/lab', query: { view: 'cases', project: project.study.id } }"
+                  :aria-label="'Read ' + project.title + ' case study'"
+                >
+                  <BookOpen :size="16" aria-hidden="true" />Case study
+                </router-link>
+                <button
+                  v-else-if="project.galleryId && galleries.has(project.galleryId)"
+                  type="button"
+                  :aria-label="'View ' + project.title + ' screenshots'"
+                  @click="lightbox?.open(galleries.get(project.galleryId), $event.currentTarget)"
+                >
+                  <Images :size="16" aria-hidden="true" />Screenshots
+                </button>
+                <a
+                  :href="project.link || undefined"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :aria-label="
+                    'Open ' + project.title + (project.isRepo ? ' on GitHub' : ' website')
+                  "
+                >
+                  {{ project.isRepo ? 'GitHub' : 'Visit site' }}
+                  <ArrowUpRight :size="16" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </template>
       <ProjectLightbox ref="lightbox" :projects="[...galleries.values()]" />
       <BuildUpdates />
     </div>
@@ -83,6 +116,7 @@
 
 <script setup>
 import BuildUpdates from '@/components/BuildUpdates.vue'
+import { pocs } from '@/data/pocs.js'
 import { projects } from '@/data/projects.js'
 import { onMounted, shallowRef, ref } from 'vue'
 import { studies } from '@/data/lab.js'
@@ -103,14 +137,25 @@ const featuredProjects = projects
     study: studies.find(s => s.title === project.title),
     isRepo: project.link?.startsWith('https://github.com/')
   }))
-  .sort((a, b) => Number(!!b.study) - Number(!!a.study))
+const projectGroups = [
+  {
+    label: 'Engineering case studies',
+    compact: false,
+    items: featuredProjects.filter(project => project.study)
+  },
+  {
+    label: 'More projects',
+    compact: true,
+    items: featuredProjects.filter(project => !project.study)
+  }
+]
 const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox>|null} */ (null))
 const galleries = shallowRef(new Map())
 onMounted(async () => {
   const { galleryProjects } = await import('@/data/gallery.js')
   galleries.value = new Map(
     galleryProjects
-      .filter(g => featuredProjects.some(p => !p.study && p.galleryId === g.id))
+      .filter(g => featuredProjects.some(p => p.galleryId === g.id))
       .map(g => [g.id, g])
   )
 })
@@ -239,6 +284,31 @@ onMounted(async () => {
   border-radius: 12px 12px 0 0;
   box-shadow: 0 12px 30px #14113557;
 }
+.open-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+}
+.open-preview:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+.open-preview span {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #11182a;
+  color: white;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
 .row-main {
   flex: 1;
   padding: 20px;
@@ -252,6 +322,11 @@ onMounted(async () => {
   align-items: center;
   gap: 7px;
   flex-wrap: wrap;
+}
+.stack strong {
+  font-size: 0.83rem;
+  color: color-mix(in srgb, var(--project-color) 58%, var(--text-primary));
+  margin-right: auto;
 }
 .stack span {
   font-size: 0.74rem;
@@ -302,6 +377,73 @@ onMounted(async () => {
   min-height: 44px;
   background: none;
 }
+.extra-heading {
+  margin: 34px 0 14px;
+  font-size: 1.34rem;
+  letter-spacing: -0.03em;
+}
+.compact {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  padding: 14px 14px 0;
+}
+.compact .row-main {
+  padding: 0;
+}
+.compact .row-title {
+  font-size: 1.07rem;
+  margin: 0 0 5px;
+}
+.compact .row-desc {
+  font-size: 0.86rem;
+}
+.compact .row-meta {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 0;
+}
+.compact .row-thumb {
+  border-radius: 10px;
+  aspect-ratio: 1.15;
+}
+.compact .row-thumb-img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-position: left top;
+}
+.compact .open-preview span {
+  display: none;
+}
+.compact .open-preview:focus-visible {
+  border-radius: inherit;
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .project-rows {
+    grid-template-columns: 1fr;
+  }
+  .project-row:not(.compact) {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .project-row:not(.compact) .row-thumb {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  .project-row:not(.compact) .row-thumb-img {
+    height: 87%;
+  }
+  .compact {
+    grid-template-columns: 20% 1fr;
+  }
+  .compact .row-thumb {
+    aspect-ratio: 1.8;
+  }
+}
 .row-meta a:last-child {
   color: var(--text-secondary);
   margin-left: auto;
@@ -310,12 +452,6 @@ onMounted(async () => {
 .row-title a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-@media (min-width: 640px) {
-  .project-rows {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
 }
 @media (min-width: 1024px) {
   .project-rows {
