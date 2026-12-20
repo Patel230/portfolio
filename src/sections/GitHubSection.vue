@@ -17,8 +17,10 @@
         >
           <span class="release-title"
             ><GitBranch :size="18" aria-hidden="true" />{{ project.title }}
-            <small>{{ project.release }}</small
-            ><LucideArrowUpRight class="out" :size="17" aria-hidden="true"
+            <small>{{ project.release }}</small><LucideArrowUpRight
+              class="out"
+              :size="17"
+              aria-hidden="true"
           /></span>
           <span>{{ project.note }}</span>
         </a>
