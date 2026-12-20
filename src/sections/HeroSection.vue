@@ -168,8 +168,7 @@
                 </span>
                 <span>
                   <span class="raft-meta">
-                    <strong>{{ msg.name }}</strong
-                    ><small>{{ msg.category }}</small>
+                    <strong>{{ msg.name }}</strong><small>{{ msg.category }}</small>
                   </span>
                   <span class="raft-msgtext">{{ msg.text }}</span>
                 </span>
