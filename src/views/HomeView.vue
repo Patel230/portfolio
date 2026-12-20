@@ -2,11 +2,11 @@
   <div class="home">
     <HeroSection />
     <ProjectsSection />
-    <PromoBannersSection />
-    <GallerySection />
     <AboutSection />
     <ExperienceSection />
     <SkillsSection />
+    <GallerySection />
+    <PromoBannersSection />
     <OpenSourceSection />
     <GitHubSection />
     <PortfolioStackSection />

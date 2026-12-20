@@ -6,9 +6,10 @@
         Stats &amp; <span class="text-cyan">activity.</span>
       </h2>
 
+      <GitHubYear />
       <div class="github-grid">
         <!-- Stats Card -->
-        <div v-tilt="5" class="gh-card depth-card stats-card fade-in-up stagger-1" data-reveal>
+        <div class="gh-card depth-card stats-card fade-in-up stagger-1" data-reveal>
           <div class="card-header">
             <span class="card-icon">
               <LucideBarChart2 :size="18" aria-hidden="true" />
@@ -46,7 +47,7 @@
         </div>
 
         <!-- Streak Card -->
-        <div v-tilt="5" class="gh-card depth-card streak-card fade-in-up stagger-2" data-reveal>
+        <div class="gh-card depth-card streak-card fade-in-up stagger-2" data-reveal>
           <div class="card-header">
             <span class="card-icon">
               <LucideFlame :size="18" aria-hidden="true" />
@@ -75,7 +76,7 @@
         </div>
 
         <!-- Organizations Card -->
-        <div v-tilt="5" class="gh-card depth-card orgs-card fade-in-up stagger-4" data-reveal>
+        <div class="gh-card depth-card orgs-card fade-in-up stagger-4" data-reveal>
           <div class="card-header">
             <span class="card-icon">
               <LucideBuilding2 :size="18" aria-hidden="true" />
@@ -121,7 +122,7 @@
         </div>
 
         <!-- Quick Links Card -->
-        <div v-tilt="5" class="gh-card depth-card links-card fade-in-up stagger-5" data-reveal>
+        <div class="gh-card depth-card links-card fade-in-up stagger-5" data-reveal>
           <div class="card-header">
             <span class="card-icon">
               <LucideLink :size="18" aria-hidden="true" />
@@ -148,7 +149,7 @@
         </div>
 
         <!-- Top Languages Card -->
-        <div v-tilt="5" class="gh-card depth-card langs-card fade-in-up stagger-3" data-reveal>
+        <div class="gh-card depth-card langs-card fade-in-up stagger-3" data-reveal>
           <div class="card-header">
             <span class="card-icon">
               <LucideCode2 :size="18" aria-hidden="true" />
@@ -182,6 +183,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import GitHubYear from '@/components/GitHubYear.vue'
 import {
   BarChart2 as LucideBarChart2,
   Flame as LucideFlame,
@@ -260,7 +262,7 @@ const linkIcons = {
 
 /* ── Shared card base ── */
 .gh-card {
-  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
   padding: 24px;
@@ -279,7 +281,7 @@ const linkIcons = {
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--depth-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s var(--ease-spring);
@@ -300,14 +302,13 @@ const linkIcons = {
 .card-icon {
   background-color: color-mix(in srgb, var(--depth-accent) 24%, var(--bg-card));
   color: var(--text-primary);
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow-hard);
+  border: 1px solid color-mix(in srgb, var(--depth-accent) 20%, var(--border));
   width: 32px;
   height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 10px;
   flex-shrink: 0;
 }
 
@@ -392,9 +393,9 @@ const linkIcons = {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background-color: color-mix(in srgb, var(--depth-accent) 13%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   border: var(--card-border);
-  border-radius: 6px;
+  border-radius: 12px;
   transition:
     translate 0.2s var(--ease-spring),
     box-shadow 0.2s ease-out,
@@ -409,17 +410,15 @@ const linkIcons = {
 }
 
 .ql-icon {
-  background-color: color-mix(in srgb, var(--depth-accent) 28%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 16%, var(--bg-card));
   color: var(--text-primary);
-  border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shadow-hard);
-  transform: rotate(-3deg);
+  border: 1px solid color-mix(in srgb, var(--depth-accent) 20%, var(--border));
   width: 30px;
   height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 9px;
   flex-shrink: 0;
 }
 
@@ -446,13 +445,13 @@ const linkIcons = {
 }
 
 .org-item {
-  background-color: color-mix(in srgb, var(--depth-accent) 13%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
   border: var(--card-border);
-  border-radius: 6px;
+  border-radius: 12px;
   transition:
     translate 0.2s var(--ease-spring),
     box-shadow 0.2s ease-out,
@@ -467,9 +466,8 @@ const linkIcons = {
 .org-avatar {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
-  border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--shadow-hard);
+  border-radius: 10px;
+  border: 1px solid var(--border);
   flex-shrink: 0;
   object-fit: cover;
 }

@@ -6,16 +6,10 @@
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <!-- Preload critical above-fold image -->
+    <!-- Preload the two variable fonts used above the fold. -->
+    <link rel="preload" href="/fonts/geist-latin-v5.3.1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono-latin-v5.3.1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/lakshman.jpg" fetchpriority="high" />
-    <link rel="preload" href="/fonts/pixelify-sans-v3-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Non-blocking font loading (no inline JS — CSP compliant) -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" as="style" id="font-preload" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
     
     <!-- Primary Meta Tags -->
     <title>__PAGE_TITLE__</title>
@@ -124,7 +118,7 @@
       html { background-color: #f3f2ee; }
       body {
         margin: 0;
-        font-family: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
         background-color: #ffffff;
         color: #141414;
       }
@@ -185,7 +179,6 @@
     </div>
     
     <div id="app"></div>
-    <script src="/font-loader.js" defer></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

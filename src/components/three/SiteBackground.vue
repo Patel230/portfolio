@@ -6,29 +6,11 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { prefersReducedMotion } from '@/utils/motion.js'
 
-// Site-wide animated Three.js background: flat-shaded pixel cubes with
-// ink edges clustered toward the viewport edges (so text stays clear),
-// plus twinkling pixel sparkles, all drifting with pointer parallax.
-// Rendered at reduced internal resolution and upscaled pixelated for the
-// chunky look. Three.js is lazy-loaded (dynamic import) so it never
-// blocks first paint; the loop auto-pauses when the tab is hidden (rAF)
-// and renders a single static frame under reduced motion.
+// Keep the artwork in one fixed, non-interactive background on every route.
 const canvasRef = ref(/** @type {HTMLCanvasElement | null} */ (null))
 
-const PALETTE = [
-  '#045df3',
-  '#2f7bff',
-  '#ec4899',
-  '#8b5cf6',
-  '#06b6d4',
-  '#ffbedc',
-  '#fdd70d',
-  '#e17e1b',
-  '#22c55e',
-  '#fef8e5'
-]
+const PALETTE = ['#625be7', '#9a67e7', '#ec7f98', '#55bba3', '#f0b84f', '#75b7e9']
 
-// Deterministic pseudo-random so the field is stable between renders.
 function mulberry32(seed) {
   return function () {
     seed |= 0
@@ -50,176 +32,222 @@ onMounted(async () => {
   try {
     THREE = await import('three')
   } catch {
-    return // WebGL/Three unavailable — pages still work without the bg
+    return
   }
   if (!canvas.isConnected) return
 
+  if (!canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' }))
+    return
   let renderer
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false })
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power'
+    })
   } catch {
     return
   }
+
   renderer.setPixelRatio(1)
   renderer.setClearColor(0x000000, 0)
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 100)
   camera.position.set(0, 0, 11)
-
-  const rand = mulberry32(20261210)
+  const rand = mulberry32(20261218)
   const group = new THREE.Group()
-  const cubes = []
-  /** @type {any[]} */
-  const edgeMats = []
-
-  const edgeColor = () => (document.documentElement.dataset.theme === 'dark' ? 0xf3f2ee : 0x141414)
-
-  function addCube(x, y, z, size, opacity) {
-    const color = PALETTE[Math.floor(rand() * PALETTE.length)]
-    const geo = new THREE.BoxGeometry(size, size, size)
-    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity })
-    const mesh = new THREE.Mesh(geo, mat)
-
-    const edgeMat = new THREE.LineBasicMaterial({
-      color: edgeColor(),
-      transparent: true,
-      opacity: 0.3
-    })
-    edgeMats.push(edgeMat)
-    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat))
-
-    mesh.position.set(x, y, z)
-    mesh.rotation.set(rand() * Math.PI, rand() * Math.PI, 0)
-    group.add(mesh)
-    cubes.push({
-      mesh,
-      baseY: y,
-      phase: rand() * Math.PI * 2,
-      bobSpeed: 0.4 + rand() * 0.8,
-      rotSpeed: (rand() - 0.5) * 1.1
-    })
-  }
-
-  // Place cubes by screen-space fraction of the frustum at their depth,
-  // so the ring stays at the viewport edges (text in the middle clear)
-  // no matter their distance from the camera.
+  scene.add(new THREE.HemisphereLight(0xfff8fd, 0x77749c, 1.7))
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2)
+  keyLight.position.set(-4, 5, 8)
+  scene.add(keyLight)
+  const floaters = []
+  const edgeColor = () => (document.documentElement.dataset.theme === 'dark' ? 0xc6c2ff : 0x4a477e)
+  const edges = new THREE.LineBasicMaterial({
+    color: edgeColor(),
+    transparent: true,
+    opacity: 0.34
+  })
   const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-  const viewAspect = window.innerWidth / Math.max(window.innerHeight, 1)
-  function screenPos(fraction, angle) {
+  const count = window.innerWidth < 700 ? 10 : 24
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2 + rand() * 0.16
     const z = -7 + rand() * 3.5
-    const dist = camera.position.z - z
-    const halfH = dist * tanHalfFov
-    const halfW = halfH * viewAspect
-    return {
-      x: Math.cos(angle) * halfW * fraction,
-      y: Math.sin(angle) * halfH * fraction,
-      z
-    }
+    const r = (camera.position.z - z) * tanHalfFov * (0.9 + rand() * 0.13)
+    const size = 0.13 + rand() * 0.13
+    const geometry = [
+      () => new THREE.BoxGeometry(size * 1.6, size * 1.6, size * 1.6),
+      () => new THREE.OctahedronGeometry(size),
+      () => new THREE.TorusGeometry(size, 0.042, 8, 24),
+      () => new THREE.DodecahedronGeometry(size)
+    ][i % 4]()
+    const mesh = new THREE.Mesh(
+      geometry,
+      new THREE.MeshStandardMaterial({
+        color: PALETTE[Math.floor(rand() * PALETTE.length)],
+        roughness: 0.45,
+        metalness: 0.08,
+        flatShading: true,
+        transparent: true,
+        opacity: 0.75
+      })
+    )
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry), edges))
+    mesh.position.set(0, Math.sin(angle) * r, z)
+    mesh.rotation.set(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI)
+    group.add(mesh)
+    floaters.push({
+      mesh,
+      x: Math.cos(angle) * r,
+      baseY: mesh.position.y,
+      phase: rand() * Math.PI * 2,
+      speed: 0.24 + rand() * 0.34,
+      rotation: 0.12 + rand() * 0.24
+    })
   }
 
-  for (let i = 0; i < 16; i++) {
-    const angle = (i / 16) * Math.PI * 2 + rand() * 0.3
-    const p = screenPos(0.94 + rand() * 0.08, angle)
-    addCube(p.x, p.y, p.z, 0.22 + rand() * 0.24, 0.55 + rand() * 0.25)
-  }
-  // No center cubes at all — sparkles alone provide mid-screen depth,
-  // so nothing solid ever sits behind body text.
-
-  // Twinkling pixel sparkles (square points in the palette colors).
-  const sparkCount = 120
-  const sparkPos = new Float32Array(sparkCount * 3)
-  const sparkCol = new Float32Array(sparkCount * 3)
-  const tmpColor = new THREE.Color()
+  // Smooth, colored points drift independently through the full scene.
+  const sparkCount = window.innerWidth < 700 ? 100 : 260
+  const sparkPositions = new Float32Array(sparkCount * 3)
+  const sparkBasePositions = new Float32Array(sparkCount * 3)
+  const sparkColors = new Float32Array(sparkCount * 3)
+  const sparkPhases = new Float32Array(sparkCount)
+  const sparkSpeeds = new Float32Array(sparkCount)
+  const sparkColor = new THREE.Color()
   for (let i = 0; i < sparkCount; i++) {
-    sparkPos[i * 3] = (rand() - 0.5) * 17
-    sparkPos[i * 3 + 1] = (rand() - 0.5) * 9
-    sparkPos[i * 3 + 2] = -8 + rand() * 5
-    tmpColor.set(PALETTE[Math.floor(rand() * PALETTE.length)])
-    sparkCol[i * 3] = tmpColor.r
-    sparkCol[i * 3 + 1] = tmpColor.g
-    sparkCol[i * 3 + 2] = tmpColor.b
+    sparkPositions[i * 3] = (rand() - 0.5) * 17
+    sparkPositions[i * 3 + 1] = (rand() - 0.5) * 16
+    sparkPositions[i * 3 + 2] = -8 + rand() * 5
+    sparkBasePositions[i * 3] = sparkPositions[i * 3]
+    sparkBasePositions[i * 3 + 1] = sparkPositions[i * 3 + 1]
+    sparkBasePositions[i * 3 + 2] = sparkPositions[i * 3 + 2]
+    sparkColor.set(PALETTE[Math.floor(rand() * PALETTE.length)])
+    sparkColors[i * 3] = sparkColor.r
+    sparkColors[i * 3 + 1] = sparkColor.g
+    sparkColors[i * 3 + 2] = sparkColor.b
+    sparkPhases[i] = rand() * Math.PI * 2
+    sparkSpeeds[i] = 0.2 + rand() * 0.6
   }
-  const sparkGeo = new THREE.BufferGeometry()
-  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3))
-  sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkCol, 3))
-  const sparkMat = new THREE.PointsMaterial({
+  const sparkGeometry = new THREE.BufferGeometry()
+  sparkGeometry.setAttribute('position', new THREE.BufferAttribute(sparkPositions, 3))
+  sparkGeometry.setAttribute('color', new THREE.BufferAttribute(sparkColors, 3))
+  const sparkMaterial = new THREE.PointsMaterial({
     size: 0.09,
     vertexColors: true,
     transparent: true,
-    opacity: 0.45,
-    sizeAttenuation: true
+    opacity: 0.58,
+    sizeAttenuation: true,
+    depthWrite: false
   })
-  group.add(new THREE.Points(sparkGeo, sparkMat))
-
+  const sparks = new THREE.Points(sparkGeometry, sparkMaterial)
+  group.add(sparks)
   scene.add(group)
+
+  const reducedMotion = prefersReducedMotion()
+  const target = { x: 0, y: 0 }
+  let elapsed = 0
+  let previousFrame = 0
 
   function resize() {
     const w = window.innerWidth
     const h = window.innerHeight
     if (!w || !h) return
-    renderer.setSize(Math.floor(w * 0.4), Math.floor(h * 0.4), false)
+    // Keep small geometry crisp on phones and cap the cost of full-screen rendering.
+    const scale = Math.min(1, Math.sqrt(1200000 / (w * h)))
+    renderer.setSize(Math.max(1, Math.floor(w * scale)), Math.max(1, Math.floor(h * scale)), false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    sparks.scale.x = camera.aspect
+    for (const f of floaters) f.mesh.position.x = f.x * camera.aspect
+    if (reducedMotion) renderFrame()
   }
   resize()
 
-  const reducedMotion = prefersReducedMotion()
-  const clock = new THREE.Clock()
-  const target = { x: 0, y: 0 }
+  function renderFrame(now = performance.now()) {
+    const dt = previousFrame ? Math.min((now - previousFrame) / 1000, 0.05) : 0
+    previousFrame = now
+    elapsed += dt
 
-  function renderFrame() {
-    const t = clock.getElapsedTime()
-    for (const c of cubes) {
-      c.mesh.position.y = c.baseY + Math.sin(t * c.bobSpeed + c.phase) * 0.16
-      c.mesh.rotation.y += c.rotSpeed * 0.016
-      c.mesh.rotation.x += c.rotSpeed * 0.6 * 0.016
+    for (const floater of floaters) {
+      floater.mesh.position.y =
+        floater.baseY + Math.sin(elapsed * floater.speed + floater.phase) * 0.2
+      floater.mesh.rotation.x += floater.rotation * dt
+      floater.mesh.rotation.y -= floater.rotation * 0.72 * dt
     }
-    sparkMat.opacity = 0.38 + Math.sin(t * 1.4) * 0.14
-    group.rotation.y += (target.x * 0.06 - group.rotation.y) * 0.045
-    group.rotation.x += (target.y * 0.04 - group.rotation.x) * 0.045
-    group.position.y = Math.sin(t * 0.25) * 0.08
+
+    const sparkAttribute = sparkGeometry.attributes.position
+    for (let i = 0; i < sparkCount; i++) {
+      const offset = i * 3
+      const phase = sparkPhases[i]
+      const speed = sparkSpeeds[i]
+      sparkPositions[offset] = sparkBasePositions[offset] + Math.sin(elapsed * speed + phase) * 0.24
+      sparkPositions[offset + 1] =
+        sparkBasePositions[offset + 1] + Math.cos(elapsed * speed * 0.73 + phase) * 0.2
+    }
+    sparkAttribute.needsUpdate = true
+    sparkMaterial.opacity = 0.38 + (Math.sin(elapsed * 1.5) + 1) * 0.15
+    group.rotation.y += (target.x * 0.055 - group.rotation.y) * Math.min(1, dt * 2.6)
+    group.rotation.x += (target.y * 0.04 - group.rotation.x) * Math.min(1, dt * 2.6)
+    group.position.y = Math.sin(elapsed * 0.28) * 0.14
     renderer.render(scene, camera)
   }
 
-  function loop() {
-    renderFrame()
+  const frameInterval = 1000 / 30
+  let nextFrame = 0
+  function loop(now) {
+    if (now >= nextFrame) {
+      renderFrame(now)
+      // Keep fractional frame time so a 60 Hz display doesn't regularly skip a tick.
+      nextFrame = now + frameInterval - ((now - nextFrame) % frameInterval)
+    }
     rafId = requestAnimationFrame(loop)
   }
 
-  if (reducedMotion) {
-    renderFrame() // one static frame, no loop
-  } else {
-    rafId = requestAnimationFrame(loop)
+  if (reducedMotion) renderFrame()
+  else if (!document.hidden) rafId = requestAnimationFrame(loop)
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      cancelAnimationFrame(rafId)
+      rafId = 0
+    } else if (!reducedMotion && !rafId) {
+      previousFrame = 0
+      nextFrame = 0
+      rafId = requestAnimationFrame(loop)
+    }
   }
 
-  const onPointerMove = e => {
-    target.x = (e.clientX / window.innerWidth - 0.5) * 2
-    target.y = (e.clientY / window.innerHeight - 0.5) * 2
+  const finePointer = window.matchMedia('(pointer: fine)').matches
+  const onPointerMove = event => {
+    target.x = (event.clientX / window.innerWidth - 0.5) * 2
+    target.y = (event.clientY / window.innerHeight - 0.5) * 2
   }
-  if (!reducedMotion) window.addEventListener('pointermove', onPointerMove, { passive: true })
+  if (!reducedMotion && finePointer)
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('resize', resize)
+  document.addEventListener('visibilitychange', onVisibilityChange)
 
   const themeObserver = new MutationObserver(() => {
-    const color = edgeColor()
-    for (const m of edgeMats) m.color.setHex(color)
+    edges.color.setHex(edgeColor())
     if (reducedMotion) renderFrame()
   })
   themeObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme']
   })
-
   cleanup = () => {
+    themeObserver.disconnect()
     cancelAnimationFrame(rafId)
     window.removeEventListener('pointermove', onPointerMove)
     window.removeEventListener('resize', resize)
-    themeObserver.disconnect()
-    scene.traverse(obj => {
-      const mesh = /** @type {any} */ (obj)
+    document.removeEventListener('visibilitychange', onVisibilityChange)
+
+    scene.traverse(object => {
+      const mesh = /** @type {any} */ (object)
       mesh.geometry?.dispose?.()
       const material = mesh.material
-      if (Array.isArray(material)) material.forEach(m => m.dispose())
+      if (Array.isArray(material)) material.forEach(item => item.dispose())
       else material?.dispose?.()
     })
     renderer.dispose()
@@ -231,15 +259,3 @@ onBeforeUnmount(() => {
   cleanup = null
 })
 </script>
-
-<style scoped>
-.site-bg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  pointer-events: none;
-  z-index: 0;
-}
-</style>

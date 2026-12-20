@@ -9,7 +9,7 @@
           </h2>
         </div>
         <router-link to="/gallery" class="gallery-more-link">
-          All gallery
+          Full gallery
           <LucideArrowRight :size="18" aria-hidden="true" />
         </router-link>
       </div>
@@ -23,7 +23,6 @@
       >
         <li v-for="project in featuredProjects" :key="project.id" class="fade-in-up" data-reveal>
           <button
-            v-tilt="6"
             class="gallery-item depth-card"
             :style="{ '--depth-accent': project.color }"
             :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
@@ -39,7 +38,12 @@
                 @error="handleImageError"
               />
             </span>
-            <span class="gallery-name">{{ project.name }}</span>
+            <span class="gallery-name"
+              >{{ project.name }}
+              <span class="image-count" aria-hidden="true">
+                <Images :size="15" />{{ project.images.length }}
+              </span>
+            </span>
           </button>
         </li>
       </TransitionGroup>
@@ -53,7 +57,7 @@
 import { onMounted, ref } from 'vue'
 import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
-import { ArrowRight as LucideArrowRight } from 'lucide-vue-next'
+import { ArrowRight as LucideArrowRight, Images } from 'lucide-vue-next'
 
 // Home shows only the first 9 gallery projects. Load the full dataset
 // lazily so its 38 projects / 428 captions don't bloat the initial Home
@@ -139,9 +143,10 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   display: block;
   width: 100%;
   padding: 10px 10px 12px;
-  background-color: color-mix(in srgb, var(--depth-accent) 12%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-sm);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -151,7 +156,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 .image-wrapper {
   display: block;
   aspect-ratio: 16 / 9;
-  border-radius: var(--card-radius);
+  border-radius: calc(var(--card-radius) - 6px);
   overflow: hidden;
   border: var(--card-border);
   background: var(--bg-tertiary);
@@ -162,7 +167,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s var(--ease-spring);
+  transition: transform 0.5s var(--ease-out-expo);
 }
 
 .gallery-item:hover .gallery-image {
@@ -170,8 +175,11 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .gallery-name {
-  display: block;
-  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 4px 0;
   font-size: 17px;
   line-height: 24px;
   font-weight: 600;
@@ -179,7 +187,16 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   transition: color 0.15s ease-out;
 }
 
-.gallery-item:hover .gallery-name {
+.image-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-item:is(:hover, :focus-visible) .gallery-name {
   color: var(--accent-hover);
 }
 

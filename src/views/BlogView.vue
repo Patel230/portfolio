@@ -14,16 +14,20 @@
     </section>
 
     <section class="blog-content section">
-      <div class="container">
-        <div class="posts-list">
+      <div class="container blog-layout">
+        <aside class="journey-sidebar" aria-label="Journey chapters">
           <details class="journey-index">
-            <summary>Jump to a chapter</summary>
+            <summary>
+              Chapters <span>{{ posts.length }}</span>
+            </summary>
             <ol>
               <li v-for="post in posts" :key="post.id">
                 <a :href="`#chapter-${post.id}`">{{ post.title }}</a>
               </li>
             </ol>
           </details>
+        </aside>
+        <div class="posts-list">
           <article
             v-for="post in posts"
             :key="post.id"
@@ -67,24 +71,44 @@ const posts = [...rawPosts].reverse().map(post => ({
 }
 
 .posts-list {
-  max-width: 720px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
+  min-width: 0;
+}
+
+.blog-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 2fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+
+.journey-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
 }
 
 .journey-index {
-  padding: 14px 20px;
-  background: var(--bg-card);
+  padding: 16px 18px;
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
   border: var(--card-border);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-sm);
 }
 
 .journey-index summary {
   min-height: 24px;
   cursor: pointer;
   font-weight: 600;
+  color: var(--text-primary);
+}
+
+.journey-index summary span {
+  float: right;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
 .journey-index ol {
@@ -101,10 +125,11 @@ const posts = [...rawPosts].reverse().map(post => ({
 }
 
 .post-card {
-  background-color: color-mix(in srgb, var(--depth-accent) 10%, var(--bg-card));
+  background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
   border: var(--card-border);
   border-radius: var(--card-radius);
-  padding: 28px;
+  padding: clamp(20px, 3vw, 34px);
+  box-shadow: var(--shadow-sm);
 }
 
 .post-meta {
@@ -120,10 +145,10 @@ const posts = [...rawPosts].reverse().map(post => ({
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 4px 12px;
-  border-radius: 4px;
+  border-radius: 999px;
   background: color-mix(in srgb, var(--depth-accent) 15%, transparent);
   color: var(--text-primary);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--border);
 }
 
 .post-date {
@@ -232,6 +257,15 @@ const posts = [...rawPosts].reverse().map(post => ({
 
   .posts-list {
     gap: 24px;
+  }
+
+  .blog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .journey-sidebar {
+    position: static;
   }
 
   .post-card {

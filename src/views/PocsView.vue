@@ -49,7 +49,6 @@
           <article
             v-for="poc in filteredPocs"
             :key="poc.name"
-            v-tilt="7"
             class="poc-card depth-card"
             role="listitem"
             :style="{ '--poc-color': poc.color }"
@@ -58,10 +57,14 @@
               <div class="poc-icon" aria-hidden="true">
                 <Icon :name="poc.icon" :size="20" />
               </div>
+              <span
+                class="poc-status"
+                :class="poc.status === 'Live' ? 'status-live' : 'status-dev'"
+              >
+                <span class="status-dot" aria-hidden="true" />
+                {{ poc.status }}
+              </span>
             </div>
-            <span class="poc-status" :class="poc.status === 'Live' ? 'status-live' : 'status-dev'">
-              {{ poc.status }}
-            </span>
             <h2 class="poc-name">
               {{ poc.name }}
             </h2>
@@ -127,13 +130,13 @@ const filteredPocs = computed(() => {
 
 .pocs-grid-section {
   background-color: transparent;
-  padding: 40px 0 72px;
+  padding: 36px 0 96px;
 }
 
 .filter-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 32px;
+  gap: 10px;
+  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 
@@ -141,30 +144,35 @@ const filteredPocs = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  background: var(--bg-card);
+  min-height: 42px;
+  padding: 8px 15px;
+  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
   border: var(--card-border);
-  border-radius: 4px;
-  box-shadow: 3px 3px 0 var(--shadow-hard);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
   color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
   font-family: inherit;
 }
 
 .filter-btn:hover {
   color: var(--text-primary);
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--shadow-hard);
+  transform: translateY(-1px);
+  border-color: var(--border-hover);
 }
 
 .filter-btn.active {
   background: var(--accent-fill);
   color: #ffffff;
-  box-shadow: 0 0 0 var(--shadow-hard);
-  transform: translate(2px, 2px);
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .filter-count {
@@ -188,18 +196,29 @@ const filteredPocs = computed(() => {
 .pocs-grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
 }
 
 .poc-card {
   --depth-accent: var(--poc-color);
   position: relative;
-  padding: 24px;
-  background-color: color-mix(in srgb, var(--poc-color) 12%, var(--bg-card));
+  min-height: 290px;
+  padding: 22px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--poc-color) 8%, transparent),
+      transparent 56%
+    ),
+    color-mix(in srgb, var(--bg-card) 94%, transparent);
   border: var(--card-border);
   border-radius: var(--card-radius);
-  transition: all 0.25s var(--ease-spring);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.22s var(--ease-out-expo),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -208,23 +227,23 @@ const filteredPocs = computed(() => {
 .poc-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
+  inset: 0 auto 0 0;
+  width: 3px;
   background: var(--poc-color);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s var(--ease-spring);
+  transform: scaleY(0.32);
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-out-expo);
+  border-radius: 0 3px 3px 0;
 }
 
 .poc-card:hover {
   border-color: color-mix(in srgb, var(--poc-color) 40%, transparent);
-  transform: translate(-2px, -2px);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .poc-card:hover::after {
-  transform: scaleX(1);
+  transform: scaleY(1);
 }
 
 .poc-card:focus-within {
@@ -237,7 +256,8 @@ const filteredPocs = computed(() => {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  margin-bottom: 12px;
+  justify-content: space-between;
+  margin-bottom: 17px;
 }
 
 .poc-icon {
@@ -246,17 +266,15 @@ const filteredPocs = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow-hard);
-  transform: rotate(-3deg);
-  transition: transform 0.25s var(--ease-spring);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--poc-color) 18%, var(--border));
+  transition: transform 0.25s var(--ease-out-expo);
 }
 
 .poc-card:hover .poc-icon {
-  transform: scale(1.08) rotate(4deg);
+  transform: translateY(-2px);
 }
 
 .poc-name {
@@ -269,28 +287,34 @@ const filteredPocs = computed(() => {
 }
 
 .poc-status {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 4px 10px;
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }
 
 .status-live {
-  background-color: rgba(34, 197, 94, 0.2);
-  color: var(--text-primary);
+  background-color: color-mix(in srgb, #2a9c71 12%, var(--bg-card));
+  color: color-mix(in srgb, #168356 86%, var(--text-primary));
 }
 
 .status-dev {
-  background-color: rgba(251, 191, 36, 0.2);
-  color: var(--text-primary);
+  background-color: color-mix(in srgb, #db9a27 13%, var(--bg-card));
+  color: color-mix(in srgb, #9c6612 90%, var(--text-primary));
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-color: currentColor;
 }
 
 .poc-description {
@@ -311,8 +335,8 @@ const filteredPocs = computed(() => {
 .poc-tags .tag {
   padding: 4px 12px;
   background-color: color-mix(in srgb, var(--poc-color) 14%, var(--bg-card));
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   font-size: 0.75rem;
   color: var(--text-secondary);
   font-weight: 500;
@@ -322,7 +346,7 @@ const filteredPocs = computed(() => {
 .poc-tags .tag:hover {
   color: var(--text-primary);
   background-color: var(--bg-card-hover);
-  box-shadow: 2px 2px 0 var(--shadow-hard);
+  border-color: color-mix(in srgb, var(--poc-color) 30%, var(--border));
 }
 
 .poc-link {

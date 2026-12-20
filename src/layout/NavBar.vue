@@ -30,7 +30,7 @@
         class="mobile-menu-btn"
         :aria-expanded="isMenuOpen"
         aria-controls="nav-menu"
-        aria-label="Toggle navigation menu"
+        :aria-label="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
         @click="toggleMenu"
       >
         <span class="menu-icon" :class="{ 'is-open': isMenuOpen }">
@@ -95,6 +95,24 @@
           </div>
         </div>
 
+        <button
+          class="nav-link palette-trigger"
+          type="button"
+          aria-label="Open command palette"
+          aria-keyshortcuts="Meta+k Control+k"
+          @click="palette?.open()"
+        >
+          <Search :size="17" aria-hidden="true" /><span>Search</span><kbd>⌘ K</kbd>
+        </button>
+        <a
+          class="nav-link resume-link"
+          href="/lakshman-patel-resume.pdf"
+          download
+          title="Download résumé (PDF)"
+          @click="resetMenu"
+        >
+          <Download :size="17" aria-hidden="true" />Résumé
+        </a>
         <a
           :href="contactLink"
           class="nav-link contact-nav-link"
@@ -145,12 +163,15 @@
       </div>
     </div>
   </nav>
+  <CommandPalette ref="palette" @opening="resetMenu" />
 </template>
 
 <script setup>
 import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
-import { ChevronDown, Moon, Sun } from 'lucide-vue-next'
+import { ChevronDown, Download, Moon, Sun, Search } from 'lucide-vue-next'
+import CommandPalette from '@/components/CommandPalette.vue'
+const palette = ref(/** @type {InstanceType<typeof CommandPalette>|null} */ (null))
 import { useFocusTrap } from '@/composables/useFocusTrap.js'
 import { scrollBehavior } from '@/utils/motion.js'
 
@@ -207,6 +228,7 @@ const navGroups = [
     items: [
       { type: 'section', id: 'projects', label: 'Projects' },
       { type: 'route', to: '/creations', label: 'Creations' },
+      { type: 'route', to: '/lab', label: 'Engineering lab' },
       { type: 'route', to: '/gallery', label: 'Gallery' }
     ]
   },
@@ -442,15 +464,38 @@ watch(
 </script>
 
 <style scoped>
+.resume-link,
+.palette-trigger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.palette-trigger kbd {
+  font: 600 0.76rem var(--font-mono);
+  padding: 3px 5px;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border-radius: 5px;
+}
+@media (min-width: 1024px) {
+  .palette-trigger span {
+    display: none;
+  }
+}
+@media (max-width: 1120px) {
+  .palette-trigger kbd {
+    display: none;
+  }
+}
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   background-color: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 2px solid var(--ink);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border);
   z-index: 1000;
   height: var(--header-height);
   display: flex;
@@ -500,9 +545,9 @@ watch(
 .logo-avatar {
   width: 40px;
   height: 40px;
-  border-radius: 6px;
+  border-radius: 12px;
   object-fit: cover;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--border);
 }
 
 .logo-name {
@@ -533,15 +578,15 @@ watch(
     color 0.25s ease,
     background-color 0.25s ease;
   position: relative;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  letter-spacing: 0.005em;
   white-space: nowrap;
   background: none;
   border: none;
   cursor: pointer;
   font-family: inherit;
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: 10px;
 }
 
 /* Animated underline */
@@ -579,21 +624,12 @@ watch(
   color: var(--accent);
   font-weight: 700;
   padding: 8px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
 .contact-scribble {
-  position: absolute;
-  left: -6px;
-  top: -7px;
-  width: calc(100% + 12px);
-  height: calc(100% + 14px);
-  pointer-events: none;
-  overflow: visible;
-  transition: transform 0.25s var(--ease-spring);
-}
-
-.contact-nav-link:hover .contact-scribble {
-  transform: rotate(-3deg) scale(1.05);
+  display: none;
 }
 
 .theme-toggle {
@@ -605,9 +641,9 @@ watch(
   justify-content: center;
   background: var(--bg-card);
   color: var(--ink);
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: -3px 3px 0 var(--pink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   flex: 0 0 auto;
   transition:
@@ -618,8 +654,8 @@ watch(
 
 .theme-toggle:hover {
   color: var(--accent);
-  transform: translate(-3px, 3px);
-  box-shadow: 0 0 0 var(--pink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .theme-toggle:focus-visible {
@@ -663,7 +699,7 @@ watch(
   background: var(--bg-card);
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  box-shadow: var(--shadow-md);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -723,7 +759,7 @@ watch(
 .dropdown-link {
   display: block;
   padding: 9px 14px;
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 0.85rem;
   color: var(--text-secondary);
   text-decoration: none;
@@ -746,9 +782,9 @@ watch(
 .mobile-menu-btn {
   display: none;
   background: var(--bg-card);
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 3px 3px 0 var(--shadow-hard);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
   padding: 8px;
   z-index: 1001;
@@ -839,7 +875,7 @@ watch(
     background: var(--bg-primary);
     border: var(--card-border);
     border-radius: var(--card-radius);
-    box-shadow: 4px 4px 0 var(--shadow-hard);
+    box-shadow: var(--shadow-sm);
   }
 
   .nav-link::after {
@@ -919,6 +955,19 @@ watch(
   .nav-link {
     font-size: 1rem;
     padding: 8px 2px;
+  }
+}
+
+@media (max-width: 359px) {
+  .navbar-content {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .logo {
+    gap: 8px;
+  }
+  .logo-name {
+    font-size: 16px;
   }
 }
 

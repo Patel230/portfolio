@@ -13,7 +13,6 @@
         <article
           v-for="(item, index) in contributions"
           :key="item.title"
-          v-tilt="6"
           class="opensource-card depth-card fade-in-up"
           :class="[`opensource-${index}`, `stagger-${Math.min(index + 1, 6)}`]"
           role="listitem"
@@ -23,7 +22,10 @@
           <div
             class="opensource-icon"
             aria-hidden="true"
-            :style="{ backgroundColor: item.color, color: '#ffffff' }"
+            :style="{
+              backgroundColor: `color-mix(in srgb, ${item.color} 14%, var(--bg-card))`,
+              color: item.color
+            }"
           >
             <Icon :name="item.icon" :size="24" />
           </div>
@@ -68,7 +70,7 @@ import { contributions } from '@/data/contributions.js'
 
 <style scoped>
 .opensource {
-  background-color: var(--bg-secondary);
+  background-color: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
 }
 
 .title-icon {
@@ -79,46 +81,32 @@ import { contributions } from '@/data/contributions.js'
 
 .opensource-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .opensource-card {
   --depth-accent: var(--item-color);
-  padding: 24px;
-  background-color: color-mix(in srgb, var(--item-color) 13%, var(--bg-card));
-  border: var(--card-border);
+  padding: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--card-radius);
-  transition: all 0.25s var(--ease-spring);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.2s var(--ease-spring),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  will-change: transform;
   position: relative;
-  overflow: visible;
-  transform-style: preserve-3d;
-}
-
-.opensource-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  border-radius: var(--card-radius) var(--card-radius) 0 0;
-  background: var(--item-color);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s var(--ease-spring);
+  overflow: hidden;
 }
 
 .opensource-card:hover {
-  border-color: color-mix(in srgb, var(--item-color) 40%, transparent);
-}
-
-.opensource-card:hover::after {
-  transform: scaleX(1);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--item-color) 40%, var(--border));
+  box-shadow: var(--shadow-md);
 }
 
 .opensource-card:focus-within {
@@ -128,40 +116,25 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .opensource-icon {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 13px;
   flex-shrink: 0;
-  transition: transform 0.25s var(--ease-spring);
-}
-
-.opensource-card:hover .opensource-icon {
-  transform: scale(1.08) rotate(4deg);
-}
-
-.opensource-icon {
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow-hard);
-  transform: rotate(-3deg);
+  border: 1px solid color-mix(in srgb, var(--item-color) 20%, var(--border));
 }
 
 .opensource-content {
   flex: 1;
   min-width: 0;
-  transform: translateZ(16px);
-}
-
-.opensource-card .opensource-icon {
-  transform: translateZ(26px);
 }
 
 .opensource-title {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
 }
@@ -180,19 +153,19 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .tag {
-  padding: 4px 10px;
-  background-color: color-mix(in srgb, var(--item-color) 14%, var(--bg-card));
-  border-radius: 6px;
+  padding: 4px 9px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 7px;
   font-size: 0.75rem;
   color: var(--text-secondary);
   transition: all 0.2s ease;
-  border: 1px solid transparent;
 }
 
 .tag:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: var(--tag-hover-color);
+  background-color: color-mix(in srgb, var(--tag-hover-color) 8%, var(--bg-card));
+  border-color: color-mix(in srgb, var(--tag-hover-color) 35%, var(--border));
 }
 
 .opensource-link {
@@ -201,13 +174,19 @@ import { contributions } from '@/data/contributions.js'
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg-secondary);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
   flex-shrink: 0;
 }
 
 .opensource-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--item-color);
+  background-color: color-mix(in srgb, var(--item-color) 10%, var(--bg-card));
 }
 
 .opensource-link:focus-visible {
@@ -218,10 +197,6 @@ import { contributions } from '@/data/contributions.js'
 
 /* Tablet (768px - 1023px) */
 @media (max-width: 1023px) and (min-width: 768px) {
-  .opensource-grid {
-    grid-template-columns: 1fr;
-  }
-
   .opensource-card {
     padding: 20px;
   }
@@ -300,13 +275,8 @@ import { contributions } from '@/data/contributions.js'
 
 @media (prefers-reduced-motion: reduce) {
   .opensource-card,
-  .opensource-icon,
   .tag {
     transition: none;
-  }
-
-  .opensource-card:hover .opensource-icon {
-    transform: none;
   }
 }
 </style>

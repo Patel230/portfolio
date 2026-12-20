@@ -10,9 +10,9 @@ export const projects = [
   {
     title: 'Reflect',
     release: 'v1.1.0',
+    thumb: '/images/fresh/reflect-thumb.webp',
     stars: 7,
-    description:
-      'Model-agnostic terminal coding agent from GrayCodeAI. Version 1.1 adds configurable plugin profiles and live service management.',
+    description: 'Switch AI models and manage plugins from one terminal coding agent.',
     tech: ['Go', 'AI Agents', 'MCP', 'CLI'],
     featured: true,
     link: 'https://github.com/GrayCodeAI/reflect',
@@ -25,8 +25,7 @@ export const projects = [
     thumb: '/images/gallery/graphdone/01-thumb.webp',
     galleryId: 'graphdone',
     stars: 2,
-    description:
-      'One graph of work where people and AI agents collaborate as peers — self-host the open-source React, GraphQL, and MCP core or use the Cloudflare-hosted app.',
+    description: 'Map dependencies so people and AI agents can see which tasks are ready to start.',
     tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'D1'],
     featured: true,
     link: 'https://graphdone.com/',
@@ -45,7 +44,8 @@ export const projects = [
     title: 'Awesome Horizon',
     thumb: '/images/gallery/horizon/01-thumb.webp',
     galleryId: 'horizon',
-    description: 'Curated collection of 140,000+ STEAM educational resources.',
+    description:
+      'Explore 140,000+ learning resources across science, technology, engineering, art and math.',
     tech: ['Vue.js', 'Vercel', 'Open Source'],
     featured: true,
     link: 'https://awesome-horizon.vercel.app/',
@@ -110,7 +110,7 @@ export const projects = [
     thumb: '/images/fresh/trace-thumb.webp',
     stars: 1,
     description:
-      'Local history for coding agents — every turn captured locally, with rewrite-proof line blame, rewind/fork per turn, and verified project memory in one fast Go CLI.',
+      'Trace a line of code to the agent turn that changed it, then rewind or fork locally.',
     tech: ['Go', 'SQLite', 'CLI', 'MCP'],
     featured: true,
     link: 'https://usetrace.si/',
@@ -131,7 +131,7 @@ export const projects = [
     title: 'Postly',
     thumb: '/images/gallery/postly/01-thumb.webp',
     galleryId: 'postly',
-    description: 'One post, every platform — multi-channel publishing, scheduling, and automation.',
+    description: 'Write a post once, schedule it and publish it across multiple social platforms.',
     tech: ['React', 'Node.js', 'MongoDB', 'AI Agents'],
     featured: true,
     link: 'https://postlysocial.net/',
@@ -143,7 +143,7 @@ export const projects = [
     thumb: '/images/gallery/gate2027/01-thumb.webp',
     galleryId: 'gate2027',
     description:
-      'Daily General Aptitude and Engineering Mathematics practice with 54 full tests for GATE 2027.',
+      'Practice aptitude and engineering math daily, then test your progress with 54 mock exams.',
     tech: ['Next.js', 'TypeScript', 'Analytics', 'Gamification'],
     featured: true,
     link: 'https://gate2027.gateandtech.in/',

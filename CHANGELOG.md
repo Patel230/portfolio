@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
+### Added
+- Engineering Lab with a local project matcher, interactive case studies, a portfolio terminal and developer setup
+- Command palette, downloadable résumé, engineering impact and current projects
+- GitHub year summaries with shareable stories and PNG downloads
+
+### Changed
+- Redesigned the homepage and project cards with locally hosted Geist fonts and screenshot galleries
+- Added swipe and keyboard navigation to the robot carousel, with a timer that pauses while reading
+
 ## [0.3.0] - 2026-12-10
 
 ### Added
