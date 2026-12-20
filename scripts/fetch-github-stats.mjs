@@ -4,8 +4,11 @@
 import { writeFile, mkdir, access } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { format } from 'prettier'
+import { summarizeCalendar } from './github-year.mjs'
 
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'github')
+const YEARS_FILE = new URL('../src/data/githubYears.json', import.meta.url)
 
 const USER = 'Patel230'
 const PROFILE_URL = `https://api.github.com/users/${USER}`
@@ -161,6 +164,23 @@ async function refreshProfileCards() {
   console.log('✓ GitHub profile and language snapshots refreshed')
 }
 
+async function refreshYears() {
+  const today = new Date().toISOString().slice(0, 10)
+  const year = Number(today.slice(0, 4))
+  const years = await Promise.all(
+    [year, year - 1].map(async y => {
+      const url = `https://github.com/users/${USER}/contributions?from=${y}-01-01&to=${y}-12-31`
+      const response = await fetchPublic(url, 'text/html')
+      return summarizeCalendar(await response.text(), y, today)
+    })
+  )
+  await writeFile(
+    YEARS_FILE,
+    await format(JSON.stringify(years), { parser: 'json', printWidth: 100 })
+  )
+  console.log('✓ GitHub year summaries refreshed')
+}
+
 async function refreshStreakCard() {
   const response = await fetchPublic(STREAK_URL, 'image/svg+xml')
   const svg = await response.text()
@@ -172,6 +192,10 @@ async function refreshStreakCard() {
 async function main() {
   await mkdir(OUT_DIR, { recursive: true })
   await Promise.all([
+    refreshYears().catch(async error => {
+      console.warn(`Year summary refresh failed (${error.message}). Keeping previous data.`)
+      if (!(await exists(YEARS_FILE))) process.exitCode = 1
+    }),
     refreshProfileCards().catch(async error => {
       const haveSnapshots =
         (await exists(join(OUT_DIR, 'stats.svg'))) && (await exists(join(OUT_DIR, 'top-langs.svg')))

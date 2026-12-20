@@ -68,7 +68,12 @@ function publishStaticPages() {
 
         for (const file of [
           'theme-init.js',
-          'font-loader.js',
+          'fonts/geist-latin-v5.3.1.woff2',
+          'fonts/geist-mono-latin-v5.3.1.woff2',
+          'lakshman-patel-resume.pdf',
+          'images/fresh/reflect-thumb.webp',
+          'images/fresh/trace-thumb.webp',
+          'images/gallery/graphdone/01-thumb.webp',
           'icons/favicon.svg',
           'lakshman.jpg'
         ]) {

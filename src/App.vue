@@ -2,7 +2,7 @@
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <div id="app">
     <SiteBackground v-if="showBackground" />
-    <CursorTrail />
+    <CursorTrail v-if="pointerEffects" />
     <NavBar />
     <main id="main-content" ref="mainContent" tabindex="-1">
       <ErrorBoundary>
@@ -24,7 +24,7 @@
     </main>
     <FooterSection />
     <ScrollToTop />
-    <div ref="cursorGlowRef" class="cursor-glow" aria-hidden="true" />
+    <div v-if="pointerEffects" ref="cursorGlowRef" class="cursor-glow" aria-hidden="true" />
   </div>
 </template>
 
@@ -52,10 +52,12 @@ const showBackground = ref(false)
 let stopBackgroundWatch
 let cancelBackgroundLoad
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+const finePointer = window.matchMedia('(pointer: fine)')
+const pointerEffects = ref(false)
 
 function scheduleBackground() {
   cancelBackgroundLoad?.()
-  if (route.name !== 'Home' || motionPreference.matches) {
+  if (!route.name || motionPreference.matches) {
     showBackground.value = false
     return
   }
@@ -98,20 +100,29 @@ const onPointerMove = e => {
   glowFrame = requestAnimationFrame(() => {
     const el = cursorGlowRef.value
     if (!el) return
-    el.style.left = `${e.clientX}px`
-    el.style.top = `${e.clientY}px`
+    el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`
   })
 }
 
-onMounted(() => {
-  const fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (fine && !reduced) {
+function syncPointerEffects() {
+  pointerEffects.value = finePointer.matches && !motionPreference.matches
+  if (pointerEffects.value) {
     window.addEventListener('pointermove', onPointerMove, { passive: true })
+  } else {
+    window.removeEventListener('pointermove', onPointerMove)
+    if (glowFrame) cancelAnimationFrame(glowFrame)
   }
+}
+
+onMounted(() => {
+  syncPointerEffects()
+  finePointer.addEventListener('change', syncPointerEffects)
+  motionPreference.addEventListener('change', syncPointerEffects)
 })
 
 onUnmounted(() => {
+  finePointer.removeEventListener('change', syncPointerEffects)
+  motionPreference.removeEventListener('change', syncPointerEffects)
   window.removeEventListener('pointermove', onPointerMove)
   if (glowFrame) cancelAnimationFrame(glowFrame)
 })
@@ -132,7 +143,7 @@ main {
   height: 420px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 2;
+  z-index: 0;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 62%);
   opacity: var(--glow-opacity, 0.28);
   transform: translate(-50%, -50%);

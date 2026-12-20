@@ -3,75 +3,43 @@
     <div class="container">
       <span class="section-label fade-in-up text-violet" data-reveal>About</span>
       <h2 id="about-heading" class="section-title fade-in-up" data-reveal>
-        A little <span class="text-violet">about me.</span>
+        From the farm to <span class="text-violet">robotics.</span>
       </h2>
       <div class="about-content">
         <div class="about-text">
           <p>
-            <strong>Full Stack AI Engineer</strong> building
-            <strong>intelligent applications with AI</strong>. Creating production-ready systems
-            using Python, TypeScript, Go, and modern frameworks.
+            I grew up helping my parents grow vegetables and sell them at the market. Years later,
+            my first engineering job took me back to agriculture, this time building software for
+            <strong>autonomous tractors</strong>.
           </p>
           <p>
-            Building at
-            <a href="https://riverraftlabs.com/" target="_blank" rel="noopener noreferrer"
-              ><strong>RiverRaftLabs</strong></a
-            >
-            — an independent innovation lab for AI, developer tools, and education, home of
-            GrayCodeAI, GATE And Tech, and Postly. Co-creator of
-            <a href="https://graphdone.com/" target="_blank" rel="noopener noreferrer"
-              ><strong>GraphDone</strong></a
-            >
-            — one graph of work for people and AI agents. Building
-            <a
-              href="https://github.com/GrayCodeAI/reflect"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><strong>Reflect</strong></a
-            >
-            and
-            <a href="https://github.com/GrayCodeAI/relay" target="_blank" rel="noopener noreferrer"
-              ><strong>Relay</strong></a
-            >
-            at
+            At Monarch Tractor, I worked nights in Bengaluru with a team in California. When a
+            tractor stopped in a field, we needed to know why. I built monitoring pipelines that cut
+            our incident response time by <strong>40%</strong>.
+          </p>
+          <p>
+            Today I work on agent infrastructure at <strong>OmniNode</strong>. I also co-created
+            <a href="https://graphdone.com/" target="_blank" rel="noopener noreferrer">GraphDone</a>
+            and build open-source coding tools at
             <a href="https://graycodeai.com/" target="_blank" rel="noopener noreferrer"
-              ><strong>GrayCodeAI</strong></a
-            >. Founder of
-            <a href="https://gateandtech.in" target="_blank" rel="noopener noreferrer"
-              ><strong>GATEAndTech</strong></a
-            >
-            — an EdTech platform for engineering students. I am also building
-            <a href="https://gate2027.gateandtech.in/" target="_blank" rel="noopener noreferrer"
-              ><strong>GATE 2027</strong></a
-            >, a separate daily-practice platform.
+              >GrayCodeAI</a
+            >.
           </p>
-          <p>
-            Building
-            <strong>TaskDone</strong>,
-            <a href="https://postlysocial.net/" target="_blank" rel="noopener noreferrer"
-              ><strong>Postly</strong></a
-            >,
-            <a href="https://graphlings.net/" target="_blank" rel="noopener noreferrer"
-              ><strong>Graphlings</strong></a
-            >, contributed to
-            <a href="https://github.com/aduermael/herm" target="_blank" rel="noopener noreferrer"
-              ><strong>Herm</strong></a
-            >
-            open source, and
-            <strong>30+ full stack applications powered by intelligent systems</strong>.
-          </p>
+          <router-link class="journey-link" to="/blog"
+            >Read my journey <ArrowRight :size="17" aria-hidden="true"
+          /></router-link>
         </div>
         <aside class="about-info" aria-label="Personal Information">
-          <div v-tilt="7" class="info-item fade-in-up stagger-1" data-reveal>
+          <div class="info-item fade-in-up stagger-1" data-reveal>
             <span class="info-label">Education</span>
             <span class="info-value">M.Tech Information Security</span>
             <span class="info-sub">ABV-IIITM Gwalior</span>
           </div>
-          <div v-tilt="7" class="info-item fade-in-up stagger-2" data-reveal>
+          <div class="info-item fade-in-up stagger-2" data-reveal>
             <span class="info-label">Location</span>
             <span class="info-value">Bengaluru, India</span>
           </div>
-          <div v-tilt="7" class="info-item fade-in-up stagger-3" data-reveal>
+          <div class="info-item fade-in-up stagger-3" data-reveal>
             <span class="info-label">Status</span>
             <span class="info-value">
               <span class="status-indicator" aria-hidden="true" />
@@ -84,24 +52,26 @@
   </section>
 </template>
 
-<script setup></script>
+<script setup>
+import { ArrowRight } from 'lucide-vue-next'
+</script>
 
 <style scoped>
 .about {
-  background-color: var(--bg-secondary);
+  background-color: color-mix(in srgb, var(--bg-secondary) 72%, transparent);
 }
 
 .about-content {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 60px;
+  gap: clamp(28px, 5vw, 60px);
 }
 
 .about-text p {
-  font-size: 0.95rem;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
   color: var(--text-secondary);
   margin-bottom: 16px;
-  line-height: 1.8;
+  line-height: 1.65;
 }
 
 .about-text strong {
@@ -117,8 +87,18 @@
     color 0.2s ease;
 }
 
-.about-text a strong {
-  color: var(--accent);
+.about-text .journey-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-hover);
+  font-weight: 700;
+  border: none;
+}
+.about-text .journey-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .about-text a:hover {
@@ -145,22 +125,22 @@
   background-color: var(--bg-card);
   border: var(--card-border);
   border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--shadow-sm);
   transition: all 0.25s var(--ease-spring);
   position: relative;
   overflow: hidden;
 }
 
 .info-item:nth-child(1) {
-  background-color: color-mix(in srgb, #7c3aed 10%, var(--bg-card));
+  background-color: color-mix(in srgb, #7c3aed 5%, var(--bg-card));
 }
 
 .info-item:nth-child(2) {
-  background-color: color-mix(in srgb, #0891b2 10%, var(--bg-card));
+  background-color: color-mix(in srgb, #0891b2 5%, var(--bg-card));
 }
 
 .info-item:nth-child(3) {
-  background-color: color-mix(in srgb, #db2777 10%, var(--bg-card));
+  background-color: color-mix(in srgb, #db2777 5%, var(--bg-card));
 }
 
 .info-item::after {
@@ -178,7 +158,7 @@
 
 .info-item:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow-hard);
+  box-shadow: var(--shadow-md);
 }
 
 .info-item:hover::after {

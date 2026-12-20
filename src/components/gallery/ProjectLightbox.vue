@@ -138,7 +138,7 @@ defineExpose({ open: openLightbox })
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.95);
+  background: color-mix(in srgb, #111827 92%, transparent);
   display: flex;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -152,9 +152,9 @@ defineExpose({ open: openLightbox })
   right: 1.5rem;
   padding: 0.875rem;
   background: #ffffff;
-  border: 2px solid #11182a;
-  border-radius: 6px;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
   color: #11182a;
   cursor: pointer;
   transition: all 0.2s;
@@ -203,7 +203,7 @@ defineExpose({ open: openLightbox })
   padding: 5px 12px;
   background: rgba(47, 123, 255, 0.18);
   border: 1px solid rgba(47, 123, 255, 0.45);
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 0.75rem;
   color: #7db4ff;
   font-weight: 600;
@@ -235,9 +235,9 @@ defineExpose({ open: openLightbox })
   place-items: center;
   padding: 8px;
   background: #ffffff;
-  border: 2px solid #11182a;
-  border-radius: 6px;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   color: #11182a;
   cursor: pointer;
   transition: all 0.2s;
@@ -257,10 +257,10 @@ defineExpose({ open: openLightbox })
   aspect-ratio: 16/9;
   touch-action: pan-y pinch-zoom;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 16px;
   background: #0f1115;
-  border: 2px solid #11182a;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
 }
 
 .carousel-image {
@@ -316,7 +316,7 @@ defineExpose({ open: openLightbox })
   height: 50px;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 4px;
+  border-radius: 10px;
   overflow: hidden;
   cursor: pointer;
   transition: all 0.2s;
@@ -331,7 +331,7 @@ defineExpose({ open: openLightbox })
 
 .thumbnail.active {
   border-color: var(--accent);
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 .thumbnail:focus-visible {

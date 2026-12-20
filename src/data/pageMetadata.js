@@ -9,6 +9,12 @@ export const pageMetadata = {
     ogImage: DEFAULT_SHARE_IMAGE,
     imageAlt: 'Lakshman Patel — Full Stack AI Engineer'
   },
+  '/lab': {
+    title: 'Engineering Lab | Lakshman Patel',
+    description:
+      'Try a local AI workflow, explore three engineering case studies and their architecture, or navigate the portfolio from a terminal.',
+    ogImage: DEFAULT_SHARE_IMAGE
+  },
   '/gallery': {
     title: 'Project Gallery | Lakshman Patel',
     description: 'Explore all 30+ projects with detailed image galleries and screenshots.',
