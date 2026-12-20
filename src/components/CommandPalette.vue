@@ -4,7 +4,7 @@
       ref="modal"
       class="portfolio-modal palette"
       aria-label="Command palette"
-      @close="visible = false"
+      @close="onClose"
       @click.self="modal?.close()"
     >
       <div v-if="visible">
@@ -143,6 +143,10 @@ async function execute(item) {
     link.download = 'lakshman-patel-resume.pdf'
     link.click()
   }
+}
+function onClose() {
+  // A queued close event can arrive after the palette has reopened.
+  if (!modal.value?.open) visible.value = false
 }
 async function open() {
   if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return

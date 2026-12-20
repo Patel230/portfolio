@@ -502,6 +502,15 @@ test('routes local prompts to interactive diagrams and runs terminal commands', 
     }
     await page.keyboard.press('Control+k')
     const search = page.getByRole('combobox', { name: 'Search portfolio' })
+    // Reopen before the browser delivers the previous dialog's queued close event.
+    await search.evaluate(async input => {
+      const dialog = input.closest('dialog')
+      const closed = new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }))
+      dialog.close()
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))
+      await closed
+    })
+    assert.ok(await search.isVisible(), 'Search remains visible after a rapid reopen')
     await search.fill('terminal')
     await search.press('Enter')
     const field = page.locator('#command')
