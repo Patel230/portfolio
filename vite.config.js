@@ -144,6 +144,9 @@ export default defineConfig({
       output: {
         // Function form required by Vite 8 (Rolldown); the object form is rejected.
         manualChunks(id) {
+          // Fetch Three's scene primitives and WebGL backend in parallel only
+          // after the background has found a usable context.
+          if (id.endsWith('/node_modules/three/build/three.core.js')) return 'three-core'
           if (id.includes('node_modules/vue/') || id.includes('node_modules/vue-router/')) {
             return 'vendor'
           }

@@ -7,6 +7,7 @@ import { chromium } from 'playwright'
 import { build, preview } from 'vite'
 import { getPageMetadata, pageMetadata } from '../src/data/pageMetadata.js'
 
+const rendererFile = /\/(?:three-core|threeRenderer|three\.module)-/
 let directory
 let output
 let server
@@ -43,6 +44,84 @@ test('serves route-specific metadata in HTML before JavaScript runs', async () =
     assert.ok(html.includes(`rel="canonical" href="${url}"`), path)
     assert.ok(html.includes(`property="og:image" content="${image}"`), path)
     assert.ok(!html.includes('__PAGE_'), path)
+  }
+})
+
+test('keeps creation filters on reload and shares a specific screenshot without leaking search terms', async () => {
+  const page = await browser.newPage({
+    viewport: { width: 360, height: 800 },
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block'
+  })
+  try {
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async value => {
+            window.lastCopy = value
+          }
+        }
+      })
+    )
+    await page.goto(origin + '/creations')
+    const field = page.locator('#creations-search')
+    await field.waitFor()
+    const cards = page.locator('#creations-results article')
+    const total = await cards.count()
+    assert.ok(total > 0)
+    assert.equal(await cards.locator('.preview img').count(), total)
+    await field.pressSequentially('Postly')
+    await page.getByLabel('Filter by technology').selectOption('React')
+    const live = page.getByRole('button', { name: /^Live 1$/ })
+    await live.click()
+    await page.waitForURL(url => url.searchParams.get('status') === 'live')
+    await page.reload()
+    await field.waitFor()
+    assert.equal(await field.inputValue(), 'Postly')
+    assert.equal(await page.getByLabel('Filter by technology').inputValue(), 'React')
+    assert.equal(await live.getAttribute('aria-pressed'), 'true')
+    assert.equal(await cards.count(), 1)
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      true
+    )
+    await page.getByRole('button', { name: /^Open Postly gallery/ }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.waitFor()
+    await page.keyboard.press('ArrowRight')
+    await dialog.getByRole('button', { name: 'Copy link' }).click()
+    const url = await page.evaluate(() => window.lastCopy)
+    assert.equal(url, origin + '/gallery?project=postly&image=2')
+    const image = await dialog.locator('img.carousel-image').getAttribute('src')
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: 'Reset filters' }).click()
+    await page.waitForURL(origin + '/creations')
+    assert.equal(await cards.count(), total)
+
+    await page.goto(url)
+    await dialog.waitFor()
+    assert.equal(await dialog.locator('img.carousel-image').getAttribute('src'), image)
+    assert.equal(await dialog.getByText('Full size').getAttribute('href'), image)
+    await page.keyboard.press('ArrowRight')
+    await page.waitForURL(url => url.searchParams.get('image') === '3')
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => {
+        throw new Error('Denied')
+      }
+    })
+    await dialog.getByRole('button', { name: 'Copy link' }).click()
+    assert.equal(await dialog.getByLabel('Screenshot link to copy').inputValue(), page.url())
+    await page.keyboard.press('Escape')
+    await page.waitForURL(origin + '/gallery')
+    await page.goto(origin + '/gallery?project=postly&image=99999')
+    await page.locator('#gallery-search').waitFor()
+    assert.equal(await dialog.count(), 0)
+    await page.getByLabel('Filter by technology').selectOption('Rust')
+    await page.waitForURL(url => url.searchParams.get('tech') === 'Rust')
+    assert.ok((await page.locator('#gallery-results li').count()) > 0)
+    assert.equal(await dialog.count(), 0)
+  } finally {
+    await page.close()
   }
 })
 
@@ -124,7 +203,7 @@ test('traps focus in the mobile navigation and project gallery, then restores it
       await page.locator('meta[property="og:image"]').getAttribute('content'),
       getPageMetadata('/', pageMetadata['/']).image
     )
-    assert.ok(!requested.some(url => /\/(SiteBackground|three\.module)-/.test(url)))
+    assert.ok(!requested.some(url => url.includes('/SiteBackground-') || rendererFile.test(url)))
   } finally {
     await context.close()
   }
@@ -278,6 +357,85 @@ test('switches featured projects on mobile and links back to homepage sections',
   }
 })
 
+test('skips the renderer with Data Saver and checks WebGL support before downloading Three.js', async () => {
+  const page = await browser.newPage({ serviceWorkers: 'block', reducedMotion: 'no-preference' })
+  const requests = []
+  page.on('request', request => requests.push(request.url()))
+  try {
+    await page.addInitScript(() => {
+      const connection = Object.assign(new EventTarget(), { saveData: true })
+      Object.defineProperty(navigator, 'connection', { value: connection })
+      const getContext = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        if (type === 'webgl2') {
+          window.checkedWebGL = true
+          return null
+        }
+        return getContext.call(this, type, ...args)
+      }
+    })
+    await page.goto(origin)
+    await page.locator('.hero-title').waitFor()
+    await page.evaluate(() => new Promise(resolve => requestIdleCallback(() => resolve())))
+    assert.ok(!requests.some(url => url.includes('/SiteBackground-') || rendererFile.test(url)))
+    await page.evaluate(() => {
+      navigator.connection.saveData = false
+      navigator.connection.dispatchEvent(new Event('change'))
+    })
+    await page.waitForFunction(() => window.checkedWebGL, null, { timeout: 6000 })
+    assert.ok(!requests.some(url => rendererFile.test(url)))
+    await page.evaluate(() => {
+      navigator.connection.saveData = true
+      navigator.connection.dispatchEvent(new Event('change'))
+    })
+    await page.locator('.site-bg').waitFor({ state: 'detached' })
+    assert.ok(await page.locator('.hero-title').isVisible())
+  } finally {
+    await page.close()
+  }
+})
+
+test('pauses WebGL behind overlays and resumes after dismissal', async t => {
+  const page = await browser.newPage({ serviceWorkers: 'block', reducedMotion: 'no-preference' })
+  page.setDefaultTimeout(8000)
+  try {
+    if (
+      !(await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2'))))
+    ) {
+      t.skip('WebGL2 unavailable on this Chrome installation')
+      return
+    }
+    await page.addInitScript(() => {
+      const proto = WebGL2RenderingContext.prototype
+      const draw = proto.drawElementsInstanced
+      window.instancedDraws = 0
+      proto.drawElementsInstanced = function (...args) {
+        if (this.canvas.classList.contains('site-bg')) window.instancedDraws++
+        return draw.apply(this, args)
+      }
+    })
+    await page.goto(origin + '/gallery')
+    await page.waitForFunction(() => window.instancedDraws > 0)
+    for (const target of ['.palette-trigger', '.gallery-item']) {
+      await page.locator(target).first().click()
+      await page.getByRole('dialog').waitFor()
+      const counts = await page.evaluate(async () => {
+        const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
+        await frame()
+        await frame()
+        const before = window.instancedDraws
+        for (let i = 0; i < 8; i++) await frame()
+        return [before, window.instancedDraws]
+      })
+      assert.equal(counts[0], counts[1], target)
+      await page.keyboard.press('Escape')
+      await page.waitForFunction(before => window.instancedDraws > before, counts[1])
+    }
+  } finally {
+    await page.close()
+  }
+})
+
 test('pauses the 10-second carousel while reading and honors live motion changes', async () => {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 800 },
@@ -366,12 +524,63 @@ test('keeps the homepage readable across phone, tablet and desktop widths', asyn
         assert.ok(layout.panelBottom <= 768 && layout.actions <= 768, 'desktop at ' + width)
       }
     }
-    assert.equal(await page.locator('#contact').getByRole('link').count(), 6)
+    assert.equal(await page.locator('#contact .contact-grid').getByRole('link').count(), 6)
     assert.equal(await page.locator('#projects .row-thumb-img').count(), 6)
     await page.locator('#projects').scrollIntoViewIfNeeded()
     for (const image of await page.locator('#projects .row-thumb-img').all()) {
       await image.evaluate(el => el.decode())
       assert.equal(await image.evaluate(el => el.currentSrc.startsWith('data:')), false)
+    }
+  } finally {
+    await page.close()
+  }
+})
+
+test('browses all homepage galleries and opens screenshot search results from home and gallery', async () => {
+  const { galleryProjects } = await import('../src/data/gallery.js')
+  const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' })
+  page.setDefaultTimeout(6000)
+  try {
+    await page.goto(origin + '/#gallery')
+    const gallery = page.locator('#gallery')
+    const preview = gallery.locator('.feature')
+    await preview.waitFor()
+    for (const width of [320, 375, 768, 800, 1280]) {
+      await page.setViewportSize({ width, height: 812 })
+      assert.ok(await gallery.evaluate(el => el.scrollWidth <= innerWidth))
+    }
+    const next = gallery.getByRole('button', { name: 'Next project' })
+    for (const project of galleryProjects) {
+      assert.equal(await preview.locator('strong').innerText(), project.name)
+      await next.click()
+    }
+    assert.equal(await preview.locator('strong').innerText(), galleryProjects[0].name)
+    await gallery.getByRole('button', { name: 'Previous project' }).click()
+    assert.equal(await preview.locator('strong').innerText(), galleryProjects.at(-1).name)
+    await gallery.getByRole('button', { name: 'React', exact: true }).click()
+    await gallery.getByRole('button', { name: 'Preview GraphDone' }).click()
+    await preview.click()
+    await page.getByRole('dialog', { name: 'GraphDone gallery' }).waitFor()
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'hidden' })
+    assert.ok(await preview.evaluate(el => el === document.activeElement))
+
+    for (const [query, name] of [
+      ['MeshDone', 'MeshDone'],
+      ['React', 'ReadDone'],
+      ['vue', 'MeshDone']
+    ]) {
+      await page.keyboard.press('Control+k')
+      const field = page.getByRole('combobox', { name: 'Search portfolio' })
+      await field.waitFor()
+      await field.fill(query)
+      await page.getByRole('option', { name: new RegExp(name + '.*Screenshots') }).waitFor()
+      await field.press('Enter')
+      await page.getByRole('dialog', { name: name + ' gallery' }).waitFor()
+      assert.equal(new URL(page.url()).searchParams.get('project'), name.toLowerCase())
+      await page.keyboard.press('Escape')
+      await page.waitForURL(origin + '/gallery')
+      await page.getByRole('dialog').waitFor({ state: 'hidden' })
     }
   } finally {
     await page.close()
@@ -391,6 +600,10 @@ test('connects featured work to the correct case studies and screenshot gallerie
       await page.goBack()
     }
     await page.setViewportSize({ width: 375, height: 812 })
+    await projects.getByRole('button', { name: 'Preview GraphDone gallery' }).click()
+    await page.getByRole('dialog', { name: 'GraphDone gallery' }).waitFor()
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'hidden' })
     for (const name of ['Awesome Horizon', 'Postly', 'GATE 2027']) {
       const trigger = projects.getByRole('button', { name: 'View ' + name + ' screenshots' })
       await trigger.click()
@@ -401,6 +614,90 @@ test('connects featured work to the correct case studies and screenshot gallerie
     }
     await page.getByRole('link', { name: 'Read my journey' }).click()
     await page.waitForURL(origin + '/blog')
+  } finally {
+    await page.close()
+  }
+})
+
+test('opens fleet monitoring from the hero and explains the simulated alert threshold', async () => {
+  const page = await browser.newPage({
+    viewport: { width: 375, height: 812 },
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block'
+  })
+  page.setDefaultTimeout(6000)
+  try {
+    await page.goto(origin)
+    const story = page.getByRole('link', { name: 'incident response time by 40%' })
+    const impact = page.getByRole('link', { name: 'Fleet monitoring case study' })
+    assert.equal(await story.getAttribute('href'), await impact.getAttribute('href'))
+    await story.click()
+    await page.getByRole('heading', { name: 'When a tractor goes quiet' }).waitFor()
+    const example = page.getByRole('region', { name: 'Interactive workflow example' })
+    assert.match(await example.innerText(), /Simulated telemetry/)
+    const slider = example.getByRole('slider')
+    assert.equal(await slider.inputValue(), '2')
+    for (const width of [320, 390, 768, 801, 1280]) {
+      await page.setViewportSize({ width, height: 812 })
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    }
+    await slider.press('Home')
+    for (const count of [2, 1, 1, 1, 0]) {
+      assert.equal(await example.locator('.alert').count(), count)
+      assert.match(await example.locator('output').innerText(), new RegExp('^' + count + ' alert'))
+      await slider.press('ArrowRight')
+    }
+    await page.getByRole('link', { name: 'Reflect', exact: true }).click()
+    await page.getByRole('link', { name: 'Monarch Tractor', exact: true }).click()
+    assert.equal(await slider.inputValue(), '2')
+  } finally {
+    await page.close()
+  }
+})
+
+test('connects practical skills, releases and the contact résumé to their destinations', async () => {
+  const page = await browser.newPage({
+    viewport: { width: 375, height: 812 },
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block'
+  })
+  page.setDefaultTimeout(6000)
+  try {
+    await page.goto(origin + '/#skills')
+    const skills = page.locator('#skills')
+    await skills.waitFor()
+    assert.equal(await skills.getByRole('link').count(), 3)
+    assert.equal(await skills.locator('details').evaluate(el => el.open), false)
+    await skills.locator('summary').click()
+    assert.equal(await skills.locator('details .skill-category:visible').count(), 9)
+    await skills.locator('summary').click()
+    await skills.getByRole('link', { name: /Monarch Tractor/ }).click()
+    await page.waitForURL(origin + '/#impact')
+    const releases = page.locator('#github .release-list a')
+    assert.equal(await releases.count(), 2)
+    for (const release of await releases.all()) {
+      const version = await release.locator('small').innerText()
+      assert.ok((await release.getAttribute('href')).endsWith('/releases/tag/' + version))
+    }
+    const [file] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#contact').getByRole('link', { name: 'Download résumé' }).click()
+    ])
+    assert.deepEqual(
+      await readFile(await file.path()),
+      await readFile(join(output, 'lakshman-patel-resume.pdf'))
+    )
+    await skills.getByRole('link', { name: /Reflect/ }).click()
+    await page.waitForURL(url => url.searchParams.get('project') === 'reflect')
+    await page.getByRole('heading', { name: 'Outcome' }).waitFor()
+    const demo = page.getByRole('region', { name: 'Interactive workflow example' })
+    await demo.getByLabel('Allow edits').check()
+    await demo.getByLabel('Model').selectOption('Model B')
+    assert.equal(await demo.locator('output').innerText(), 'Model B · Read and edit')
+    await page.getByRole('link', { name: 'GraphDone', exact: true }).click()
+    assert.equal(await demo.getByLabel('API tests').isChecked(), false)
+    await page.getByRole('link', { name: 'Reflect', exact: true }).click()
+    assert.equal(await demo.getByLabel('Allow edits').isChecked(), false)
   } finally {
     await page.close()
   }
@@ -479,11 +776,18 @@ test('routes local prompts to interactive diagrams and runs terminal commands', 
     for (const [name, task] of [
       ['GraphDone', 'Find blocked tasks'],
       ['Reflect', 'Switch models'],
-      ['Trace', 'Undo an agent']
+      ['Trace', 'Undo an agent'],
+      ['Monarch Tractor', 'Investigate missing tractor telemetry']
     ]) {
       await page.getByRole('button', { name: new RegExp(task) }).click()
       const sample = page.getByRole('region', { name: 'Interactive workflow example' })
-      if (name === 'Trace') {
+      if (name === 'Monarch Tractor') {
+        const threshold = sample.getByRole('slider')
+        await threshold.press('Home')
+        assert.match(await sample.locator('output').innerText(), /^2 alerts/)
+        await threshold.press('End')
+        assert.match(await sample.locator('output').innerText(), /^0 alerts/)
+      } else if (name === 'Trace') {
         await sample.getByText('Rewind').click()
         assert.match(await sample.locator('output').innerText(), /1000 ms/)
       } else if (name === 'GraphDone') {
@@ -606,7 +910,7 @@ test('opens all current products, downloads a PDF and shares a selected story', 
       )
     }
     const pdf = page.waitForEvent('download')
-    await page.locator('#impact a').click()
+    await page.locator('#impact a[download]').click()
     assert.equal((await readFile(await (await pdf).path())).subarray(0, 5).toString(), '%PDF-')
     await page.getByText('Play my year').click()
     const story = page.locator('dialog.story')
@@ -706,7 +1010,7 @@ test('boots a cached route offline and activates a new build without deleting ot
     const worker = await readFile(join(output, 'sw.js'), 'utf8')
     assert.ok(!worker.includes('__BUILD_ID__'))
     assert.ok(!worker.includes('__PRECACHE_URLS__'))
-    assert.ok(!worker.includes('/three.module-'))
+    assert.ok(!rendererFile.test(worker))
   } finally {
     await context.close()
   }

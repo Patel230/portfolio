@@ -11,8 +11,9 @@
   <article :key="study.id">
     <div class="lab-grid">
       <div>
-        <span class="lab-label">{{ study.title }} · {{ project?.release }}</span>
+        <span class="lab-label">{{ study.title }} · {{ project?.release ?? study.focus }}</span>
         <h2>{{ study.headline }}</h2>
+        <h3>The problem</h3>
         <p>{{ study.question }}</p>
         <a
           class="lab-link"
@@ -22,7 +23,8 @@
           >Visit {{ study.title }} <ArrowUpRight :size="18"
         /></a>
       </div>
-      <img :src="project?.thumb" :alt="study.title + ' project preview'" />
+      <FleetIllustration v-if="study.id === 'monarch'" />
+      <img v-else :src="project?.thumb" :alt="study.title + ' project preview'" />
     </div>
     <div class="lab-grid">
       <div>
@@ -30,10 +32,15 @@
         <p>{{ study.decision }}</p>
       </div>
       <div>
-        <h3>Trade-off</h3>
-        <p>{{ study.tradeoff }}</p>
+        <h3>Outcome</h3>
+        <p>{{ study.outcome }}</p>
       </div>
     </div>
+    <div class="example">
+      <WorkflowSample :project="study.id" />
+    </div>
+    <h3>Trade-off</h3>
+    <p>{{ study.tradeoff }}</p>
     <h3>Interactive architecture</h3>
     <p>Select a step to follow the workflow.</p>
     <div class="diagram" role="group" aria-label="Architecture steps">
@@ -58,14 +65,30 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { ArrowUpRight, ArrowRight, Monitor, Network, Database, Layers } from 'lucide-vue-next'
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Monitor,
+  Network,
+  Database,
+  Layers,
+  Tractor,
+  Cloud,
+  Bell
+} from 'lucide-vue-next'
+import FleetIllustration from './FleetIllustration.vue'
+import WorkflowSample from './WorkflowSample.vue'
 import { studies } from '@/data/lab.js'
 import { projects } from '@/data/projects.js'
 const route = useRoute()
 const study = computed(() => studies.find(item => item.id === route.query.project) ?? studies[0])
 const project = computed(() => projects.find(item => item.title === study.value.title))
 const selected = ref(0)
-const icons = [Monitor, Network, Database, Layers]
+const icons = computed(() =>
+  study.value.id === 'monarch'
+    ? [Tractor, Cloud, Database, Bell]
+    : [Monitor, Network, Database, Layers]
+)
 watch(study, () => {
   selected.value = 0
 })
@@ -81,6 +104,18 @@ img {
   object-position: top;
   border: var(--card-border);
   border-radius: 16px;
+}
+.example {
+  background: linear-gradient(120deg, #191735, #252151);
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 18px;
+  margin-top: 24px;
+  color: white;
+}
+.example .sample {
+  margin: 0;
+  border: 0;
+  padding: 0;
 }
 .diagram {
   display: grid;

@@ -44,12 +44,18 @@ export function useLightbox(projectList) {
   let trigger = null
   let previousOverflow = null
 
-  const openLightbox = (project, triggerEl) => {
+  const openLightbox = (project, triggerEl, imageIndex = 0) => {
     const index = resolveList().findIndex(p => p.id === project.id)
-    if (index < 0) return
+    if (
+      index < 0 ||
+      !Number.isInteger(imageIndex) ||
+      imageIndex < 0 ||
+      imageIndex >= resolveList()[index].images.length
+    )
+      return
 
     currentProjectIndex.value = index
-    carouselIndex.value = 0
+    carouselIndex.value = imageIndex
     thumbnailRefs.value = []
     if (!lightboxOpen.value) {
       trigger = triggerEl ?? document.activeElement
@@ -107,7 +113,13 @@ export function useLightbox(projectList) {
     if (e.key === 'Escape') closeLightbox()
   }
 
-  watch(carouselIndex, () => scrollThumbnailIntoView(carouselIndex.value))
+  watch(
+    [lightboxOpen, carouselIndex],
+    () => {
+      if (lightboxOpen.value) scrollThumbnailIntoView(carouselIndex.value)
+    },
+    { flush: 'post' }
+  )
 
   onMounted(() => window.addEventListener('keydown', handleKeydown))
   onUnmounted(() => {

@@ -15,9 +15,12 @@
         <ProjectSearch
           id="gallery-search"
           v-model="query"
+          v-model:technology="technology"
+          :technologies="technologies"
           label="Search the gallery"
           results-id="gallery-results"
           :count="filteredProjects.length"
+          @reset="reset"
         />
         <p v-if="!filteredProjects.length" class="project-empty">
           No projects match your search. Try a different name or technology.
@@ -26,6 +29,7 @@
           <li v-for="project in filteredProjects" :key="project.id">
             <button
               class="gallery-item depth-card"
+              :data-project="project.id"
               :style="{ '--depth-accent': project.color }"
               :aria-label="`Open ${project.name} gallery (${project.images.length} images)`"
               @click="lightbox?.open(project, $event.currentTarget)"
@@ -57,23 +61,60 @@
       </div>
     </section>
 
-    <ProjectLightbox ref="lightbox" :projects="galleryProjects" />
+    <ProjectLightbox
+      ref="lightbox"
+      :projects="galleryProjects"
+      @change="updateSelection"
+      @close="clearSelection"
+    />
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { galleryProjects } from '@/data/gallery.js'
 import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
-import { filterProjects } from '@/utils/projectSearch.js'
+import { useProjectFilters } from '@/composables/useProjectFilters.js'
 import ProjectSearch from '@/components/ui/ProjectSearch.vue'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
 import { Images as LucideImages } from 'lucide-vue-next'
 
-const query = ref('')
-const filteredProjects = computed(() => filterProjects(galleryProjects, query.value))
-
+const {
+  query,
+  technology,
+  technologies,
+  matches: filteredProjects,
+  reset
+} = useProjectFilters(galleryProjects)
 const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ (null))
+const route = useRoute()
+const router = useRouter()
+
+// Also handle command palette navigation while this view is already mounted.
+watch(
+  [lightbox, () => route.query.project],
+  () => {
+    if (!lightbox.value || lightbox.value.isOpen) return
+    const { project, image = '1' } = route.query
+    const selected = filteredProjects.value.find(item => item.id === project)
+    if (!selected || typeof image !== 'string' || !/^[1-9]\d*$/.test(image)) return
+    const trigger = document.querySelector(`[data-project="${CSS.escape(selected.id)}"]`)
+    lightbox.value?.open(selected, trigger, Number(image) - 1)
+  },
+  { flush: 'post' }
+)
+
+function updateSelection(project, image) {
+  if (route.query.project === project && route.query.image === String(image)) return
+  router.replace({ query: { ...route.query, project, image: String(image) } })
+}
+
+function clearSelection() {
+  if (route.query.project !== undefined) {
+    router.replace({ query: { ...route.query, project: undefined, image: undefined } })
+  }
+}
 </script>
 
 <style scoped>
@@ -91,11 +132,13 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   display: grid;
   list-style: none;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 40px 24px;
+  gap: 24px;
 }
 
 .gallery-item {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   width: 100%;
   padding: 10px 10px 12px;
   background-color: color-mix(in srgb, var(--depth-accent) 5%, var(--bg-card));
@@ -109,6 +152,7 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
 }
 
 .image-wrapper {
+  width: 100%;
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
@@ -175,7 +219,8 @@ const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ 
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .tech-tag {

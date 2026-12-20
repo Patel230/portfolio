@@ -1,6 +1,6 @@
 <template>
   <section class="sample" aria-label="Interactive workflow example">
-    <h3>Try a local example</h3>
+    <h3>{{ project === 'monarch' ? 'When should the alert fire?' : 'Try a local example' }}</h3>
     <template v-if="project === 'graphdone'">
       <p>The release depends on two checks. Mark each one complete.</p>
       <label v-for="check in checks" :key="check">
@@ -20,6 +20,7 @@
         </button>
       </div>
     </template>
+    <TelemetrySample v-else-if="project === 'monarch'" />
     <template v-else>
       <p>Switch the model while keeping the same tool permissions.</p>
       <label
@@ -36,6 +37,7 @@
 </template>
 <script setup>
 import { computed, ref } from 'vue'
+import TelemetrySample from './TelemetrySample.vue'
 import { Undo2, Redo2 } from 'lucide-vue-next'
 defineProps({ project: { type: String, required: true } })
 const checks = ['API tests', 'Code review']

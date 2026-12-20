@@ -4,7 +4,6 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { prefersReducedMotion } from '@/utils/motion.js'
 
 // Keep the artwork in one fixed, non-interactive background on every route.
 const canvasRef = ref(/** @type {HTMLCanvasElement | null} */ (null))
@@ -28,25 +27,22 @@ onMounted(async () => {
   const canvas = canvasRef.value
   if (!canvas) return
 
-  let THREE
-  try {
-    THREE = await import('three')
-  } catch {
-    return
+  // Check capability before fetching the optional renderer.
+  /** @type {WebGLContextAttributes} */
+  const options = {
+    alpha: true,
+    antialias: true,
+    powerPreference: 'low-power'
   }
-  if (!canvas.isConnected) return
-
-  if (!canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' }))
-    return
-  let renderer
+  let THREE, renderer
   try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: 'low-power'
-    })
+    const context = canvas.getContext('webgl2', options)
+    if (!context) return
+    THREE = await import('./threeRenderer.js')
+    if (!canvas.isConnected) return
+    renderer = new THREE.WebGLRenderer({ canvas, context, ...options })
   } catch {
+    // The portfolio still works offline and on browsers without WebGL.
     return
   }
 
@@ -64,40 +60,69 @@ onMounted(async () => {
   scene.add(keyLight)
   const floaters = []
   const edgeColor = () => (document.documentElement.dataset.theme === 'dark' ? 0xc6c2ff : 0x4a477e)
-  const edges = new THREE.LineBasicMaterial({
-    color: edgeColor(),
+  const edges = new THREE.ShaderMaterial({
+    uniforms: { tint: { value: new THREE.Color(edgeColor()) } },
     transparent: true,
-    opacity: 0.34
+    vertexShader: `
+      attribute mat4 transform;
+      void main() {
+        gl_Position = projectionMatrix * modelViewMatrix * transform * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform vec3 tint;
+      void main() {
+        gl_FragColor = vec4(tint, 0.34);
+        #include <colorspace_fragment>
+      }`
+  })
+  const surface = new THREE.MeshStandardMaterial({
+    roughness: 0.45,
+    metalness: 0.08,
+    flatShading: true,
+    transparent: true,
+    opacity: 0.75
   })
   const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
   const count = window.innerWidth < 700 ? 10 : 24
+
+  // Each shape family uses one surface draw and one outline draw. They share
+  // the same transform buffer, so the outlines stay aligned during rotation.
+  const shapes = [
+    new THREE.BoxGeometry(1.6, 1.6, 1.6),
+    new THREE.OctahedronGeometry(1),
+    new THREE.TorusGeometry(1, 0.21, 8, 24),
+    new THREE.DodecahedronGeometry(1)
+  ]
+  const batches = shapes.map((geometry, index) => {
+    const instances = Math.ceil((count - index) / shapes.length)
+    const solid = new THREE.InstancedMesh(geometry, surface, instances)
+    solid.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+    const lines = new THREE.InstancedBufferGeometry()
+    lines.setAttribute('position', new THREE.EdgesGeometry(geometry).getAttribute('position'))
+    lines.setAttribute('transform', solid.instanceMatrix)
+    lines.instanceCount = instances
+    const outline = new THREE.LineSegments(lines, edges)
+    // A batch spans the viewport and its instances move on every frame.
+    solid.frustumCulled = outline.frustumCulled = false
+    outline.renderOrder = 1
+    group.add(solid, outline)
+    return { solid, outline }
+  })
   for (let i = 0; i < count; i++) {
     const angle = (i / count) * Math.PI * 2 + rand() * 0.16
     const z = -7 + rand() * 3.5
     const r = (camera.position.z - z) * tanHalfFov * (0.9 + rand() * 0.13)
     const size = 0.13 + rand() * 0.13
-    const geometry = [
-      () => new THREE.BoxGeometry(size * 1.6, size * 1.6, size * 1.6),
-      () => new THREE.OctahedronGeometry(size),
-      () => new THREE.TorusGeometry(size, 0.042, 8, 24),
-      () => new THREE.DodecahedronGeometry(size)
-    ][i % 4]()
-    const mesh = new THREE.Mesh(
-      geometry,
-      new THREE.MeshStandardMaterial({
-        color: PALETTE[Math.floor(rand() * PALETTE.length)],
-        roughness: 0.45,
-        metalness: 0.08,
-        flatShading: true,
-        transparent: true,
-        opacity: 0.75
-      })
-    )
-    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry), edges))
+    const { solid } = batches[i % shapes.length]
+    const instance = Math.floor(i / shapes.length)
+    solid.setColorAt(instance, new THREE.Color(PALETTE[Math.floor(rand() * PALETTE.length)]))
+    const mesh = new THREE.Object3D()
+    mesh.scale.setScalar(size)
     mesh.position.set(0, Math.sin(angle) * r, z)
     mesh.rotation.set(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI)
-    group.add(mesh)
     floaters.push({
+      solid,
+      instance,
       mesh,
       x: Math.cos(angle) * r,
       baseY: mesh.position.y,
@@ -144,7 +169,6 @@ onMounted(async () => {
   group.add(sparks)
   scene.add(group)
 
-  const reducedMotion = prefersReducedMotion()
   const target = { x: 0, y: 0 }
   let elapsed = 0
   let previousFrame = 0
@@ -160,7 +184,6 @@ onMounted(async () => {
     camera.updateProjectionMatrix()
     sparks.scale.x = camera.aspect
     for (const f of floaters) f.mesh.position.x = f.x * camera.aspect
-    if (reducedMotion) renderFrame()
   }
   resize()
 
@@ -174,7 +197,10 @@ onMounted(async () => {
         floater.baseY + Math.sin(elapsed * floater.speed + floater.phase) * 0.2
       floater.mesh.rotation.x += floater.rotation * dt
       floater.mesh.rotation.y -= floater.rotation * 0.72 * dt
+      floater.mesh.updateMatrix()
+      floater.solid.setMatrixAt(floater.instance, floater.mesh.matrix)
     }
+    for (const { solid } of batches) solid.instanceMatrix.needsUpdate = true
 
     const sparkAttribute = sparkGeometry.attributes.position
     for (let i = 0; i < sparkCount; i++) {
@@ -204,14 +230,15 @@ onMounted(async () => {
     rafId = requestAnimationFrame(loop)
   }
 
-  if (reducedMotion) renderFrame()
-  else if (!document.hidden) rafId = requestAnimationFrame(loop)
-
-  function onVisibilityChange() {
-    if (document.hidden) {
+  function syncPlayback() {
+    if (
+      document.hidden ||
+      renderer.getContext().isContextLost() ||
+      document.querySelector('dialog[open], .lightbox')
+    ) {
       cancelAnimationFrame(rafId)
       rafId = 0
-    } else if (!reducedMotion && !rafId) {
+    } else if (!rafId) {
       previousFrame = 0
       nextFrame = 0
       rafId = requestAnimationFrame(loop)
@@ -223,14 +250,19 @@ onMounted(async () => {
     target.x = (event.clientX / window.innerWidth - 0.5) * 2
     target.y = (event.clientY / window.innerHeight - 0.5) * 2
   }
-  if (!reducedMotion && finePointer)
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
+  if (finePointer) window.addEventListener('pointermove', onPointerMove, { passive: true })
   window.addEventListener('resize', resize)
-  document.addEventListener('visibilitychange', onVisibilityChange)
+  // Vue teleports the screenshot viewer to body. Native dialogs emit toggle.
+  const overlayObserver = new MutationObserver(syncPlayback)
+  overlayObserver.observe(document.body, { childList: true })
+  document.addEventListener('toggle', syncPlayback, true)
+  document.addEventListener('visibilitychange', syncPlayback)
+  canvas.addEventListener('webglcontextlost', syncPlayback)
+  canvas.addEventListener('webglcontextrestored', syncPlayback)
+  syncPlayback()
 
   const themeObserver = new MutationObserver(() => {
-    edges.color.setHex(edgeColor())
-    if (reducedMotion) renderFrame()
+    edges.uniforms.tint.value.setHex(edgeColor())
   })
   themeObserver.observe(document.documentElement, {
     attributes: true,
@@ -241,15 +273,20 @@ onMounted(async () => {
     cancelAnimationFrame(rafId)
     window.removeEventListener('pointermove', onPointerMove)
     window.removeEventListener('resize', resize)
-    document.removeEventListener('visibilitychange', onVisibilityChange)
-
-    scene.traverse(object => {
-      const mesh = /** @type {any} */ (object)
-      mesh.geometry?.dispose?.()
-      const material = mesh.material
-      if (Array.isArray(material)) material.forEach(item => item.dispose())
-      else material?.dispose?.()
-    })
+    overlayObserver.disconnect()
+    document.removeEventListener('toggle', syncPlayback, true)
+    document.removeEventListener('visibilitychange', syncPlayback)
+    canvas.removeEventListener('webglcontextlost', syncPlayback)
+    canvas.removeEventListener('webglcontextrestored', syncPlayback)
+    for (const { solid, outline } of batches) {
+      solid.dispose()
+      solid.geometry.dispose()
+      outline.geometry.dispose()
+    }
+    surface.dispose()
+    edges.dispose()
+    sparkGeometry.dispose()
+    sparkMaterial.dispose()
     renderer.dispose()
   }
 })

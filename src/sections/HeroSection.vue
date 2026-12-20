@@ -17,8 +17,11 @@
           <span class="hero-highlight">they run on.</span>
         </h1>
         <p class="hero-description">
-          I’m Lakshman Patel, an engineer in Bengaluru. I built cloud systems for autonomous
-          tractors. Now I build open-source tools for developers.
+          I’m Lakshman Patel. I built monitoring tools for autonomous tractors at Monarch. Our team
+          cut
+          <router-link to="/lab?view=cases&project=monarch"
+            >incident response time by 40%</router-link
+          >.
         </p>
         <div class="hero-links">
           <a href="#projects" class="btn btn-primary">
@@ -44,7 +47,10 @@
             <a href="#impact"><strong>100+</strong>tractors supported</a>
           </li>
           <li>
-            <router-link to="/creations"><strong>30+</strong>projects</router-link>
+            <router-link to="/creations"
+              ><strong>{{ pocs.length }}</strong
+              >projects</router-link
+            >
           </li>
           <li>
             <a href="#github"
@@ -157,24 +163,9 @@
                 class="raft-msg"
                 :style="{ '--project-delay': `${index * 55}ms` }"
               >
-                <span class="raft-avatar" :class="msg.avatarClass" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24" focusable="false">
-                    <rect
-                      x="4"
-                      y="7"
-                      width="16"
-                      height="12"
-                      rx="3"
-                      fill="#ffffff"
-                      stroke="#11182a"
-                      stroke-width="1.6"
-                    />
-                    <rect x="7" y="10" width="10" height="5" rx="2.5" fill="#141a2e" />
-                    <circle cx="10" cy="12.5" r="1.4" :fill="msg.eye" />
-                    <circle cx="14" cy="12.5" r="1.4" :fill="msg.eye" />
-                    <rect x="11.4" y="3" width="1.3" height="4" fill="#11182a" />
-                    <circle cx="12" cy="3" r="2" :fill="msg.ball" /></svg
-                ></span>
+                <span class="raft-avatar" :class="msg.avatarClass" aria-hidden="true">
+                  <component :is="msg.icon" :size="23" />
+                </span>
                 <span>
                   <span class="raft-meta">
                     <strong>{{ msg.name }}</strong
@@ -218,6 +209,15 @@
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import {
   ArrowDown as LucideArrowDown,
+  Terminal,
+  Network,
+  GitBranch,
+  Lock,
+  History,
+  Send,
+  GraduationCap,
+  Route,
+  Briefcase,
   Layers,
   ArrowUpRight,
   ArrowRight,
@@ -227,6 +227,7 @@ import {
 } from 'lucide-vue-next'
 import { Icon } from '@/components'
 
+import { pocs } from '@/data/pocs.js'
 import { projects } from '@/data/projects.js'
 
 import CarouselBot from '@/components/CarouselBot.vue'
@@ -245,24 +246,21 @@ const MESSAGE_SETS = [
       category: 'AI tools',
       text: 'Build with open-source coding agents.',
       avatarClass: 'av-pink',
-      eye: '#67e8f9',
-      ball: '#ec4899'
+      icon: Terminal
     },
     {
       name: 'Relay',
       category: 'LLM runtime',
       text: 'Connect multiple AI providers through one API.',
       avatarClass: 'av-violet',
-      eye: '#c4b5fd',
-      ball: '#8b5cf6'
+      icon: Network
     },
     {
       name: 'GraphDone',
       category: 'Collaboration',
       text: 'Plan work with teammates and AI agents.',
       avatarClass: 'av-cyan',
-      eye: '#f472b6',
-      ball: '#06b6d4'
+      icon: GitBranch
     }
   ],
   [
@@ -271,24 +269,21 @@ const MESSAGE_SETS = [
       category: 'Security',
       text: 'Give agents access without exposing keys.',
       avatarClass: 'av-yellow',
-      eye: '#fdd70d',
-      ball: '#e17e1b'
+      icon: Lock
     },
     {
       name: 'Trace',
       category: 'Developer tools',
       text: 'Rewind an edit to the agent turn that made it.',
       avatarClass: 'av-cyan',
-      eye: '#67e8f9',
-      ball: '#06b6d4'
+      icon: History
     },
     {
       name: 'Postly',
       category: 'Publishing',
       text: 'Schedule posts across social platforms.',
       avatarClass: 'av-pink',
-      eye: '#f472b6',
-      ball: '#ec4899'
+      icon: Send
     }
   ],
   [
@@ -297,24 +292,21 @@ const MESSAGE_SETS = [
       category: 'Education',
       text: 'Practice daily with 54 full mock exams.',
       avatarClass: 'av-yellow',
-      eye: '#fdd70d',
-      ball: '#e17e1b'
+      icon: GraduationCap
     },
     {
       name: 'Miles',
       category: 'Finance',
       text: 'Track trips, tolls and earnings together.',
       avatarClass: 'av-violet',
-      eye: '#c4b5fd',
-      ball: '#8b5cf6'
+      icon: Route
     },
     {
       name: 'Tracker',
       category: 'Careers',
       text: 'Organize applications and interview reminders.',
       avatarClass: 'av-cyan',
-      eye: '#67e8f9',
-      ball: '#06b6d4'
+      icon: Briefcase
     }
   ]
 ].map(group =>
@@ -522,6 +514,17 @@ onUnmounted(() => {
     font-size: clamp(50px, 5.25vw, 72px);
   }
 }
+.hero-description a {
+  font-weight: 600;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+}
+.hero-description a:hover {
+  text-decoration-color: currentColor;
+}
+
 .hero-description {
   max-width: 50ch;
   text-wrap: balance;
@@ -1036,9 +1039,8 @@ onUnmounted(() => {
   place-items: center;
 }
 
-.raft-avatar svg {
-  width: 32px;
-  height: 32px;
+.raft-avatar {
+  color: #191b39;
 }
 
 .av-pink {

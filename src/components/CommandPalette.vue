@@ -19,7 +19,7 @@
             aria-expanded="true"
             aria-autocomplete="list"
             :aria-activedescendant="results.length ? 'command-' + selected : undefined"
-            placeholder="Find a page, project or action"
+            placeholder="Search projects, tech or pages"
             autocomplete="off"
             @keydown.down.prevent="move(1)"
             @keydown.up.prevent="move(-1)"
@@ -36,8 +36,21 @@
             :aria-selected="selected === i"
             @click="execute(item)"
           >
-            <span>{{ item.label }}</span
-            ><small>{{ item.type }}</small>
+            <img
+              v-if="item.thumbnail"
+              :src="item.thumbnail"
+              loading="lazy"
+              alt=""
+              @error="handleImageError"
+            />
+            <span class="result-name"
+              >{{ item.label }}
+              <small v-if="item.tech">{{ item.tech.join(' · ') }}</small>
+            </span>
+            <small class="result-type"
+              >{{ item.type }}
+              <ArrowUpRight v-if="item.href" :size="14" aria-hidden="true" />
+            </small>
           </li>
         </ul>
         <p role="status">
@@ -53,9 +66,11 @@
   </Teleport>
 </template>
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { Search, X } from 'lucide-vue-next'
+import { Search, X, ArrowUpRight } from 'lucide-vue-next'
+import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
+import { technologyLabel } from '@/utils/projectSearch.js'
 import { projects } from '@/data/projects.js'
 import { pocs } from '@/data/pocs.js'
 import { contactItems } from '@/data/contact.js'
@@ -87,6 +102,8 @@ const pages = {
 }
 const links = new Map(pocs.filter(p => p.link).map(p => [p.name, p.link]))
 for (const p of projects) if (p.link) links.set(p.title, p.link)
+/** @typedef {{label: string, type: string, to?: import('vue-router').RouteLocationRaw, copy?: string, href?: string | null, thumbnail?: string, tech?: string[]}} Command */
+/** @type {Command[]} */
 const items = [
   ...labViews.map(v => ({ label: v.label, to: '/lab?view=' + v.id, type: 'Lab' })),
   { label: 'Download résumé', type: 'PDF' },
@@ -106,9 +123,30 @@ const normalize = text =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f\s]/g, '')
     .toLowerCase()
-const results = computed(() =>
-  items.filter(item => normalize(item.label + ' ' + item.type).includes(normalize(query.value)))
+const gallery = shallowRef(/** @type {typeof import('@/data/gallery.js').galleryProjects} */ ([]))
+const screenshotItems = computed(() =>
+  gallery.value.map(project => ({
+    label: project.name,
+    type: 'Screenshots',
+    thumbnail: thumbSrc(project.thumbnail),
+    tech: project.tech.map(technologyLabel),
+    to: { path: '/gallery', query: { project: project.id, image: '1' } }
+  }))
 )
+/** @type {import('vue').ComputedRef<Command[]>} */
+const results = computed(() => {
+  const term = normalize(query.value)
+  const technology = normalize(technologyLabel(query.value.trim()))
+  if (!term) return items
+  const actions = items.filter(item => normalize(item.label + ' ' + item.type).includes(term))
+  const previews = screenshotItems.value.filter(
+    item =>
+      normalize(item.label + ' screenshots').includes(term) ||
+      normalize(item.label + ' gallery').includes(term) ||
+      item.tech.some(tag => normalize(tag) === technology)
+  )
+  return [...actions, ...previews]
+})
 function highlight() {
   document.getElementById('command-' + selected.value)?.scrollIntoView({ block: 'nearest' })
 }
@@ -123,6 +161,7 @@ function move(delta) {
   selected.value = (selected.value + delta + n) % n
   nextTick(highlight)
 }
+/** @param {Command | undefined} item */
 async function execute(item) {
   if (!item) return
   if (item.copy) {
@@ -150,6 +189,11 @@ function onClose() {
 }
 async function open() {
   if (document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]')) return
+  if (!gallery.value.length) {
+    import('@/data/gallery.js').then(({ galleryProjects }) => {
+      gallery.value = galleryProjects
+    })
+  }
   emit('opening')
   visible.value = true
   query.value = ''
@@ -202,6 +246,44 @@ li {
   padding: 13px 15px;
   border-radius: 12px;
   font-weight: 600;
+}
+li img {
+  width: 60px;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  object-fit: cover;
+  border: var(--card-border);
+}
+.result-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.result-name small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.result-type {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+@media (max-width: 440px) {
+  li {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+  li img {
+    width: 42px;
+  }
+  .result-type {
+    font-size: 0.74rem;
+  }
+  input {
+    font-size: 1rem;
+  }
 }
 li:hover {
   background: var(--bg-secondary);
