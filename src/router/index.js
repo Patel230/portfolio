@@ -50,6 +50,12 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition
+    } else if (
+      to.path === from.path &&
+      !to.hash &&
+      ['Creations', 'Gallery'].includes(String(to.name))
+    ) {
+      return false
     } else if (to.hash) {
       return {
         el: to.hash,

@@ -7,14 +7,19 @@
       </h2>
       <div class="contact-intro">
         <p>Have a question about a project or an idea for a collaboration?</p>
-        <button type="button" @click="copyEmail">
-          <Check v-if="copied" :size="17" aria-hidden="true" /><Copy
-            v-else
-            :size="17"
-            aria-hidden="true"
-          />
-          <span aria-live="polite">{{ copied ? 'Email copied' : 'Copy email address' }}</span>
-        </button>
+        <div class="contact-actions">
+          <a href="/lakshman-patel-resume.pdf" download
+            ><Download :size="17" aria-hidden="true" /> Download résumé</a
+          >
+          <button type="button" @click="copyEmail">
+            <Check v-if="copied" :size="17" aria-hidden="true" /><Copy
+              v-else
+              :size="17"
+              aria-hidden="true"
+            />
+            <span aria-live="polite">{{ copied ? 'Email copied' : 'Copy email address' }}</span>
+          </button>
+        </div>
         <span v-if="failed" role="status">Copy the selected email address manually.</span>
       </div>
       <ul class="contact-grid" :aria-label="`${contactItems.length} contact methods`">
@@ -51,7 +56,7 @@
 import { Icon } from '@/components'
 import { contactItems } from '@/data/contact.js'
 import { ref, onUnmounted } from 'vue'
-import { ArrowUpRight, Check, Copy } from 'lucide-vue-next'
+import { ArrowUpRight, Check, Copy, Download } from 'lucide-vue-next'
 const copied = ref(false)
 const failed = ref(false)
 let timer
@@ -100,6 +105,12 @@ onUnmounted(() => clearTimeout(timer))
   color: var(--text-secondary);
   line-height: 1.55;
 }
+.contact-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.contact-actions a,
 .contact-intro button {
   display: inline-flex;
   align-items: center;
@@ -112,6 +123,15 @@ onUnmounted(() => clearTimeout(timer))
   color: var(--accent-hover);
   border: 1px solid var(--border-hover);
   background: var(--bg-card);
+}
+.contact-actions a {
+  background: var(--accent-fill);
+  color: white;
+  border-color: transparent;
+}
+.contact-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .contact-intro button:hover {
   background: var(--bg-card-hover);

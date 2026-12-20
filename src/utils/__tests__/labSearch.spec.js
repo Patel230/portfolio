@@ -3,6 +3,8 @@ import { matchProject } from '../labSearch.js'
 
 describe('local project matching', () => {
   it.each([
+    ['Investigate missing tractor telemetry', 'monarch'],
+    ['Fleet monitoring and MQTT alerts', 'monarch'],
     ['Which agent changed a line of code?', 'trace'],
     ['coordinate team dependencies', 'graphdone'],
     ['CLI plugins and model providers', 'reflect']

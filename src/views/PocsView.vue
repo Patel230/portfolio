@@ -14,9 +14,13 @@
         <ProjectSearch
           id="creations-search"
           v-model="query"
+          v-model:technology="technology"
+          :technologies="technologies"
+          :has-status="activeFilter !== 'all'"
           label="Search creations"
           results-id="creations-results"
           :count="filteredPocs.length"
+          @reset="reset"
         />
         <!-- Toggle-button group, not ARIA tabs: no tabpanel/arrow-key semantics needed -->
         <div class="filter-tabs" role="group" aria-label="Filter projects by status">
@@ -25,7 +29,7 @@
             :class="['filter-btn', { active: activeFilter === 'all' }]"
             @click="activeFilter = 'all'"
           >
-            All <span class="filter-count">{{ pocs.length }}</span>
+            All <span class="filter-count">{{ matches.length }}</span>
           </button>
           <button
             :aria-pressed="activeFilter === 'live'"
@@ -43,7 +47,7 @@
           </button>
         </div>
         <p v-if="!filteredPocs.length" class="project-empty">
-          No projects match. Try a different search or status.
+          No projects match. Try a different search, technology, or status.
         </p>
         <div id="creations-results" class="pocs-grid" role="list" aria-label="Creations">
           <article
@@ -53,21 +57,37 @@
             role="listitem"
             :style="{ '--poc-color': poc.color }"
           >
+            <button
+              v-if="poc.gallery"
+              type="button"
+              class="preview"
+              :aria-label="`Open ${poc.name} gallery (${poc.gallery.images.length} images)`"
+              @click="lightbox?.open(poc.gallery, $event.currentTarget)"
+            >
+              <img
+                :src="poc.cover"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                @error="handleImageError"
+              />
+              <span><Images :size="14" aria-hidden="true" /> {{ poc.gallery.images.length }}</span>
+            </button>
+            <div v-else-if="poc.cover" class="preview">
+              <img
+                :src="poc.cover"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                @error="handleImageError"
+              />
+            </div>
             <div class="poc-header">
               <div class="poc-icon" aria-hidden="true">
                 <Icon :name="poc.icon" :size="20" />
               </div>
-              <span
-                class="poc-status"
-                :class="poc.status === 'Live' ? 'status-live' : 'status-dev'"
-              >
-                <span class="status-dot" aria-hidden="true" />
-                {{ poc.status }}
-              </span>
+              <h2 class="poc-name">{{ poc.name }}</h2>
             </div>
-            <h2 class="poc-name">
-              {{ poc.name }}
-            </h2>
             <p class="poc-description">
               {{ poc.description }}
             </p>
@@ -76,31 +96,30 @@
                 {{ tech }}
               </span>
             </div>
-            <a
-              v-if="poc.link"
-              :href="poc.link"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="poc-link"
-              :aria-label="`View project: ${poc.name}`"
-            >
-              View Project
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
+            <div class="poc-actions">
+              <span
+                class="poc-status"
+                :class="poc.status === 'Live' ? 'status-live' : 'status-dev'"
               >
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-            </a>
+                <span class="status-dot" aria-hidden="true" />
+                {{ poc.status }}
+              </span>
+              <a
+                v-if="poc.link"
+                :href="poc.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="poc-link"
+                :aria-label="`View project: ${poc.name}`"
+              >
+                Visit site <ArrowUpRight :size="16" aria-hidden="true" />
+              </a>
+            </div>
           </article>
         </div>
       </div>
     </section>
+    <ProjectLightbox ref="lightbox" :projects="galleryProjects" />
   </div>
 </template>
 
@@ -109,17 +128,35 @@ import { ref, computed } from 'vue'
 import { pocs } from '@/data/pocs.js'
 import Icon from '@/components/Icon.vue'
 import ProjectSearch from '@/components/ui/ProjectSearch.vue'
-import { filterProjects } from '@/utils/projectSearch.js'
+import { Images, ArrowUpRight } from 'lucide-vue-next'
+import { projects } from '@/data/projects.js'
+import { galleryProjects } from '@/data/gallery.js'
+import { handleImageError, thumbSrc } from '@/utils/galleryImages.js'
+import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
+import { useProjectFilters } from '@/composables/useProjectFilters.js'
 
-const activeFilter = ref('all')
-const query = ref('')
-const liveCount = computed(() => pocs.filter(p => p.status === 'Live').length)
-const devCount = computed(() => pocs.filter(p => p.status === 'In Development').length)
+const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ (null))
+const creations = pocs.map(poc => {
+  const gallery = galleryProjects.find(item => item.name === poc.name)
+  const cover = gallery
+    ? thumbSrc(gallery.thumbnail)
+    : projects.find(item => item.title === poc.name)?.thumb
+  return { ...poc, gallery, cover }
+})
+const {
+  query,
+  technology,
+  technologies,
+  matches,
+  status: activeFilter,
+  reset
+} = useProjectFilters(creations)
+const liveCount = computed(() => matches.value.filter(p => p.status === 'Live').length)
+const devCount = computed(() => matches.value.filter(p => p.status === 'In Development').length)
 
 const filteredPocs = computed(() => {
   const status = { live: 'Live', dev: 'In Development' }[activeFilter.value]
-  const projects = status ? pocs.filter(project => project.status === status) : pocs
-  return filterProjects(projects, query.value)
+  return status ? matches.value.filter(project => project.status === status) : matches.value
 })
 </script>
 
@@ -136,7 +173,7 @@ const filteredPocs = computed(() => {
 .filter-tabs {
   display: flex;
   gap: 10px;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   flex-wrap: wrap;
 }
 
@@ -204,7 +241,7 @@ const filteredPocs = computed(() => {
   --depth-accent: var(--poc-color);
   position: relative;
   min-height: 290px;
-  padding: 22px;
+  padding: 16px;
   background:
     radial-gradient(
       circle at 100% 0%,
@@ -252,12 +289,67 @@ const filteredPocs = computed(() => {
   outline-offset: 2px;
 }
 
-.poc-header {
-  display: flex;
-  justify-content: flex-start;
+.preview {
+  position: relative;
+  display: block;
+  width: calc(100% + 12px);
+  margin: -6px -6px 16px;
+  aspect-ratio: 16/9;
+  border: var(--card-border);
+  border-radius: calc(var(--card-radius) - 7px);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.preview span {
+  display: inline-flex;
   align-items: center;
+  gap: 5px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #11182a;
+  color: white;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview img {
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  button.preview:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.poc-header,
+.poc-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.poc-header {
+  margin-bottom: 12px;
+}
+
+.poc-actions {
   justify-content: space-between;
-  margin-bottom: 17px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  min-height: 53px;
 }
 
 .poc-icon {
@@ -266,8 +358,8 @@ const filteredPocs = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 14px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--poc-color) 18%, var(--border));
   transition: transform 0.25s var(--ease-out-expo);
@@ -283,7 +375,7 @@ const filteredPocs = computed(() => {
   line-height: 1.25;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin: 0;
 }
 
 .poc-status {
@@ -356,7 +448,7 @@ const filteredPocs = computed(() => {
   font-size: 0.85rem;
   font-weight: 600;
   color: color-mix(in srgb, var(--accent) 70%, var(--text-primary));
-  width: fit-content;
+  min-height: 44px;
   transition: color 0.2s ease;
 }
 
@@ -404,6 +496,14 @@ const filteredPocs = computed(() => {
 
 /* Mobile Small (< 480px) */
 @media (max-width: 479px) {
+  .filter-tabs {
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 7px 9px;
+    font-size: 0.78rem;
+    gap: 4px;
+  }
   .pocs-grid-section {
     padding: 32px 0 50px;
   }

@@ -18,7 +18,8 @@ export function registerServiceWorker() {
   const register = async () => {
     try {
       const registration = await workers.register('/sw.js', { updateViaCache: 'none' })
-      await registration.update()
+      // Some browser policies block registration without returning a worker.
+      await registration?.update()
     } catch (error) {
       console.error('[SW] Registration or update failed:', error)
     }
