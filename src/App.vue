@@ -11,7 +11,7 @@
             <Suspense>
               <template #default>
                 <transition name="page" mode="out-in" @after-enter="focusMainContent">
-                  <component :is="Component" :key="$route.path" />
+                  <component :is="Component" :key="$route.path" @vue:mounted="pageMounted" />
                 </transition>
               </template>
               <template #fallback>
@@ -38,10 +38,15 @@ import ErrorBoundary from './components/ui/ErrorBoundary.vue'
 import ScrollToTop from './components/ui/ScrollToTop.vue'
 import CursorTrail from './components/CursorTrail.vue'
 import { useScrollReveal } from './composables/useScrollReveal.js'
+import { mountedPage } from './utils/mountedPage.js'
 
 const SiteBackground = defineAsyncComponent(() => import('./components/three/SiteBackground.vue'))
 const route = useRoute()
 const mainContent = ref(/** @type {HTMLElement | null} */ (null))
+
+function pageMounted() {
+  mountedPage.value = { path: route.path }
+}
 
 function focusMainContent() {
   const main = mainContent.value

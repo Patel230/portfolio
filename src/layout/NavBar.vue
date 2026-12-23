@@ -173,6 +173,7 @@ import { ChevronDown, Download, Moon, Sun, Search } from 'lucide-vue-next'
 import CommandPalette from '@/components/CommandPalette.vue'
 const palette = ref(/** @type {InstanceType<typeof CommandPalette>|null} */ (null))
 import { useFocusTrap } from '@/composables/useFocusTrap.js'
+import { mountedPage } from '@/utils/mountedPage.js'
 import { scrollBehavior } from '@/utils/motion.js'
 
 const route = useRoute()
@@ -315,32 +316,34 @@ let scrollLockTimer = null
 
 let sectionObserver = null
 
-// The section being read is the last one whose top has passed 40% of the screen. Going by
-// position keeps a highlight in the gaps between sections and at the foot of the page.
+// Sections whose top has passed 40% of the screen. The last of them is the one being read,
+// which keeps a highlight in the gaps between sections and at the foot of the page.
+const passedSections = new Set()
+
 const refreshActiveSection = () => {
   if (!isHomePage.value || scrollLocked) return
-  const line = window.innerHeight * 0.4
-  const passed = SECTIONS.filter(id => {
-    const section = document.getElementById(id)
-    return section && section.getBoundingClientRect().top <= line
-  })
-  activeSection.value = passed.at(-1) ?? ''
+  activeSection.value = SECTIONS.filter(id => passedSections.has(id)).at(-1) ?? ''
 }
 
 const setupSectionObserver = () => {
   sectionObserver?.disconnect()
+  passedSections.clear()
   if (!isHomePage.value) return
-  const sections = SECTIONS.map(id => document.getElementById(id)).filter(el => el !== null)
-  if (!sections.length) {
-    // The home page loads on its own; on a slow connection it isn't here yet.
-    observerSetupTimer = setTimeout(setupSectionObserver, 200)
-    return
+  sectionObserver = new IntersectionObserver(
+    entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) passedSections.add(target.id)
+        else passedSections.delete(target.id)
+      }
+      refreshActiveSection()
+    },
+    // From far above the screen down to the 40% line, so a jump can't skip a section
+    { rootMargin: '99999px 0px -60% 0px' }
+  )
+  for (const id of SECTIONS) {
+    const section = document.getElementById(id)
+    if (section) sectionObserver.observe(section)
   }
-  // Fires as a section's top crosses the 40% line above
-  sectionObserver = new IntersectionObserver(refreshActiveSection, {
-    rootMargin: '-80px 0px -60% 0px'
-  })
-  for (const section of sections) sectionObserver.observe(section)
 }
 
 const toggleMenu = () => {
@@ -417,15 +420,12 @@ const resetMenu = () => {
   closeAllGroups()
 }
 
-let observerSetupTimer = null
-
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
   document.addEventListener('keydown', handleEscape)
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('storage', syncTheme)
   desktopNav.addEventListener('change', resetMenu)
-  observerSetupTimer = setTimeout(setupSectionObserver, 100)
 })
 
 onUnmounted(() => {
@@ -435,7 +435,6 @@ onUnmounted(() => {
   window.removeEventListener('storage', syncTheme)
   desktopNav.removeEventListener('change', resetMenu)
   sectionObserver?.disconnect()
-  clearTimeout(observerSetupTimer)
   clearTimeout(scrollLockTimer)
   releaseMenuFocus()
   preventBodyScroll(false)
@@ -443,9 +442,8 @@ onUnmounted(() => {
 
 watch(isHomePage, val => {
   if (!val) activeSection.value = ''
-  clearTimeout(observerSetupTimer)
-  observerSetupTimer = setTimeout(setupSectionObserver, 100)
 })
+watch(mountedPage, setupSectionObserver, { flush: 'post' })
 
 // Toggle body scroll and trap focus while the full-screen menu is open
 watch(

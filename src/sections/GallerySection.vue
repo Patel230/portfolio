@@ -100,14 +100,21 @@
   </section>
 </template>
 
+<script>
+import { shallowRef } from 'vue'
+
+// Kept between visits. The section then opens at its full height, so going Back to the
+// homepage finds everything below it where the visitor left it.
+const gallery = shallowRef(/** @type {typeof import('@/data/gallery.js').galleryProjects} */ ([]))
+</script>
+
 <script setup>
-import { computed, onMounted, ref, shallowRef } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { carouselSrcset, handleImageError, thumbSrc } from '@/utils/galleryImages.js'
 import { filterProjects, technologyLabel } from '@/utils/projectSearch.js'
 import ProjectLightbox from '@/components/gallery/ProjectLightbox.vue'
 import { ArrowRight, Images, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-vue-next'
 
-const gallery = shallowRef(/** @type {typeof import('@/data/gallery.js').galleryProjects} */ ([]))
 const lightbox = ref(/** @type {InstanceType<typeof ProjectLightbox> | null} */ (null))
 const technology = ref('')
 const position = ref(0)

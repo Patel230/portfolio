@@ -40,6 +40,7 @@ This guide will help you set up the portfolio project for local development.
 | `npm run lint:check` | Check for linting issues without fixing |
 | `npm run format` | Format code with Prettier |
 | `npm run format:check` | Check code formatting |
+| `npm run check` | Run the lint, formatting, type and unit test checks (also runs before each push) |
 | `npm run test` | Run unit tests with Vitest |
 | `npm run test:ui` | Run tests with UI |
 | `npm run test:browser` | Run browser smoke tests after `npx playwright install chromium` |

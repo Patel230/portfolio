@@ -4,5 +4,5 @@ services:
   portfolio:
     build: .
     ports:
-      - "80:4173"
+      - '80:4173'
     restart: unless-stopped

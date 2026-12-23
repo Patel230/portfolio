@@ -1,5 +1,8 @@
 node_modules
 dist
-public
+public/*
+!public/*.js
 package-lock.json
 *.md
+# Holds the styles and scripts that run before the app, laid out by hand
+index.html

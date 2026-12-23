@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lints the staged files and checks their formatting. CI runs its own checks.
+[ -z "${CI:-}" ] || exit 0
+
+IFS='
+'
+set -f
+files=$(git -c core.quotePath=off diff --cached --name-only --diff-filter=ACMR)
+[ -n "$files" ] || exit 0
+[ -x node_modules/.bin/eslint ] || { echo 'pre-commit: run "npm install" first' >&2; exit 1; }
+
+failed=
+code=$(printf '%s\n' "$files" | grep -E '\.(vue|[cm]?js)$')
+[ -z "$code" ] || node_modules/.bin/eslint --max-warnings 0 $code || failed=1
+node_modules/.bin/prettier --check --ignore-unknown --log-level warn $files || failed=1
+[ -z "$failed" ] && exit 0
+echo 'pre-commit: "npm run lint" and "npm run format" fix most of this. Then stage the files again.' >&2
+exit 1

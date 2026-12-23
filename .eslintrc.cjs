@@ -15,11 +15,23 @@ module.exports = {
   plugins: ['vue'],
   rules: {
     'vue/multi-word-component-names': 'off',
-    'vue/no-unused-vars': 'warn',
-    'no-unused-vars': 'warn',
+    'array-callback-return': 'error',
+    eqeqeq: ['error', 'always', { null: 'ignore' }],
+    'no-self-compare': 'error',
+    'no-unused-expressions': 'error',
+    'no-unused-vars': 'error',
+    'no-var': 'error',
+    'prefer-const': 'error',
+    'vue/component-api-style': ['error', ['script-setup']],
+    'vue/no-undef-components': ['error', { ignorePatterns: ['router-link', 'router-view'] }],
+    'vue/no-unused-properties': 'error',
+    'vue/no-unused-refs': 'error',
+    'vue/no-unused-vars': 'error',
     'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
     'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off'
   },
+  // Runs before the app, on whatever browser asks for the page
+  overrides: [{ files: 'public/theme-init.js', rules: { 'no-var': 'off' } }],
   globals: {
     defineProps: 'readonly',
     defineEmits: 'readonly',
