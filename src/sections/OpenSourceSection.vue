@@ -52,7 +52,6 @@
             target="_blank"
             rel="noopener noreferrer"
             class="opensource-link"
-            :style="{ color: item.color }"
             :aria-label="`View ${item.title} on GitHub`"
           >
             <Icon name="github" :size="20" />
@@ -140,7 +139,7 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .opensource-description {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   margin-bottom: 12px;
   line-height: 1.5;
@@ -177,6 +176,7 @@ import { contributions } from '@/data/contributions.js'
   border: 1px solid var(--border);
   border-radius: 11px;
   background: var(--bg-secondary);
+  color: var(--text-secondary);
   transition:
     color 0.2s ease,
     border-color 0.2s ease,
@@ -185,6 +185,7 @@ import { contributions } from '@/data/contributions.js'
 }
 
 .opensource-link:hover {
+  color: var(--text-primary);
   border-color: var(--item-color);
   background-color: color-mix(in srgb, var(--item-color) 10%, var(--bg-card));
 }
@@ -202,74 +203,28 @@ import { contributions } from '@/data/contributions.js'
   }
 }
 
-/* Mobile Large (480px - 767px) */
-@media (max-width: 767px) and (min-width: 480px) {
+/* Phones: the icon and GitHub link share a row above the text. */
+@media (max-width: 767px) {
   .opensource-grid {
     grid-template-columns: 1fr;
-  }
-
-  .opensource-card {
-    padding: 16px;
-    flex-direction: column;
-    align-items: flex-start;
     gap: 12px;
   }
 
-  .opensource-icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .opensource-title {
-    font-size: 1rem;
-  }
-
-  .opensource-description {
-    font-size: 0.85rem;
-  }
-
-  .opensource-link {
-    width: 36px;
-    height: 36px;
-    align-self: flex-end;
-  }
-}
-
-/* Mobile Small (< 480px) */
-@media (max-width: 479px) {
-  .opensource-grid {
-    grid-template-columns: 1fr;
-  }
-
   .opensource-card {
-    padding: 12px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 16px;
   }
 
-  .opensource-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .opensource-title {
-    font-size: 0.95rem;
-  }
-
-  .opensource-description {
-    font-size: 0.8rem;
-  }
-
-  .opensource-tags .tag {
-    padding: 3px 8px;
-    font-size: 0.7rem;
+  .opensource-content {
+    grid-area: 2 / 1 / auto / -1;
   }
 
   .opensource-link {
-    width: 32px;
-    height: 32px;
-    align-self: flex-end;
+    grid-area: 1 / 2;
+    width: 44px;
+    height: 44px;
   }
 }
 

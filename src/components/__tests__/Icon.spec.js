@@ -1,6 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import Icon from '../Icon.vue'
+import { contactItems } from '@/data/contact.js'
+import { contributions } from '@/data/contributions.js'
+import { pocs } from '@/data/pocs.js'
+import { projects } from '@/data/projects.js'
+import { skillCategories } from '@/data/skills.js'
 
 describe('Icon', () => {
   it('renders an svg with the default size', () => {
@@ -26,6 +31,14 @@ describe('Icon', () => {
   it('renders the path(s) for a known icon', () => {
     const wrapper = mount(Icon, { props: { name: 'mail' } })
     expect(wrapper.findAll('path').length).toBeGreaterThan(0)
+  })
+
+  it('has a drawing for every icon named in the site data', () => {
+    const items = [contactItems, contributions, pocs, projects, skillCategories].flat()
+    const names = [...new Set(items.map(item => item.icon))]
+    const missing = names.filter(name => !mount(Icon, { props: { name } }).find('path').exists())
+    expect(names.length).toBeGreaterThan(1)
+    expect(missing).toEqual([])
   })
 
   it('falls back to a circle for an unknown icon name', () => {

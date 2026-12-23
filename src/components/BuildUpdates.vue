@@ -120,11 +120,12 @@ button {
   background: var(--bg-secondary);
   font-size: 0.86rem;
   font-weight: 650;
-  padding: 10px 13px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 24px;
 }
 button:hover {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 button[aria-pressed='true'] {
   background: var(--accent-fill);
@@ -137,7 +138,8 @@ button[aria-pressed='true'] {
 .update a {
   color: var(--accent-hover);
   font-weight: 700;
-  margin-top: 10px;
+  min-height: 44px;
+  margin: 2px 0 -8px;
 }
 .lab-entry {
   display: flex;

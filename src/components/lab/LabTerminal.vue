@@ -43,6 +43,7 @@ import { Terminal, CornerDownLeft } from 'lucide-vue-next'
 import { projects } from '@/data/projects.js'
 import { skillCategories } from '@/data/skills.js'
 import { contactItems } from '@/data/contact.js'
+import { studies } from '@/data/lab.js'
 const email = contactItems.find(item => item.label === 'Email')
 const commands = {
   about: {
@@ -65,7 +66,7 @@ const commands = {
   },
   contact: { message: email?.value, href: email?.href, label: 'Send email' },
   cases: {
-    message: 'GraphDone · Reflect · Trace',
+    message: studies.map(study => study.title).join(' · '),
     to: '/lab?view=cases',
     label: 'Read case studies'
   },

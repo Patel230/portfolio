@@ -188,6 +188,7 @@ onMounted(async () => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   font-size: 16px;
   font-weight: 700;
   color: var(--accent);
@@ -216,7 +217,6 @@ onMounted(async () => {
   .projects-head-right {
     align-items: flex-end;
     text-align: right;
-    padding-bottom: 6px;
   }
 }
 
@@ -329,7 +329,7 @@ onMounted(async () => {
   margin-right: auto;
 }
 .stack span {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 650;
   padding: 4px 8px;
   color: color-mix(in srgb, var(--project-color) 42%, var(--text-primary));
@@ -384,7 +384,7 @@ onMounted(async () => {
 }
 .compact {
   display: grid;
-  grid-template-columns: 28% 1fr;
+  grid-template-columns: minmax(96px, 28%) minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   gap: 12px;
   padding: 14px 14px 0;
@@ -404,7 +404,10 @@ onMounted(async () => {
   margin: 0;
   padding: 0;
 }
+/* Stretching to the row's height would widen the thumbnail over the text beside it. */
 .compact .row-thumb {
+  align-self: start;
+  width: 100%;
   border-radius: 10px;
   aspect-ratio: 1.15;
 }
@@ -438,7 +441,7 @@ onMounted(async () => {
     height: 87%;
   }
   .compact {
-    grid-template-columns: 20% 1fr;
+    grid-template-columns: 20% minmax(0, 1fr);
   }
   .compact .row-thumb {
     aspect-ratio: 1.8;

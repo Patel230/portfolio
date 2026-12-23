@@ -13,7 +13,7 @@
       </div>
 
       <nav class="footer-links-col" aria-label="Site">
-        <h3 class="footer-col-title">Site</h3>
+        <h2 class="footer-col-title">Site</h2>
         <router-link to="/#projects">Projects</router-link>
         <router-link to="/#gallery">Gallery</router-link>
         <router-link to="/#about">About</router-link>
@@ -24,7 +24,7 @@
       </nav>
 
       <nav class="footer-links-col" aria-label="Follow">
-        <h3 class="footer-col-title">Follow</h3>
+        <h2 class="footer-col-title">Follow</h2>
         <a href="https://github.com/Patel230" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a
           href="https://www.linkedin.com/in/lakshman-patel"
@@ -214,6 +214,16 @@ const currentYear = new Date().getFullYear()
 
 .footer-links-col a:hover {
   color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .footer-links-col {
+    gap: 0;
+  }
+
+  .footer-links-col a {
+    padding-block: 9px;
+  }
 }
 
 .footer-hills {

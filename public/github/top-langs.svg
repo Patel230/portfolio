@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title summary" font-family="system-ui, sans-serif">
   <title id="title">Primary language by original public repository</title>
   <desc id="summary">Vue: 2. GDScript: 1. Python: 1. TypeScript: 1</desc>
-  <text x="16" y="28" font-size="17" font-weight="650" fill="#fdd70d">Primary language by original public repository</text>
+  <text x="16" y="28" font-size="17" font-weight="650" fill="#c6bbff">Primary language by original public repository</text>
   <text x="16" y="55" font-size="13" fill="#e5e7eb">Vue</text>
   <rect x="135" y="45" width="300" height="8" rx="3" fill="#282d37"/>
   <rect x="135" y="45" width="300" height="8" rx="3" fill="#818cf8"/>

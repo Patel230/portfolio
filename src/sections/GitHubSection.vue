@@ -321,11 +321,11 @@ const linkIcons = {
 }
 .links-card {
   --depth-accent: #16a34a;
-  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
 }
 .langs-card {
   --depth-accent: #7c3aed;
-  grid-column: span 2;
 }
 
 /* ── Shared card base ── */
@@ -391,8 +391,13 @@ const linkIcons = {
 
 .card-action {
   color: var(--text-muted);
-  display: flex;
-  align-items: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  /* A full-size target that doesn't make the card header taller */
+  margin: -8px -14px -8px 0;
+  border-radius: 12px;
   transition: color 0.2s ease;
 }
 
@@ -401,11 +406,11 @@ const linkIcons = {
 }
 
 /* ── Stats images ── */
-/* GitHub snapshots use a dark inset for contrast in both themes. */
+/* GitHub snapshots use the dark theme's card colour for contrast in both themes. */
 .stats-img-link {
   display: block;
-  background: #0f1115;
-  border-radius: 8px;
+  background: #171528;
+  border-radius: 12px;
   padding: 10px;
 }
 
@@ -451,7 +456,7 @@ const linkIcons = {
 /* ── Quick links ── */
 .quick-links {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  flex: 1;
   gap: 10px;
 }
 
@@ -492,7 +497,7 @@ const linkIcons = {
 
 .ql-text {
   flex: 1;
-  font-size: 0.875rem;
+  font-size: 0.95rem;
   font-weight: 500;
 }
 
@@ -585,14 +590,11 @@ const linkIcons = {
 
   .stats-card,
   .streak-card,
-  .langs-card,
-  .orgs-card,
-  .links-card {
+  .orgs-card {
     grid-column: span 1;
   }
 
-  .orgs-list,
-  .quick-links {
+  .orgs-list {
     grid-template-columns: 1fr;
   }
 
@@ -611,7 +613,11 @@ const linkIcons = {
   }
 
   .card-title {
-    font-size: 0.8rem;
+    font-size: 1rem;
+  }
+
+  .card-action {
+    margin-right: -6px;
   }
 }
 

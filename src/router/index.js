@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getPageMetadata, notFoundMetadata, pageMetadata } from '@/data/pageMetadata.js'
-import { scrollBehavior as motionScrollBehavior } from '@/utils/motion.js'
+import { prefersReducedMotion, scrollBehavior as motionScrollBehavior } from '@/utils/motion.js'
 
 // Prevent browser from interfering with Vue Router's scroll management
 if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
@@ -44,12 +44,21 @@ const routes = [
   }
 ]
 
+// `html` scrolls smoothly, which would glide a new page into place from wherever the last
+// one was left. Let that page fade out first (0.2s, .page-leave-active), then jump.
+const openAt = (position, from) => {
+  const delay = from.matched.length && !prefersReducedMotion() ? 200 : 0
+  return new Promise(resolve => {
+    setTimeout(() => resolve({ ...position, behavior: 'instant' }), delay)
+  })
+}
+
 const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
-      return savedPosition
+      return to.path === from.path ? savedPosition : openAt(savedPosition, from)
     } else if (
       to.path === from.path &&
       !to.hash &&
@@ -63,7 +72,7 @@ const router = createRouter({
         behavior: motionScrollBehavior()
       }
     } else {
-      return { top: 0 }
+      return to.path === from.path ? { top: 0 } : openAt({ top: 0 }, from)
     }
   }
 })

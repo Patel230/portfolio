@@ -5,7 +5,7 @@ export const pageMetadata = {
   '/': {
     title: 'Lakshman Patel | Full Stack AI Engineer',
     description:
-      'Lakshman Patel — Full Stack AI Engineer in Bengaluru. Creator of GraphDone and GrayCodeAI (Reflect, Relay). Python, TypeScript, Go, Vue & React.',
+      'Lakshman Patel — Full Stack AI Engineer in Bengaluru. Creator of GraphDone, GrayCodeAI and Lean Prover. Python, TypeScript, Go, Vue & React.',
     ogImage: DEFAULT_SHARE_IMAGE,
     imageAlt: 'Lakshman Patel — Full Stack AI Engineer'
   },

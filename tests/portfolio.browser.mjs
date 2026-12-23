@@ -245,10 +245,18 @@ test('keeps desktop navigation and primary actions readable in both themes', asy
     for (const theme of ['light', 'dark']) {
       if (theme === 'dark') await page.getByRole('button', { name: 'Switch to dark theme' }).click()
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme)
+      assert.equal(
+        await page.locator('meta[name="theme-color"]').getAttribute('content'),
+        theme === 'dark' ? '#0d0b18' : '#f8f8fc'
+      )
       for (const name of ['See my work', 'Get in touch']) {
         const action = page.getByRole('link', { name, exact: true })
         assert.ok((await action.evaluate(contrast)) >= 4.5, `${theme} ${name}`)
       }
+      assert.ok(
+        (await page.locator('.promo-btn').evaluate(contrast)) >= 4.5,
+        `${theme} RiverRaftLabs`
+      )
 
       await trigger.hover()
       const box = await link.boundingBox()
@@ -489,8 +497,9 @@ test('keeps the homepage readable across phone, tablet and desktop widths', asyn
       const layout = await page.evaluate(() => {
         const box = selector => document.querySelector(selector).getBoundingClientRect()
         const rows = {}
-        for (const chip of document.querySelectorAll('.brand-chip')) {
-          const { top } = chip.getBoundingClientRect()
+        // The label shares the grid with the founder links
+        for (const cell of document.querySelectorAll('.hero-affiliations > *')) {
+          const { top } = cell.getBoundingClientRect()
           rows[top] = (rows[top] || 0) + 1
         }
         const panel = box('.raft-panel')
@@ -501,6 +510,14 @@ test('keeps the homepage readable across phone, tablet and desktop widths', asyn
             box('h1').height / parseFloat(getComputedStyle(document.querySelector('h1')).lineHeight)
           ),
           rows: Object.values(rows),
+          clippedFounders: [...document.querySelectorAll('.brand-chip')]
+            .filter(chip => chip.scrollWidth > chip.clientWidth || chip.scrollHeight > 52)
+            .map(chip => chip.textContent),
+          thumbGaps: [...document.querySelectorAll('#projects .compact')].map(
+            card =>
+              card.querySelector('.row-main').getBoundingClientRect().left -
+              card.querySelector('.row-thumb').getBoundingClientRect().right
+          ),
           actions: box('.hero-links').bottom,
           panelLeft: panel.left,
           headlineRight: box('h1').right,
@@ -519,11 +536,20 @@ test('keeps the homepage readable across phone, tablet and desktop widths', asyn
         layout.rows.every(n => n === layout.rows[0]),
         'founder links at ' + width
       )
+      assert.deepEqual(layout.clippedFounders, [], 'founder names at ' + width)
+      assert.equal(layout.thumbGaps.length, 3)
+      assert.ok(
+        layout.thumbGaps.every(gap => gap > 0),
+        'project thumbnails beside their text at ' + width
+      )
       if (width >= 1024) {
         assert.ok(layout.panelLeft >= layout.headlineRight, 'separate columns at ' + width)
         assert.ok(layout.panelBottom <= 768 && layout.actions <= 768, 'desktop at ' + width)
       }
     }
+    const founders = page.getByRole('group', { name: 'Founder of' }).getByRole('link')
+    assert.equal(await founders.count(), 7)
+    assert.equal(await founders.last().getAttribute('href'), 'https://lean-prover.org/')
     assert.equal(await page.locator('#contact .contact-grid').getByRole('link').count(), 6)
     assert.equal(await page.locator('#projects .row-thumb-img').count(), 6)
     await page.locator('#projects').scrollIntoViewIfNeeded()
@@ -531,6 +557,28 @@ test('keeps the homepage readable across phone, tablet and desktop widths', asyn
       await image.evaluate(el => el.decode())
       assert.equal(await image.evaluate(el => el.currentSrc.startsWith('data:')), false)
     }
+  } finally {
+    await page.close()
+  }
+})
+
+test('opens the next page at its top after following a link far down the homepage', async () => {
+  const page = await browser.newPage({ reducedMotion: 'no-preference', serviceWorkers: 'block' })
+  page.setDefaultTimeout(8000)
+  try {
+    await page.goto(origin)
+    await page.locator('#gallery .feature').waitFor()
+    const [from, to] = await page.evaluate(async () => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
+      const start = window.scrollY
+      document.querySelector('.footer a[href="/creations"]').click()
+      while (!document.querySelector('#creations-search')) await new Promise(requestAnimationFrame)
+      // The page is still fading in. A smooth scroll would need about a second to arrive.
+      await new Promise(resolve => setTimeout(resolve, 100))
+      return [start, window.scrollY]
+    })
+    assert.ok(from > 2000)
+    assert.equal(to, 0)
   } finally {
     await page.close()
   }
@@ -545,6 +593,7 @@ test('browses all homepage galleries and opens screenshot search results from ho
     const gallery = page.locator('#gallery')
     const preview = gallery.locator('.feature')
     await preview.waitFor()
+    await page.locator('.nav-link.active').getByText('Projects').waitFor()
     for (const width of [320, 375, 768, 800, 1280]) {
       await page.setViewportSize({ width, height: 812 })
       assert.ok(await gallery.evaluate(el => el.scrollWidth <= innerWidth))

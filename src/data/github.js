@@ -39,7 +39,7 @@ export const githubOrgs = [
     color: '#0369a1',
     url: 'https://github.com/Lean-Prover',
     avatar: 'https://avatars.githubusercontent.com/u/318098434?v=4',
-    description: 'Automated theorem proving for Lean 4'
+    description: 'Open-source agent that writes and checks Lean 4 proofs'
   },
   {
     login: 'UseTrace-SI',
