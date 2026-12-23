@@ -1,7 +1,7 @@
 name: Publish Docker image
 
 # Publishes the nginx image built from Dockerfile to GHCR, so the Packages tab
-# has an image to show. Runs on version tags (v0.5.0) and on manual dispatch.
+# has an image to show. Runs on version tags (v0.5.1) and on manual dispatch.
 # `docker run --rm -p 4173:80 ghcr.io/patel230/portfolio:<tag>` serves the site.
 
 on:

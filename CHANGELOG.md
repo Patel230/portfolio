@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+### Added
+- Docker image published to GitHub Container Registry (`ghcr.io/patel230/portfolio`) on version tags, with a matching CI workflow
+
+### Fixed
+- `docker-compose.yml` port mapping: the container listens on port 80, not 4173
+
 ## [0.5.0] - 2026-12-23
 
 ### Added

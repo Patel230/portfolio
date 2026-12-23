@@ -137,7 +137,7 @@ as `<username>.github.io/portfolio/` doesn't work.
 
 The image is published to GitHub Container Registry as
 `ghcr.io/patel230/portfolio`, tagged with the release version (for example
-`ghcr.io/patel230/portfolio:v0.5.0`) and the commit SHA. `.github/workflows/docker.yml`
+`ghcr.io/patel230/portfolio:v0.5.1`) and the commit SHA. `.github/workflows/docker.yml`
 builds and pushes it whenever a `v*` tag is pushed, or when started by hand
 from the Actions tab. The `main` branch is not built on every push, so only
 versioned releases appear in Packages.
@@ -145,7 +145,7 @@ versioned releases appear in Packages.
 ### Pull and Run
 
 ```bash
-docker run --rm -p 4173:80 ghcr.io/patel230/portfolio:v0.5.0
+docker run --rm -p 4173:80 ghcr.io/patel230/portfolio:v0.5.1
 # then open http://localhost:4173
 ```
 
