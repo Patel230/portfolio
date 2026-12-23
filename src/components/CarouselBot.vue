@@ -11,7 +11,7 @@
     <path d="M151 26 Q161 24 163 12 Q165 24 175 26 Q165 28 163 39 Q161 28 151 26Z" fill="#ac80ff" />
     <g stroke="#201942" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <g class="head">
-        <path d="M95 32 V13" />
+        <path class="antenna" d="M95 32 V13" />
         <circle cx="95" cy="10" r="7" fill="#ff78ac" />
         <rect x="33" y="52" width="124" height="30" rx="11" fill="#9484ff" />
         <rect x="43" y="27" width="104" height="73" rx="29" fill="url(#bot-shell)" />
@@ -40,6 +40,10 @@
   overflow: visible;
   pointer-events: none;
   filter: drop-shadow(0 6px 8px #29246326);
+}
+/* The dark outline would disappear into the dark theme and leave the tip floating. */
+[data-theme='dark'] .antenna {
+  stroke: #9484ff;
 }
 .head,
 .eyes {

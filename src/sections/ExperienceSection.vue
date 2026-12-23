@@ -3,7 +3,7 @@
     <div class="container">
       <span class="section-label fade-in-up text-cyan" data-reveal>Experience</span>
       <h2 id="experience-heading" class="section-title fade-in-up" data-reveal>
-        Where I've <span class="text-cyan">worked.</span>
+        Where I’ve <span class="text-cyan">worked.</span>
       </h2>
       <EngineeringImpact />
       <div class="timeline">
@@ -63,14 +63,15 @@ const jobs = [
   },
   {
     role: 'Creator (Open Source)',
-    company: 'RiverRaftLabs · GraphDone · GrayCodeAI',
+    company: 'RiverRaftLabs\u00a0· GraphDone\u00a0· GrayCodeAI\u00a0· Lean\u00a0Prover',
     url: 'https://riverraftlabs.com/',
     dates: 'Nov 2025 – Present',
     color: '#0d9488',
-    tech: ['Go', 'TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'Neo4j'],
+    tech: ['Go', 'TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'Neo4j', 'Lean 4'],
     points: [
       'Co-created GraphDone with Matthew Valancy — a graph of work where people and AI agents collaborate as peers, with an MCP server giving agents the same powers as the UI.',
       'Built Reflect, a model-agnostic terminal coding agent in Go, and Relay, a universal LLM provider runtime handling auth, routing, streaming, retries, and caching (GrayCodeAI).',
+      'Founded Lean Prover, a theorem-proving agent for Lean 4 that drafts a proof, compiles it, and repairs the errors until it type-checks.',
       'Shipped Tracker, a Kanban job-application tracker on React, Hono, Cloudflare Workers, and D1.'
     ]
   },
@@ -216,7 +217,7 @@ a.job-company:hover {
 .job-points li {
   position: relative;
   padding-left: 20px;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.6;
 }
@@ -239,16 +240,22 @@ a.job-company:hover {
   background-color: color-mix(in srgb, var(--job-color) 16%, var(--bg-card));
   border: 1px solid color-mix(in srgb, var(--job-color) 30%, var(--border));
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
 }
 
 @media (max-width: 479px) {
-  .job-role {
-    font-size: 0.98rem;
+  .timeline {
+    padding-left: 24px;
   }
-  .job-dates {
-    font-size: 0.72rem;
+  .timeline-item > .timeline-marker {
+    left: -24px;
+  }
+  .timeline-card {
+    padding: 18px 16px;
+  }
+  .job-role {
+    font-size: 1.05rem;
   }
 }
 </style>

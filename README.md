@@ -22,7 +22,7 @@
 
 Building intelligent full-stack applications using AI. 3+ years experience in **Python, TypeScript, Flask, FastAPI, MySQL, AWS**, and creating production-ready systems.
 
-- 🔭 Currently **AI/ML Infrastructure & Agent Systems Engineer @ OmniNode**; building at **RiverRaftLabs** — **GraphDone**, **GrayCodeAI** (Reflect, Relay) — in open source
+- 🔭 Currently **AI/ML Infrastructure & Agent Systems Engineer @ OmniNode**; building at **RiverRaftLabs** — **GraphDone**, **GrayCodeAI** (Reflect, Relay) — in open source; founder of **[Lean Prover](https://lean-prover.org/)**
 - 🤖 Building AI coding agents and LLM infrastructure in **Go** and **TypeScript**
 - 🌱 Exploring **AI Agents**, **LLMs**, **MCP**, and **Cloud Architecture**
 - 💬 Ask me about **Vue.js**, **FastAPI**, **Neo4j**, **AI Integration**
@@ -36,6 +36,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 | **GraphDone** | TypeScript, React, GraphQL, MCP, Cloudflare, D1 | [View](https://graphdone.com/) |
 | **Reflect** | Go, AI Agents, MCP, CLI | [View](https://github.com/GrayCodeAI/reflect) |
 | **Relay** | Go, LLM Gateway, Streaming | [View](https://github.com/GrayCodeAI/relay) |
+| **Lean Prover** | Python, Lean 4, LLM, MCP | [View](https://lean-prover.org/) |
 | **Tracker** | React, Hono, Cloudflare Workers, D1 | [View](https://tracker.lakshmanp.com/) |
 | **Awesome Horizon** | Vue.js, Vercel, Open Source | [View](https://awesome-horizon.vercel.app/) |
 | **Awesome Skills** | TypeScript, Next.js, Vercel | [View](https://awesome-skills-eight.vercel.app/) |

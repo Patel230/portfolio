@@ -2,11 +2,13 @@
 // Default is LIGHT; only an explicit stored toggle choice overrides it.
 // External file (not inline) so it satisfies the site CSP `script-src 'self'`.
 ;(function () {
+  var theme = 'light'
   try {
-    var stored = localStorage.getItem('lp-theme')
-    document.documentElement.dataset.theme =
-      stored === 'dark' || stored === 'light' ? stored : 'light'
+    if (localStorage.getItem('lp-theme') === 'dark') theme = 'dark'
   } catch (e) {
-    document.documentElement.dataset.theme = 'light'
+    // Storage is blocked, so there is no saved choice to apply.
   }
+  document.documentElement.dataset.theme = theme
+  // Dark --bg-primary from style.css, which has not loaded yet.
+  if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0d0b18'
 })()

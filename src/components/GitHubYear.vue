@@ -157,6 +157,7 @@ button.play-year {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 44px;
   padding: 10px 14px;
   color: var(--accent-hover);
   font-weight: 700;
@@ -224,7 +225,7 @@ button {
   padding: 6px 14px;
   border-radius: 9px;
   font-size: 14px;
-  min-height: 36px;
+  min-height: 40px;
   font-weight: 700;
 }
 .years button[aria-pressed='true'] {
@@ -351,7 +352,7 @@ footer {
 a {
   font-size: 14px;
   gap: 5px;
-  min-height: 40px;
+  min-height: 44px;
   font-weight: 650;
   color: var(--text-secondary);
 }
@@ -373,11 +374,9 @@ a:hover {
     display: none;
   }
   .years button {
-    padding: 5px 9px;
-    font-size: 13px;
+    padding: 5px 12px;
   }
   .bars button {
-    font-size: 11px;
     padding: 0 12%;
   }
   .month {
@@ -388,10 +387,7 @@ a:hover {
   }
   .readout,
   a {
-    font-size: 12px;
-  }
-  .peak {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 @media (max-width: 359px) {

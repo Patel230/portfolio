@@ -86,7 +86,7 @@
               class="dropdown-link"
               :class="{ active: itemActive(item) }"
               :aria-current="
-                itemActive(item) ? (item.type === 'route' ? 'page' : 'true') : undefined
+                itemActive(item) ? ($route.path === item.to ? 'page' : 'true') : undefined
               "
               @click="handleItemClick(item, $event)"
             >
@@ -102,7 +102,7 @@
           aria-keyshortcuts="Meta+k Control+k"
           @click="palette?.open()"
         >
-          <Search :size="17" aria-hidden="true" /><span>Search</span><kbd>⌘ K</kbd>
+          <Search :size="17" aria-hidden="true" /><span>Search</span><kbd>{{ shortcut }}</kbd>
         </button>
         <a
           class="nav-link resume-link"
@@ -177,6 +177,7 @@ import { scrollBehavior } from '@/utils/motion.js'
 
 const route = useRoute()
 const router = useRouter()
+const shortcut = /Mac/.test(navigator.userAgent) ? '⌘ K' : 'Ctrl K'
 const isMenuOpen = ref(false)
 const menuRef = ref(/** @type {HTMLElement | null} */ (null))
 const menuButtonRef = ref(/** @type {HTMLElement | null} */ (null))
@@ -188,25 +189,28 @@ const openGroups = reactive({})
 // across tabs via the storage event.
 const theme = ref(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 function applyTheme(next) {
+  const root = document.documentElement
   theme.value = next
-  document.documentElement.dataset.theme = next
+  root.dataset.theme = next
+  // Tint the browser bar to match the site, whose theme can differ from the device's.
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg-primary').trim())
+}
+function toggleTheme() {
+  const next = theme.value === 'dark' ? 'light' : 'dark'
+  applyTheme(next)
   try {
     localStorage.setItem('lp-theme', next)
   } catch {
     /* storage unavailable — theme still applies for this tab */
   }
 }
-function toggleTheme() {
-  applyTheme(theme.value === 'dark' ? 'light' : 'dark')
+function syncTheme(event) {
+  if (event.key === 'lp-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
+    applyTheme(event.newValue)
+  }
 }
-onMounted(() => {
-  window.addEventListener('storage', event => {
-    if (event.key === 'lp-theme' && (event.newValue === 'dark' || event.newValue === 'light')) {
-      theme.value = event.newValue
-      document.documentElement.dataset.theme = event.newValue
-    }
-  })
-})
 
 const { activate: trapMenuFocus, deactivate: releaseMenuFocus } = useFocusTrap()
 
@@ -229,7 +233,7 @@ const navGroups = [
       { type: 'section', id: 'projects', label: 'Projects' },
       { type: 'route', to: '/creations', label: 'Creations' },
       { type: 'route', to: '/lab', label: 'Engineering lab' },
-      { type: 'route', to: '/gallery', label: 'Gallery' }
+      { type: 'route', to: '/gallery', id: 'gallery', label: 'Gallery' }
     ]
   },
   {
@@ -245,21 +249,20 @@ const sectionHref = id => (isHomePage.value ? `#${id}` : `/#${id}`)
 const contactLink = computed(() => sectionHref('contact'))
 
 const activeSection = ref('')
+// In page order
 const SECTIONS = [
+  'projects',
+  'about',
   'experience',
   'skills',
-  'projects',
+  'gallery',
   'opensource',
   'github',
   'portfolio-stack',
-  'about',
   'contact'
 ]
 
-const itemActive = item => {
-  if (item.type === 'route') return route.path === item.to
-  return activeSection.value === item.id
-}
+const itemActive = item => route.path === item.to || activeSection.value === item.id
 
 const groupActive = label => {
   const group = navGroups.find(g => g.label === label)
@@ -311,39 +314,33 @@ let scrollLocked = false
 let scrollLockTimer = null
 
 let sectionObserver = null
-const visibleSections = new Set()
 
+// The section being read is the last one whose top has passed 40% of the screen. Going by
+// position keeps a highlight in the gaps between sections and at the foot of the page.
 const refreshActiveSection = () => {
   if (!isHomePage.value || scrollLocked) return
-  let current = ''
-  for (const id of SECTIONS) {
-    if (visibleSections.has(id)) {
-      current = id
-      break
-    }
-  }
-  activeSection.value = current
+  const line = window.innerHeight * 0.4
+  const passed = SECTIONS.filter(id => {
+    const section = document.getElementById(id)
+    return section && section.getBoundingClientRect().top <= line
+  })
+  activeSection.value = passed.at(-1) ?? ''
 }
 
 const setupSectionObserver = () => {
   sectionObserver?.disconnect()
-  visibleSections.clear()
   if (!isHomePage.value) return
-  sectionObserver = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visibleSections.add(entry.target.id)
-        else visibleSections.delete(entry.target.id)
-      }
-      refreshActiveSection()
-    },
-    // Band: below the fixed navbar, top 40% of the viewport
-    { rootMargin: '-80px 0px -60% 0px' }
-  )
-  for (const id of SECTIONS) {
-    const el = document.getElementById(id)
-    if (el) sectionObserver.observe(el)
+  const sections = SECTIONS.map(id => document.getElementById(id)).filter(el => el !== null)
+  if (!sections.length) {
+    // The home page loads on its own; on a slow connection it isn't here yet.
+    observerSetupTimer = setTimeout(setupSectionObserver, 200)
+    return
   }
+  // Fires as a section's top crosses the 40% line above
+  sectionObserver = new IntersectionObserver(refreshActiveSection, {
+    rootMargin: '-80px 0px -60% 0px'
+  })
+  for (const section of sections) sectionObserver.observe(section)
 }
 
 const toggleMenu = () => {
@@ -426,6 +423,7 @@ onMounted(() => {
   document.addEventListener('click', handleClickOutside)
   document.addEventListener('keydown', handleEscape)
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('storage', syncTheme)
   desktopNav.addEventListener('change', resetMenu)
   observerSetupTimer = setTimeout(setupSectionObserver, 100)
 })
@@ -434,6 +432,7 @@ onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside)
   document.removeEventListener('keydown', handleEscape)
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('storage', syncTheme)
   desktopNav.removeEventListener('change', resetMenu)
   sectionObserver?.disconnect()
   clearTimeout(observerSetupTimer)
@@ -573,6 +572,7 @@ watch(
 .nav-link {
   font-size: 14px;
   font-weight: 600;
+  line-height: 24px;
   color: var(--text-primary);
   transition:
     color 0.25s ease,
@@ -621,7 +621,7 @@ watch(
 .contact-nav-link {
   margin-left: auto;
   position: relative;
-  color: var(--accent);
+  color: var(--accent-hover);
   font-weight: 700;
   padding: 8px 18px;
   border-radius: 999px;
@@ -797,7 +797,6 @@ watch(
 .mobile-menu-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .menu-icon {
@@ -868,9 +867,13 @@ watch(
   }
 
   .nav-link {
-    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1rem;
     font-weight: 700;
-    padding: 14px 16px;
+    line-height: 1.4;
+    padding: 10px 16px;
     text-align: left;
     background: var(--bg-primary);
     border: var(--card-border);
@@ -917,12 +920,13 @@ watch(
     position: static;
     transform: none;
     min-width: 0;
-    padding: 4px 4px 4px 16px;
+    padding: 0 0 0 10px;
     background: none;
     border: none;
+    border-radius: 0;
     box-shadow: none;
     border-left: 2px solid var(--border);
-    margin-left: 8px;
+    margin-left: 22px;
     opacity: 1;
     visibility: hidden;
     height: 0;
@@ -933,12 +937,16 @@ watch(
   .dropdown.open {
     visibility: visible;
     height: auto;
+    margin-block: 6px;
     transform: none;
   }
 
   .dropdown-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 1rem;
-    padding: 9px 10px;
+    padding: 8px 10px;
   }
 }
 
@@ -950,11 +958,6 @@ watch(
 
   .nav-links {
     padding: 20px 20px 30px;
-  }
-
-  .nav-link {
-    font-size: 1rem;
-    padding: 8px 2px;
   }
 }
 
@@ -976,7 +979,6 @@ watch(
 .dropdown-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {

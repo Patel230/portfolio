@@ -19,7 +19,11 @@
           </p>
           <p>
             Today I work on agent infrastructure at <strong>OmniNode</strong>. I also co-created
-            <a href="https://graphdone.com/" target="_blank" rel="noopener noreferrer">GraphDone</a>
+            <a href="https://graphdone.com/" target="_blank" rel="noopener noreferrer">GraphDone</a
+            >, founded
+            <a href="https://lean-prover.org/" target="_blank" rel="noopener noreferrer"
+              >Lean Prover</a
+            >
             and build open-source coding tools at
             <a href="https://graycodeai.com/" target="_blank" rel="noopener noreferrer"
               >GrayCodeAI</a
@@ -166,7 +170,7 @@ import { ArrowRight } from 'lucide-vue-next'
 }
 
 .info-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -239,20 +243,12 @@ import { ArrowRight } from 'lucide-vue-next'
     gap: 32px;
   }
 
-  .about-text p {
-    font-size: 0.9rem;
-  }
-
   .about-info {
     gap: 16px;
   }
 
   .info-item {
     padding: 14px;
-  }
-
-  .info-value {
-    font-size: 0.95rem;
   }
 }
 
@@ -263,45 +259,12 @@ import { ArrowRight } from 'lucide-vue-next'
     gap: 24px;
   }
 
-  .about-text p {
-    font-size: 0.85rem;
-    margin-bottom: 12px;
-  }
-
   .about-info {
     gap: 12px;
   }
 
   .info-item {
-    padding: 12px;
-  }
-
-  .info-label {
-    font-size: 0.65rem;
-  }
-
-  .info-value {
-    font-size: 0.9rem;
-  }
-
-  .info-sub {
-    font-size: 0.8rem;
-  }
-
-  .status-indicator {
-    width: 6px;
-    height: 6px;
-  }
-}
-
-/* Extra Small (< 320px) */
-@media (max-width: 319px) {
-  .about-text p {
-    font-size: 0.8rem;
-  }
-
-  .info-value {
-    font-size: 0.85rem;
+    padding: 14px 16px;
   }
 }
 

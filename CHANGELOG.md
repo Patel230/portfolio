@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Lean Prover in the founder strip, About, Experience, Creations and search (it was removed in 0.3.0 as not a personal project)
+- Each name in the founder strip now says what it does, in even rows at every screen width
+
+### Changed
+- Phone text is no longer scaled down: body copy is 15–17px and labels are at least 12px
+- Larger tap targets for menus, product buttons, footer links and GitHub card links
+- Quick Links and Top Languages sit side by side in the GitHub section, and the stat cards use the site's lilac
+- Phone cards for open source work and the site stack put the name above the description
+
+### Fixed
+- Following a link from far down a page opens the next page at its top instead of gliding up to it
+- Project thumbnails no longer cover their text on phones and tablets
+- Seventeen misdrawn icons, including the ones for RiverRaftLabs and Vaultly
+- "Visit RiverRaftLabs" and the project status badges are readable in the dark theme
+- The browser bar and loading screen match the chosen theme, and follow a change made in another tab
+- The navigation highlights Projects while the gallery is on screen, and shows Ctrl K outside macOS
+- Focus outlines follow the shape of round buttons, and the loading spinner respects reduced motion
+- Navigation labels and blog chapter numbers line up, and the robot antenna is visible in the dark theme
+
 ## [0.4.0] - 2026-12-19
 
 ### Added

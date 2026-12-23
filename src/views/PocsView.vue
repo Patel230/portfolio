@@ -221,7 +221,7 @@ const filteredPocs = computed(() => {
   padding: 0 5px;
   background: var(--bg-tertiary);
   border-radius: 9px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -382,7 +382,7 @@ const filteredPocs = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -401,6 +401,14 @@ const filteredPocs = computed(() => {
   color: color-mix(in srgb, #9c6612 90%, var(--text-primary));
 }
 
+[data-theme='dark'] .status-live {
+  color: color-mix(in srgb, #2a9c71 55%, white);
+}
+
+[data-theme='dark'] .status-dev {
+  color: color-mix(in srgb, #db9a27 65%, white);
+}
+
 .status-dot {
   width: 6px;
   height: 6px;
@@ -410,7 +418,7 @@ const filteredPocs = computed(() => {
 }
 
 .poc-description {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
   margin-bottom: 16px;
   line-height: 1.6;
@@ -528,16 +536,6 @@ const filteredPocs = computed(() => {
 
   .poc-description {
     font-size: 0.875rem;
-  }
-
-  .poc-tags .tag {
-    padding: 3px 10px;
-    font-size: 0.7rem;
-  }
-
-  .poc-status {
-    font-size: 0.6rem;
-    padding: 3px 8px;
   }
 }
 

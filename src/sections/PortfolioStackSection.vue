@@ -33,6 +33,8 @@
               :fill="item.fill ? 'currentColor' : 'none'"
               :stroke="item.fill ? 'none' : 'currentColor'"
               stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
               aria-hidden="true"
             >
               <path v-for="(path, i) in item.paths" :key="i" :d="path" />
@@ -129,7 +131,7 @@ import { stackItems } from '@/data/portfolioStack.js'
 }
 
 .stack-description {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -171,10 +173,6 @@ import { stackItems } from '@/data/portfolioStack.js'
   .stack-name {
     font-size: 1rem;
   }
-
-  .stack-description {
-    font-size: 0.8rem;
-  }
 }
 
 /* Mobile Small (< 480px) */
@@ -185,47 +183,24 @@ import { stackItems } from '@/data/portfolioStack.js'
   }
 
   .stack-card {
-    padding: 12px;
-    display: flex;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: auto 1fr;
     align-items: center;
+    column-gap: 14px;
     text-align: left;
-    gap: 12px;
   }
 
   .stack-icon {
-    width: 36px;
-    height: 36px;
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
     margin: 0;
-    flex-shrink: 0;
   }
 
   .stack-name {
-    font-size: 0.95rem;
-    margin-bottom: 4px;
-  }
-
-  .stack-description {
-    font-size: 0.75rem;
-  }
-}
-
-/* Extra Small (< 320px) */
-@media (max-width: 319px) {
-  .stack-card {
-    padding: 10px;
-  }
-
-  .stack-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .stack-name {
-    font-size: 0.85rem;
-  }
-
-  .stack-description {
-    font-size: 0.7rem;
+    font-size: 1rem;
+    margin-bottom: 0;
   }
 }
 

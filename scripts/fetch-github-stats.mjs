@@ -12,7 +12,7 @@ const YEARS_FILE = new URL('../src/data/githubYears.json', import.meta.url)
 
 const USER = 'Patel230'
 const PROFILE_URL = `https://api.github.com/users/${USER}`
-const STREAK_URL = `https://streak-stats.demolab.com/?user=${USER}&theme=dark&hide_border=true&background=00000000&ring=ffd700&fire=f97316&currStreakLabel=ffd700&sideLabels=b3b3b3`
+const STREAK_URL = `https://streak-stats.demolab.com/?user=${USER}&theme=dark&hide_border=true&background=00000000&ring=b5a7ff&fire=f97316&currStreakLabel=c6bbff&sideLabels=b3b3b3`
 
 // A response is only "good" if it's an SVG that isn't the service's error card.
 function isValidSvg(text) {
@@ -68,7 +68,7 @@ function svgCard(title, summary, content, date) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title summary" font-family="system-ui, sans-serif">
   <title id="title">${escapeXml(title)}</title>
   <desc id="summary">${escapeXml(summary)}</desc>
-  <text x="16" y="28" font-size="17" font-weight="650" fill="#fdd70d">${escapeXml(title)}</text>
+  <text x="16" y="28" font-size="17" font-weight="650" fill="#c6bbff">${escapeXml(title)}</text>
   ${content}
   <text x="16" y="179" font-size="11" fill="#a7adb8">GitHub public data · ${date}</text>
 </svg>

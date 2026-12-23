@@ -183,7 +183,7 @@ function clearSelection() {
   gap: 5px;
   background: #11182a;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 4px;

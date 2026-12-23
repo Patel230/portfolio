@@ -131,8 +131,9 @@ const current = computed(
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   font-weight: 700;
-  margin-top: 14px;
+  margin-top: 5px;
 }
 @media (max-width: 800px) {
   .lab-grid {

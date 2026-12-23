@@ -98,7 +98,9 @@ const posts = [...rawPosts].reverse().map(post => ({
 }
 
 .journey-index summary {
-  min-height: 24px;
+  /* Fills the card's padding, so the whole header can be tapped */
+  margin: -16px -18px;
+  padding: 16px 18px;
   cursor: pointer;
   font-weight: 600;
   color: var(--text-primary);
@@ -117,7 +119,9 @@ const posts = [...rawPosts].reverse().map(post => ({
 }
 
 .journey-index a {
-  display: inline-block;
+  /* A block, so the number lines up with the first line of a long title */
+  display: block;
+  width: fit-content;
   padding-block: 5px;
   color: var(--accent-hover);
   text-decoration: underline;
@@ -140,7 +144,7 @@ const posts = [...rawPosts].reverse().map(post => ({
 }
 
 .post-tag {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -160,17 +164,18 @@ const posts = [...rawPosts].reverse().map(post => ({
 .post-title {
   scroll-margin-top: 16px;
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 2.5rem);
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 20px;
-  line-height: 1.35;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .post-body :deep(p) {
-  font-size: 19px;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   color: var(--text-secondary);
-  line-height: 30px;
+  line-height: 1.6;
   margin-bottom: 16px;
 }
 
@@ -271,14 +276,6 @@ const posts = [...rawPosts].reverse().map(post => ({
   .post-card {
     padding: 20px;
   }
-
-  .post-title {
-    font-size: 1.15rem;
-  }
-
-  .post-body :deep(p) {
-    font-size: 0.9rem;
-  }
 }
 
 @media (max-width: 479px) {
@@ -287,15 +284,7 @@ const posts = [...rawPosts].reverse().map(post => ({
   }
 
   .posts-list {
-    gap: 32px;
-  }
-
-  .post-title {
-    font-size: 1.05rem;
-  }
-
-  .post-body :deep(p) {
-    font-size: 0.85rem;
+    gap: 20px;
   }
 }
 

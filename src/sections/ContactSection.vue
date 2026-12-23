@@ -3,7 +3,7 @@
     <div class="container">
       <span class="section-label fade-in-up text-violet" data-reveal>Contact</span>
       <h2 id="contact-heading" class="section-title fade-in-up" data-reveal>
-        Let's <span class="text-violet">talk.</span>
+        Let’s <span class="text-violet">talk.</span>
       </h2>
       <div class="contact-intro">
         <p>Have a question about a project or an idea for a collaboration?</p>
@@ -215,7 +215,7 @@ onUnmounted(() => clearTimeout(timer))
 }
 
 .contact-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -272,32 +272,12 @@ onUnmounted(() => clearTimeout(timer))
   }
 
   .contact-icon {
-    width: 32px;
-    height: 32px;
-  }
-
-  .contact-icon svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .contact-label {
-    font-size: 11px;
+    width: 40px;
+    height: 40px;
   }
 
   .contact-value {
-    font-size: 14px;
-  }
-}
-
-/* Extra Small (< 320px) */
-@media (max-width: 319px) {
-  .contact-item {
-    padding: 8px 10px;
-  }
-
-  .contact-value {
-    font-size: 0.75rem;
+    font-size: 0.95rem;
   }
 }
 

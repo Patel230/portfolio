@@ -191,7 +191,8 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  color: var(--accent-hover);
+  /* Always on white, so it can't use the accent that turns pale in the dark theme. */
+  color: #4943c6;
   font-size: 16px;
   font-weight: 700;
   padding: 11px 18px;
@@ -308,11 +309,8 @@ import { ArrowRight as LucideArrowRight, Asterisk as LucideAsterisk } from 'luci
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg-card) 70%, transparent);
   color: var(--text-secondary);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
   z-index: 1;
 }
 

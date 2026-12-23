@@ -49,6 +49,16 @@ export const pocs = [
     status: 'Live'
   },
   {
+    name: 'Lean Prover',
+    description:
+      'An agent that writes Lean 4 proofs — it drafts with an LLM, compiles, reads the errors and repairs until the proof type-checks.',
+    tech: ['Python', 'Lean 4', 'LLM', 'MCP'],
+    link: 'https://lean-prover.org/',
+    icon: 'square-check',
+    color: '#dd8a28',
+    status: 'Live'
+  },
+  {
     name: 'Miles',
     description:
       'Mileage, tolls, expenses, invoices, and income in one workspace for independent work.',

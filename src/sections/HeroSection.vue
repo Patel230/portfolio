@@ -79,19 +79,22 @@
             <line x1="60" y1="90" x2="80" y2="470" />
             <line x1="700" y1="150" x2="740" y2="470" />
           </g>
-          <circle cx="60" cy="90" r="6" fill="#ec4899" />
-          <circle cx="210" cy="60" r="5" fill="#06b6d4" />
-          <circle cx="340" cy="130" r="7" fill="#8b5cf6" />
-          <circle cx="520" cy="80" r="5" fill="#fdd70d" />
-          <circle cx="700" cy="150" r="6" fill="#ec4899" />
-          <circle cx="80" cy="470" r="5" fill="#22c55e" />
-          <circle cx="240" cy="400" r="7" fill="#045df3" />
-          <circle cx="430" cy="480" r="6" fill="#8b5cf6" />
-          <circle cx="620" cy="410" r="5" fill="#06b6d4" />
-          <circle cx="740" cy="470" r="7" fill="#fdd70d" />
-          <circle cx="340" cy="130" r="12" class="gn-pulse" />
-          <circle cx="240" cy="400" r="12" class="gn-pulse" style="animation-delay: 0.8s" />
-          <circle cx="700" cy="150" r="12" class="gn-pulse" style="animation-delay: 1.6s" />
+          <!-- Zero-length round strokes stay circular while the graph stretches to fit. -->
+          <path class="gn-pulse" d="M340 130h.01" />
+          <path class="gn-pulse" d="M240 400h.01" style="animation-delay: 0.8s" />
+          <path class="gn-pulse" d="M700 150h.01" style="animation-delay: 1.6s" />
+          <g class="graph-nodes">
+            <path d="M60 90h.01" stroke="#ec4899" stroke-width="9" />
+            <path d="M210 60h.01" stroke="#06b6d4" stroke-width="8" />
+            <path d="M340 130h.01" stroke="#8b5cf6" stroke-width="10" />
+            <path d="M520 80h.01" stroke="#fdd70d" stroke-width="8" />
+            <path d="M700 150h.01" stroke="#ec4899" stroke-width="9" />
+            <path d="M80 470h.01" stroke="#22c55e" stroke-width="8" />
+            <path d="M240 400h.01" stroke="#045df3" stroke-width="10" />
+            <path d="M430 480h.01" stroke="#8b5cf6" stroke-width="9" />
+            <path d="M620 410h.01" stroke="#06b6d4" stroke-width="8" />
+            <path d="M740 470h.01" stroke="#fdd70d" stroke-width="10" />
+          </g>
         </svg>
 
         <div ref="panel" class="raft-panel">
@@ -197,7 +200,10 @@
           :style="{ '--brand-color': brand.color }"
         >
           <span class="brand-icon" aria-hidden="true"><Icon :name="brand.icon" :size="19" /></span>
-          {{ brand.name }}
+          <span>
+            <strong>{{ brand.name }}</strong>
+            <small>{{ brand.focus }}</small>
+          </span>
         </a>
       </div>
     </div>
@@ -312,17 +318,55 @@ const MESSAGE_SETS = [
   group.map(message => ({ ...message, href: message.href ?? projectLinks.get(message.name) }))
 )
 const brands = [
-  { name: 'RiverRaftLabs', href: 'https://riverraftlabs.com/', icon: 'sparkles', color: '#625be7' },
-  { name: 'GrayCodeAI', href: 'https://graycodeai.com/', icon: 'bot', color: '#df6090' },
+  {
+    name: 'RiverRaftLabs',
+    focus: 'AI product lab',
+    href: 'https://riverraftlabs.com/',
+    icon: 'sparkles',
+    color: '#625be7'
+  },
+  {
+    name: 'GrayCodeAI',
+    focus: 'Coding agents',
+    href: 'https://graycodeai.com/',
+    icon: 'bot',
+    color: '#df6090'
+  },
   {
     name: 'GATEAndTech',
+    focus: 'Exam prep',
     href: 'https://gateandtech.in/',
     icon: 'graduation-cap',
     color: '#d49a0c'
   },
-  { name: 'Trace', href: 'https://usetrace.si/', icon: 'activity', color: '#d65b3f' },
-  { name: 'Postly', href: 'https://postlysocial.net/', icon: 'send', color: '#138ea8' },
-  { name: 'Vaultly', href: 'https://usevaultly.dev/', icon: 'lock', color: '#8d83eb' }
+  {
+    name: 'Trace',
+    focus: 'Agent history',
+    href: 'https://usetrace.si/',
+    icon: 'activity',
+    color: '#d65b3f'
+  },
+  {
+    name: 'Postly',
+    focus: 'Social publishing',
+    href: 'https://postlysocial.net/',
+    icon: 'send',
+    color: '#138ea8'
+  },
+  {
+    name: 'Vaultly',
+    focus: 'Agent credentials',
+    href: 'https://usevaultly.dev/',
+    icon: 'lock',
+    color: '#8d83eb'
+  },
+  {
+    name: 'Lean Prover',
+    focus: 'Lean 4 proofs',
+    href: 'https://lean-prover.org/',
+    icon: 'square-check',
+    color: '#dd8a28'
+  }
 ]
 
 const slideSet = ref(0)
@@ -477,7 +521,7 @@ onUnmounted(() => {
   margin-bottom: 24px;
 }
 .hero-sticker a {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 .hero-sticker-dot {
   width: 8px;
@@ -544,16 +588,19 @@ onUnmounted(() => {
   background: var(--glass-bg);
   border-block: 1px solid var(--border);
 }
+/* The label takes the first cell, so with seven names it fills 2 × 4, 4 × 2 and 8 × 1
+   grids exactly. Rebalance the columns when the number of names changes. */
 .hero-affiliations {
   max-width: 1350px;
-  padding: 20px 48px;
+  padding: 14px 16px;
   margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
 }
 .hero-affiliation-label {
+  display: flex;
+  align-items: center;
   font: 650 0.75rem var(--font-mono);
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -562,47 +609,62 @@ onUnmounted(() => {
 .brand-chip {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  font-size: clamp(14px, 1.25vw, 17px);
-  letter-spacing: -0.025em;
-  font-weight: 700;
+  gap: 10px;
+  min-height: 52px;
   color: var(--text-primary);
 }
-.brand-chip:hover {
+.brand-chip strong,
+.brand-chip small {
+  display: block;
+  line-height: 1.35;
+}
+.brand-chip strong {
+  font-size: clamp(13px, 3.85vw, 15px);
+  letter-spacing: -0.025em;
+}
+.brand-chip small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.brand-chip:hover strong {
   color: var(--accent-hover);
-}
-@media (max-width: 1150px) {
-  .hero-affiliations {
-    padding: 20px 30px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px 18px;
-  }
-  .hero-affiliation-label {
-    grid-column: 1/-1;
-    margin-bottom: 6px;
-  }
-}
-@media (max-width: 570px) {
-  .hero-affiliations {
-    padding: 20px 16px;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 8px;
-  }
-  .brand-chip {
-    gap: 6px;
-    font-size: clamp(12px, 3.55vw, 15px);
-  }
 }
 .brand-icon {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--brand-color) 17%, transparent);
   color: var(--brand-color);
+  transition: transform 0.25s var(--ease-spring);
+}
+.brand-chip:hover .brand-icon {
+  transform: translateY(-2px);
+}
+@media (min-width: 640px) {
+  .hero-affiliations {
+    padding-inline: 40px;
+  }
+}
+@media (min-width: 760px) {
+  .hero-affiliations {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-affiliations {
+    padding-inline: 48px;
+  }
+}
+@media (min-width: 1240px) {
+  .hero-affiliations {
+    grid-template-columns: repeat(8, auto);
+    justify-content: space-between;
+    column-gap: 12px;
+  }
 }
 [data-theme='dark'] .brand-icon {
   color: color-mix(in srgb, var(--brand-color) 75%, white);
@@ -713,10 +775,6 @@ onUnmounted(() => {
   .hero-stats-line a {
     font-size: 12px;
   }
-  .hero-socials a {
-    width: 35px;
-    height: 35px;
-  }
   .hero-sticker {
     font-size: 12px;
     margin-bottom: 18px;
@@ -728,7 +786,10 @@ onUnmounted(() => {
   }
   .hero-links {
     padding-top: 20px;
-    gap: 10px;
+    gap: 10px 8px;
+  }
+  .hero-socials {
+    gap: 2px;
   }
   .hero-links .btn,
   .hero-ghost {
@@ -737,6 +798,9 @@ onUnmounted(() => {
   }
   .hero-links .btn {
     padding-inline: 14px;
+  }
+  .hero-ghost {
+    padding-inline: 0;
   }
 }
 
@@ -795,35 +859,40 @@ onUnmounted(() => {
 .graph-edges polyline {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 7 7;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
   opacity: 0.45;
   animation: dashMove 1.1s linear infinite;
 }
 
 @keyframes dashMove {
   to {
-    stroke-dashoffset: -14;
+    stroke-dashoffset: -12;
   }
 }
 
+.graph-nodes path,
 .gn-pulse {
   fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.gn-pulse {
   stroke: var(--accent);
-  stroke-width: 2;
-  opacity: 0.6;
-  transform-box: fill-box;
-  transform-origin: center;
+  stroke-width: 22;
+  opacity: 0.2;
   animation: gnPulse 2.4s ease-out infinite;
 }
 
 @keyframes gnPulse {
   0% {
-    transform: scale(0.4);
-    opacity: 0.7;
+    stroke-width: 8;
+    opacity: 0.5;
   }
   100% {
-    transform: scale(1.7);
+    stroke-width: 34;
     opacity: 0;
   }
 }
@@ -1073,9 +1142,9 @@ onUnmounted(() => {
 .raft-meta small {
   margin-left: 8px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
 .raft-msgtext {
@@ -1149,6 +1218,13 @@ onUnmounted(() => {
   }
 }
 @media (max-width: 379px) {
+  .brand-chip {
+    gap: 8px;
+  }
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+  }
   .raft-hash {
     display: none;
   }
