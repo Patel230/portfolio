@@ -6,6 +6,44 @@ This document explains how to deploy the portfolio to various platforms.
 > portfolio builds as a static site with route-specific metadata. Vercel
 > (`vercel.json`) and Docker (`nginx.conf`) also serve those pages.
 
+## Cloudflare Pages (Production)
+
+`lakshmanp.com` is the Pages project `lakshman-portfolio`. Merging to `main`
+does not publish it.
+
+### Publish by Hand
+
+From an up-to-date `main`, after `npx wrangler login`:
+
+```bash
+npm ci && npm run build
+npx wrangler pages deploy dist --project-name lakshman-portfolio --branch main
+```
+
+### Publish Every Monday
+
+`.github/workflows/publish.yml` publishes `main` every Monday, after the weekly
+GitHub stats are merged. You can also start it from the Actions tab. It stays
+off until the repository has these two secrets:
+
+```bash
+# Create the token in Cloudflare: My Profile > API Tokens > Create Custom Token,
+# with the permission Account > Cloudflare Pages > Edit
+gh secret set CLOUDFLARE_API_TOKEN
+
+# `npx wrangler whoami` shows the account ID
+gh secret set CLOUDFLARE_ACCOUNT_ID
+```
+
+### www Address
+
+A small Worker sends `www.lakshmanp.com` to the same page on `lakshmanp.com`.
+Deploying it also creates the DNS record and the certificate:
+
+```bash
+npx wrangler deploy --config cloudflare/www-redirect/wrangler.jsonc
+```
+
 ## Vercel (Alternative)
 
 Vercel deployment is supported via `vercel.json` (security headers +
