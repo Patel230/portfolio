@@ -2,11 +2,11 @@
 // a full Chromium). Install it ad hoc when capturing: npm i -D puppeteer
 // Afterwards run scripts/optimize-gallery-images.mjs to produce the WebP
 // derivatives the site actually serves.
-import puppeteer from 'puppeteer';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import puppeteer from 'puppeteer'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const websites = [
   {
@@ -44,49 +44,49 @@ const websites = [
     url: 'https://tracker.lakshmanp.com/',
     outputDir: 'public/images/gallery/tracker'
   }
-];
+]
 
 async function captureScreenshots() {
   const browser = await puppeteer.launch({
     headless: 'new',
     args: ['--no-sandbox', '--disable-setuid-sandbox']
-  });
+  })
 
-  console.log('Starting screenshot capture...\n');
+  console.log('Starting screenshot capture...\n')
 
   for (const site of websites) {
-    console.log(`Capturing: ${site.name}`);
-    console.log(`  URL: ${site.url}`);
-    
-    const page = await browser.newPage();
-    await page.setViewport({ width: 1920, height: 1080 });
-    
+    console.log(`Capturing: ${site.name}`)
+    console.log(`  URL: ${site.url}`)
+
+    const page = await browser.newPage()
+    await page.setViewport({ width: 1920, height: 1080 })
+
     try {
-      await page.goto(site.url, { waitUntil: 'networkidle0', timeout: 30000 });
-      
+      await page.goto(site.url, { waitUntil: 'networkidle0', timeout: 30000 })
+
       // Wait for animations and lazy loading
-      await new Promise(r => setTimeout(r, 2000));
-      
+      await new Promise(r => setTimeout(r, 2000))
+
       // Get page height for full page screenshot
-      const bodyHeight = await page.evaluate(() => document.body.scrollHeight);
-      const viewportHeight = 1080;
-      const totalScreenshots = 5;
-      
+      const bodyHeight = await page.evaluate(() => document.body.scrollHeight)
+      const viewportHeight = 1080
+      const totalScreenshots = 5
+
       // Calculate scroll positions for 5 evenly distributed screenshots
-      const scrollStep = Math.max(0, (bodyHeight - viewportHeight) / (totalScreenshots - 1));
-      
+      const scrollStep = Math.max(0, (bodyHeight - viewportHeight) / (totalScreenshots - 1))
+
       // Capture 5 screenshots
       for (let i = 0; i < totalScreenshots; i++) {
-        const y = Math.min(i * scrollStep, bodyHeight - viewportHeight);
-        await page.evaluate((scrollY) => {
-          window.scrollTo(0, scrollY);
-        }, y);
-        
-        await new Promise(r => setTimeout(r, 500));
-        
-        const screenshotNum = (i + 1).toString().padStart(2, '0');
-        const outputPath = path.join(__dirname, '..', site.outputDir, `${screenshotNum}.png`);
-        
+        const y = Math.min(i * scrollStep, bodyHeight - viewportHeight)
+        await page.evaluate(scrollY => {
+          window.scrollTo(0, scrollY)
+        }, y)
+
+        await new Promise(r => setTimeout(r, 500))
+
+        const screenshotNum = (i + 1).toString().padStart(2, '0')
+        const outputPath = path.join(__dirname, '..', site.outputDir, `${screenshotNum}.png`)
+
         await page.screenshot({
           path: outputPath,
           type: 'png',
@@ -96,21 +96,20 @@ async function captureScreenshots() {
             width: 1920,
             height: viewportHeight
           }
-        });
-        
-        console.log(`  ✓ Saved: ${screenshotNum}.png`);
+        })
+
+        console.log(`  ✓ Saved: ${screenshotNum}.png`)
       }
-      
     } catch (error) {
-      console.error(`  ✗ Error capturing ${site.name}: ${error.message}`);
+      console.error(`  ✗ Error capturing ${site.name}: ${error.message}`)
     }
-    
-    await page.close();
-    console.log('');
+
+    await page.close()
+    console.log('')
   }
 
-  await browser.close();
-  console.log('Screenshot capture complete!');
+  await browser.close()
+  console.log('Screenshot capture complete!')
 }
 
-captureScreenshots().catch(console.error);
+captureScreenshots().catch(console.error)

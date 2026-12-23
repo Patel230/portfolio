@@ -8,6 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
     "dev": "vite",
     "fetch-github-stats": "node scripts/fetch-github-stats.mjs",
     "gallery:optimize": "node scripts/optimize-gallery-images.mjs",
@@ -18,14 +19,16 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix",
-    "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs",
-    "format": "prettier --write src/",
-    "format:check": "prettier --check src/",
+    "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
+    "test:hooks": "node --test tests/ai-credits.mjs",
     "test:browser": "node --test tests/portfolio.browser.mjs",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "check": "npm run lint:check && npm run format:check && npm run typecheck && npm run test:coverage -- --run && npm run test:hooks"
   },
   "dependencies": {
     "dompurify": "^3.4.8",

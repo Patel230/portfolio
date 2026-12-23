@@ -27,10 +27,10 @@ Thank you for your interest in contributing to this portfolio project!
 
 2. **Test your changes**
    ```bash
-   npm run lint      # Check linting
-   npm run format    # Format code
-   npm run test      # Run tests
-   npm run build     # Ensure build passes
+   npm run lint           # Fix lint problems
+   npm run format         # Format code
+   npm run check          # Lint, formatting, types and unit tests
+   npm run test:browser   # Build the site and test it in Chromium
    ```
 
 3. **Commit your changes**
@@ -38,6 +38,15 @@ Thank you for your interest in contributing to this portfolio project!
    git add .
    git commit -m "feat: add new feature"
    ```
+
+### Commit Hooks
+
+`npm install` turns on the Git hooks in `.githooks/`:
+
+- **pre-commit** lints the staged files and checks their formatting.
+- **commit-msg** removes AI co-author lines, such as `Co-authored-by: Claude` or `Copilot`.
+  CI rejects a pull request that still has one.
+- **pre-push** runs `npm run check`.
 
 ### Commit Message Format
 
@@ -179,9 +188,8 @@ function handleClick(event) { ... }
 1. **Update documentation** if needed
 2. **Add tests** for new features
 3. **Ensure all checks pass**:
-   - Linting: `npm run lint`
-   - Tests: `npm run test`
-   - Build: `npm run build`
+   - Lint, formatting, types and unit tests: `npm run check`
+   - Build and browser tests: `npm run test:browser`
 4. **Fill out PR template** with:
    - Description of changes
    - Screenshots (if UI changes)

@@ -14,8 +14,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  no-ai-credits:
+    # Backs up the commit-msg hook, which can be skipped or missing on another machine.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout commit history
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Check commits for AI co-authors
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: sh scripts/ai-credits.sh check "$BASE..$HEAD"
+
   lint-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout code
@@ -30,10 +50,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Gate on critical advisories only (high/moderate are tracked via
-      # Dependabot; a full gate would be red today on vue advisories).
-      - name: Audit dependencies (critical gate)
-        run: npm audit --audit-level=critical
+      # Moderate advisories are tracked via Dependabot. Today's are all in test tools.
+      - name: Audit dependencies (high and critical)
+        run: npm audit --audit-level=high
 
       - name: Run ESLint
         run: npm run lint:check
@@ -47,12 +66,14 @@ jobs:
       - name: Run tests with coverage gate
         run: npm run test:coverage -- --run
 
+      - name: Test commit hooks
+        run: npm run test:hooks
+
       - name: Validate gallery images
         run: npm run gallery:check
 
       - name: Build project
         run: npm run build
-
 
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
