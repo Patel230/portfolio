@@ -366,16 +366,20 @@ const handleNavClick = async section => {
   closeAllGroups()
   activeSection.value = section
   scrollLocked = true
-  if (isHomePage.value) {
-    scrollToSection(section)
-  } else {
-    await router.push({ path: '/', hash: `#${section}` })
+  try {
+    if (isHomePage.value) {
+      scrollToSection(section)
+    } else {
+      await router.push({ path: '/', hash: `#${section}` })
+    }
+  } finally {
+    // Unlock even if navigation rejects, or the highlight stays frozen.
+    clearTimeout(scrollLockTimer)
+    scrollLockTimer = setTimeout(() => {
+      scrollLocked = false
+      refreshActiveSection()
+    }, 1500)
   }
-  clearTimeout(scrollLockTimer)
-  scrollLockTimer = setTimeout(() => {
-    scrollLocked = false
-    refreshActiveSection()
-  }, 1500)
 }
 
 // Close menus/dropdowns when clicking outside
