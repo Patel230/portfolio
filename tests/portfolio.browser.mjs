@@ -43,8 +43,16 @@ test('serves route-specific metadata in HTML before JavaScript runs', async () =
     assert.ok(html.includes(`<title>${title.replaceAll('&', '&amp;')}</title>`), path)
     assert.ok(html.includes(`rel="canonical" href="${url}"`), path)
     assert.ok(html.includes(`property="og:image" content="${image}"`), path)
+    assert.ok(html.includes('name="robots" content="index, follow"'), path)
     assert.ok(!html.includes('__PAGE_'), path)
   }
+})
+
+test('publishes a not-found page for everything else', async () => {
+  const html = await readFile(join(output, '404.html'), 'utf8')
+  assert.ok(html.includes('<title>404 - Page Not Found | Lakshman Patel</title>'))
+  assert.ok(html.includes('name="robots" content="noindex"'))
+  assert.ok(!html.includes('__PAGE_'))
 })
 
 test('keeps creation filters on reload and shares a specific screenshot without leaking search terms', async () => {
@@ -609,6 +617,76 @@ test('returns to the same place on the homepage after going back', async () => {
     } finally {
       await page.close()
     }
+  }
+})
+
+test('keeps the place on the page after a reload', async () => {
+  const page = await browser.newPage({ reducedMotion: 'no-preference', serviceWorkers: 'block' })
+  page.setDefaultTimeout(8000)
+  try {
+    for (const path of ['/', '/creations', '/gallery', '/blog']) {
+      await page.goto(origin + path)
+      await page.locator(path === '/' ? '#gallery .feature' : 'main h1').waitFor()
+      const left = await page.evaluate(() => {
+        window.scrollTo({ top: document.body.scrollHeight * 0.7, behavior: 'instant' })
+        return window.scrollY
+      })
+      assert.ok(left > 1000, path)
+      await page.reload()
+      await page.waitForFunction(y => Math.abs(window.scrollY - y) < 2, left)
+    }
+  } finally {
+    await page.close()
+  }
+})
+
+test('opens links to a homepage section at that section', async () => {
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    const page = await browser.newPage({ reducedMotion, serviceWorkers: 'block' })
+    page.setDefaultTimeout(8000)
+    const arrives = async () => {
+      await page.locator('#gallery .feature').waitFor()
+      // A new page slides the last 8px into place.
+      await page.waitForFunction(() => {
+        const padding = getComputedStyle(document.documentElement).scrollPaddingTop
+        const { top } = document.querySelector('#contact').getBoundingClientRect()
+        return Math.abs(top - Number.parseFloat(padding)) < 10
+      })
+    }
+    try {
+      await page.goto(origin + '/#contact')
+      await arrives()
+      await page.goto(origin + '/blog')
+      await page
+        .locator('a[href="/#contact"]')
+        .first()
+        .evaluate(link => link.click())
+      await arrives()
+    } finally {
+      await page.close()
+    }
+  }
+})
+
+test('opens pages from a tab whose files a new release has replaced', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' })
+  page.setDefaultTimeout(8000)
+  try {
+    let loads = 0
+    page.on('request', request => {
+      if (request.isNavigationRequest()) loads++
+    })
+    await page.route('**/assets/js/PocsView-*.js', route =>
+      loads === 1
+        ? route.fulfill({ status: 404, contentType: 'text/html', body: '' })
+        : route.continue()
+    )
+    await page.goto(origin)
+    await page.locator('.footer a[href="/creations"]').evaluate(link => link.click())
+    await page.locator('#creations-search').waitFor()
+    assert.equal(loads, 2)
+  } finally {
+    await page.close()
   }
 })
 

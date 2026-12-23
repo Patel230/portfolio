@@ -57,17 +57,13 @@ SPA fallback and extensionless HTML routes).
 
 ## GitHub Pages
 
+The site has to be at the root of a domain, because its pictures and pages are linked from `/`. Use
+a repository named `<username>.github.io`, or give the repository a custom domain. A subfolder such
+as `<username>.github.io/portfolio/` doesn't work.
+
 ### Setup
 
-1. **Update `vite.config.js`**
-   ```javascript
-   export default defineConfig({
-     base: '/portfolio/',  // Repository name
-     // ... rest of config
-   })
-   ```
-
-2. **Create deployment script**
+1. **Create deployment script**
    Add to `package.json`:
    ```json
    "scripts": {
@@ -75,12 +71,12 @@ SPA fallback and extensionless HTML routes).
    }
    ```
 
-3. **Install gh-pages**
+2. **Install gh-pages**
    ```bash
    npm install -D gh-pages
    ```
 
-4. **Deploy**
+3. **Deploy**
    ```bash
    npm run deploy
    ```
@@ -177,21 +173,12 @@ The project uses Vite with these build settings:
 
 ### 404 errors on refresh (GitHub Pages)
 
-Add `404.html` that redirects to `index.html`:
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta http-equiv="refresh" content="0; url=./" />
-</head>
-<body></body>
-</html>
-```
+`npm run build` writes a page for each address, and a `404.html` for everything else. Check that
+the whole `dist` folder was uploaded.
 
 ### Assets not loading
 
-Ensure `base` path is correctly set in `vite.config.js` for your deployment platform.
+Check that the site is at the root of a domain. In a subfolder, its pictures and pages are not found.
 
 ## Rollback
 

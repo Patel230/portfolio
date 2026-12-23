@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Each name in the founder strip now says what it does, in even rows at every screen width
 - Git hooks that check staged code and keep AI co-author lines out of commits, with a matching CI check
 - `npm run check` runs every quick check at once
+- Lean Prover on the résumé
+- A "not found" page that answers with a real 404, where anything missing used to show the homepage
 
 ### Changed
 - Phone text is no longer scaled down: body copy is 15–17px and labels are at least 12px
@@ -19,11 +21,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Quick Links and Top Languages sit side by side in the GitHub section, and the stat cards use the site's lilac
 - Phone cards for open source work and the site stack put the name above the description
 - Lint and formatting checks cover the whole repository, and lint warnings fail them
-- Vue and the test tools are on patched versions, and CI fails on high-severity advisories
+- Vue and the test tools are on patched versions with no known advisories, and CI fails on high-severity ones
+- The weekly GitHub stats refresh opens a pull request that merges once CI passes, because `main` no longer takes direct pushes
 
 ### Fixed
 - Following a link from far down a page opens the next page at its top instead of gliding up to it
-- Going back returns to the place you left, even when the page in between was shorter
+- Going back or reloading returns to the place you left
+- Links to a homepage section, such as Contact, land on that section from any page
+- Pages still open from a tab that was already open when a new version was published
+- Cloudflare Web Analytics is allowed to run, after the security policy had been blocking it
 - Project thumbnails no longer cover their text on phones and tablets
 - Seventeen misdrawn icons, including the ones for RiverRaftLabs and Vaultly
 - "Visit RiverRaftLabs" and the project status badges are readable in the dark theme

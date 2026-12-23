@@ -1,19 +1,33 @@
 import { watch } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { getPageMetadata, notFoundMetadata, pageMetadata } from '@/data/pageMetadata.js'
+import { loadGallery } from '@/utils/galleryList.js'
 import { mountedPage } from '@/utils/mountedPage.js'
 import { scrollBehavior as motionScrollBehavior } from '@/utils/motion.js'
 
 // Prevent browser from interfering with Vue Router's scroll management
 if (typeof window !== 'undefined' && 'scrollRestoration' in history) {
   history.scrollRestoration = 'manual'
+
+  // Vue Router saves the position too late for a reload to find it. iPhones don't send
+  // "beforeunload", and Chrome drops anything saved on "pagehide", so use both.
+  for (const event of ['beforeunload', 'pagehide']) {
+    window.addEventListener(event, () => {
+      const scroll = { left: window.scrollX, top: window.scrollY }
+      history.replaceState({ ...history.state, scroll }, '')
+    })
+  }
 }
 
 const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/views/HomeView.vue')
+    component: () => import('@/views/HomeView.vue'),
+    // Opening partway down only lands in the right place if the gallery is already full size
+    beforeEnter: to => {
+      if (to.hash || history.state?.scroll?.top) return loadGallery().catch(() => {})
+    }
   },
   {
     path: '/lab',
@@ -67,23 +81,35 @@ const router = createRouter({
     } else if (samePage && !to.hash && ['Creations', 'Gallery'].includes(String(to.name))) {
       return false
     } else if (to.hash) {
-      return {
+      const section = {
         el: to.hash,
-        top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
-        behavior: motionScrollBehavior()
+        top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
       }
+      return samePage ? { ...section, behavior: motionScrollBehavior() } : openAt(section, to)
     } else {
       return samePage ? { top: 0 } : openAt({ top: 0 }, to)
     }
   }
 })
 
+// A tab opened before a release asks for files that are gone. Load the page as a plain link would,
+// unless the visitor has opened another one since.
+/** @type {import('vue-router').RouteLocationNormalized | undefined} */
+let latest
+router.beforeEach(to => {
+  latest = to
+})
+router.onError((_error, to, from) => {
+  if (to === latest && from.matched.length > 0) window.location.assign(to.fullPath)
+})
+
 // Keep per-route meta tags in sync after client navigation
 router.afterEach((to, _from, failure) => {
   if (failure) return
 
-  const path = to.path.replace(/\/$/, '') || '/'
-  const { title, description, url, image, imageAlt } = getPageMetadata(
+  // The router ignores case, so /Blog opens the Journey page too
+  const path = to.path.toLowerCase().replace(/\/$/, '') || '/'
+  const { title, description, url, image, imageAlt, robots } = getPageMetadata(
     path,
     Object.hasOwn(pageMetadata, path) ? pageMetadata[path] : notFoundMetadata
   )
@@ -94,6 +120,7 @@ router.afterEach((to, _from, failure) => {
   document.title = title
   setMeta('link[rel="canonical"]', 'href', url)
   setMeta('meta[name="description"]', 'content', description)
+  setMeta('meta[name="robots"]', 'content', robots)
   for (const [field, value] of Object.entries({
     title,
     description,
