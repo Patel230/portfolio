@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
 ### Added
 - Lean Prover in the founder strip, About, Experience, Creations and search (it was removed in 0.3.0 as not a personal project)
 - Each name in the founder strip now says what it does, in even rows at every screen width

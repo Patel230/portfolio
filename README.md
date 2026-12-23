@@ -1,51 +1,58 @@
 <div align="center">
 
-# {LP} Lakshman Patel
+# Lakshman Patel
 
-### Full Stack Developer & AI Engineer | Building Intelligent Applications
+### Full Stack AI Engineer — building intelligent applications
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-FF6B6B?style=for-the-badge&logoColor=white)](https://lakshmanp.com/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Patel230)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/lakshman-patel)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lakshmanp230@gmail.com)
 
-[![Version](https://img.shields.io/badge/version-0.4.0-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Patel230/portfolio/ci.yml?branch=main&style=flat-square)](https://github.com/Patel230/portfolio/actions/workflows/ci.yml)
 
-**`#VueJS`** **`#TypeScript`** **`#Python`** **`#AI`** **`#FullStack`** **`#OpenSource`** **`#GraphDone`** **`#WebDeveloper`**
+`Vue.js` · `TypeScript` · `Python` · `Go` · `AI Agents` · `MCP` · `Cloudflare`
 
 </div>
 
 ---
 
-## ✨ About
+## About
 
-Building intelligent full-stack applications using AI. 3+ years experience in **Python, TypeScript, Flask, FastAPI, MySQL, AWS**, and creating production-ready systems.
+Full-stack AI engineer with 3+ years of experience in **Python, TypeScript, Flask, FastAPI, MySQL, and AWS**, building production-ready systems and AI tooling.
 
-- 🔭 Currently **AI/ML Infrastructure & Agent Systems Engineer @ OmniNode**; building at **RiverRaftLabs** — **GraphDone**, **GrayCodeAI** (Reflect, Relay) — in open source; founder of **[Lean Prover](https://lean-prover.org/)**
-- 🤖 Building AI coding agents and LLM infrastructure in **Go** and **TypeScript**
-- 🌱 Exploring **AI Agents**, **LLMs**, **MCP**, and **Cloud Architecture**
-- 💬 Ask me about **Vue.js**, **FastAPI**, **Neo4j**, **AI Integration**
+- **AI/ML Infrastructure & Agent Systems Engineer @ OmniNode**; building at **RiverRaftLabs** — **GraphDone**, **GrayCodeAI** (Reflect, Relay, Trace, Vaultly)
+- Building AI coding agents and LLM infrastructure in **Go** and **TypeScript**
+- Exploring **AI agents**, **LLMs**, **MCP**, and **Cloud architecture**
+- Ask me about **Vue.js**, **FastAPI**, **Neo4j**, and **AI integration**
 
----
-
-## 🚀 Featured Projects
-
-| Project | Tech Stack | Live |
-|---------|-----------|------|
-| **GraphDone** | TypeScript, React, GraphQL, MCP, Cloudflare, D1 | [View](https://graphdone.com/) |
-| **Reflect** | Go, AI Agents, MCP, CLI | [View](https://github.com/GrayCodeAI/reflect) |
-| **Relay** | Go, LLM Gateway, Streaming | [View](https://github.com/GrayCodeAI/relay) |
-| **Lean Prover** | Python, Lean 4, LLM, MCP | [View](https://lean-prover.org/) |
-| **Tracker** | React, Hono, Cloudflare Workers, D1 | [View](https://tracker.lakshmanp.com/) |
-| **Awesome Horizon** | Vue.js, Vercel, Open Source | [View](https://awesome-horizon.vercel.app/) |
-| **Awesome Skills** | TypeScript, Next.js, Vercel | [View](https://awesome-skills-eight.vercel.app/) |
+[Live site](https://lakshmanp.com/) · [Blog](https://lakshmanp.com/blog) · [Engineering Lab](https://lakshmanp.com/lab) · [Gallery](https://lakshmanp.com/gallery)
 
 ---
 
-## 🛠️ Tech Stack
+## Featured Projects
+
+Flagged `featured: true` in [`src/data/projects.js`](src/data/projects.js). The full list of 18 projects lives there.
+
+| Project | What it does | Stack | Live |
+|---------|--------------|-------|------|
+| **Reflect** | Terminal coding agent: switch AI models and manage plugins from one place | Go · AI Agents · MCP · CLI | [GitHub](https://github.com/GrayCodeAI/reflect) |
+| **GraphDone** | Map dependencies so people and AI agents can see which tasks are ready to start | TypeScript · React · GraphQL · Cloudflare · D1 | [graphdone.com](https://graphdone.com/) |
+| **Trace** | Trace a line of code to the agent turn that changed it, then rewind or fork locally | Go · SQLite · CLI · MCP | [usetrace.si](https://usetrace.si/) |
+| **Postly** | Write a post once, schedule it and publish across multiple social platforms | React · Node.js · MongoDB · AI Agents | [postlysocial.net](https://postlysocial.net/) |
+| **Awesome Horizon** | 140,000+ learning resources across science, technology, engineering, art and math | Vue.js · Vercel | [Live](https://awesome-horizon.vercel.app/) |
+| **GATE 2027** | Daily aptitude and engineering math practice with 54 mock exams | Next.js · TypeScript · Analytics | [Live](https://gate2027.gateandtech.in/) |
+
+More: [Vaultly](https://usevaultly.dev/) (Rust · MCP · Cloudflare Workers), [Lean Prover](https://lean-prover.org/) (Python · Lean 4 · LLM · MCP), [Miles](https://getmiles.io/) (React · Hono · Cloudflare Workers · Expo), [Duno](https://getduno.com/) (TypeScript · React · Cloudflare Workers · Durable Objects), [Tracker](https://tracker.lakshmanp.com/) (React · Hono · D1).
+
+---
+
+## Tech Stack
 
 ### Languages & Frameworks
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
@@ -57,6 +64,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 
 ### Databases & Cloud
+
 ![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -65,6 +73,7 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 ### AI & Tools
+
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
@@ -72,109 +81,115 @@ Building intelligent full-stack applications using AI. 3+ years experience in **
 
 ---
 
-## 📊 GitHub Stats
+## Pages
+
+Static SPA (Vue 3 + Vue Router), built by Vite into one `dist/` with a pre-rendered HTML shell per route:
+
+| Route | Page |
+|-------|------|
+| `/` | Home — hero, projects, GitHub stats, experience |
+| `/lab` | Engineering Lab — case studies, terminal, project matcher |
+| `/gallery` | Project gallery with lightbox |
+| `/creations` | Creations / POCs index |
+| `/blog` | Writing |
+| `/pocs` | Redirects to `/creations` |
+| `*` | 404 page with a real 404 status |
+
+---
+
+## GitHub Stats
+
+Committed snapshots in `public/github/`, refreshed weekly by `.github/workflows/refresh-github-stats.yml` (opens a PR that merges once CI passes). No network fetch at build time.
 
 <div align="center">
 
 [![GitHub Stats](public/github/stats.svg)](https://github.com/Patel230)
 
+[![GitHub Streak](public/github/streak.svg)](https://github.com/Patel230)
+
+[![Top Languages](public/github/top-langs.svg)](https://github.com/Patel230)
+
 </div>
 
 ---
 
-## 🎯 Open Source Contributions
+## Quick Start
 
-Contributing to innovative open-source projects in the AI and developer tools space.
-
-### [Kilo](https://github.com/Kilo-Org/kilocode)
-Open-source coding agent available in the terminal and IDEs, with cloud and team workflows.
-
-**Tech Stack:** TypeScript · Kotlin · CSS · JavaScript · Shell · VS Code API
-
-**Contributions:**
-- Bug fixes and issue resolution
-- Feature enhancements
-- Code reviews and testing
-
----
-
-### [Sim Studio](https://github.com/simstudioai/sim)
-Collaborative workspace for building, deploying, and monitoring AI agents and workflows.
-
-**Tech Stack:** TypeScript · MDX · Python · CSS · JavaScript · Shell · Next.js · PostgreSQL · Drizzle ORM
-
-**Contributions:**
-- Bug fixes and troubleshooting
-- Documentation improvements
-- Platform testing and feedback
-
----
-
-## 📚 Documentation
-
-| Document | Description |
-|----------|-------------|
-| [CONTRIBUTING.md](./CONTRIBUTING.md) | How to contribute to this project |
-| [CHANGELOG.md](./CHANGELOG.md) | Version history and changes |
-| [SECURITY.md](./SECURITY.md) | Security policy and vulnerability reporting |
-| [docs/SETUP.md](./docs/SETUP.md) | Development environment setup |
-| [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) | Deploy to Vercel, Netlify, etc. |
-| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Project structure and design decisions |
-| [docs/FAQ.md](./docs/FAQ.md) | Frequently asked questions |
-
----
-
-## 📁 Portfolio Structure
-
-```
-src/
-├── 📂 components/          # Reusable UI components
-│   ├── Icon.vue
-│   └── ui/                 # Utilities
-├── 📂 sections/            # Page sections
-│   ├── HeroSection.vue
-│   ├── GallerySection.vue
-│   ├── AboutSection.vue
-│   ├── ExperienceSection.vue
-│   ├── SkillsSection.vue
-│   ├── ProjectsSection.vue
-│   ├── OpenSourceSection.vue
-│   ├── GitHubSection.vue
-│   ├── PortfolioStackSection.vue
-│   ├── ContactSection.vue
-│   └── FooterSection.vue
-├── 📂 layout/              # Layout components
-│   └── NavBar.vue
-├── 📂 views/               # Page views
-├── 📂 data/                # Static data
-├── 📂 router/              # Vue router
-├── 📂 composables/         # Vue composables
-├── 📂 utils/               # Motion, gallery images, service worker
-└── 📂 scripts/             # GitHub stats snapshots, gallery image generators
-```
-
----
-
-## 🚀 Quick Start
+Requires **Node.js ≥ 22** (see `engines` in `package.json`).
 
 ```bash
-# Clone the repository
 git clone https://github.com/Patel230/portfolio.git
 cd portfolio
 
-# Install dependencies (Node >= 22)
-npm ci
+npm ci          # install dependencies
+npm run dev     # dev server on http://localhost:3686
+```
 
-# Start development server
-npm run dev
+| Command | What it does |
+|---------|--------------|
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run check` | Lint, format check, typecheck, unit tests with coverage gate, hook tests |
+| `npm run test:coverage` | Vitest with the coverage gate (`vitest.config.js`) |
+| `npm run test:browser` | Playwright smoke tests (`tests/portfolio.browser.mjs`) |
+| `npm run lint` / `npm run format` | ESLint / Prettier autofix |
+| `npm run fetch-github-stats` | Refresh the committed GitHub stat snapshots |
+| `npm run gallery:check` | Validate gallery full/medium/thumbnail files |
 
-# Build for production
-npm run build
+CI (`.github/workflows/ci.yml`) runs lint, format, typecheck, tests with coverage, hook tests, gallery validation, build, and browser tests on every push to `main` and every PR.
+
+---
+
+## Project Structure
+
+```
+.
+├── src/
+│   ├── components/        # Reusable UI (ui/, lab/, gallery/, three/)
+│   ├── sections/          # Homepage sections
+│   ├── layout/            # NavBar
+│   ├── views/             # Home, Lab, Gallery, Pocs, Blog, NotFound
+│   ├── router/            # Vue Router
+│   ├── composables/       # useFocusTrap, useLightbox, useScrollReveal, …
+│   ├── utils/             # gallery images, motion, tilt, service worker
+│   ├── data/              # projects, gallery, posts, github stats, …
+│   ├── App.vue            # Root component
+│   ├── main.js            # Entry point
+│   └── style.css          # Global styles
+├── scripts/               # GitHub stats, gallery image generators, résumé build
+├── tests/                 # Hook tests + Playwright browser tests
+├── public/                # Static assets, fonts, gallery images
+├── cloudflare/            # www → apex redirect Worker
+├── .github/workflows/     # CI, weekly stats refresh, Monday publish
+├── vite.config.js         # Build, per-route HTML shells, service-worker precache
+└── index.html             # App shell with per-route metadata placeholders
 ```
 
 ---
 
-## 📬 Get in Touch
+## Deployment
+
+Production (`lakshmanp.com`) is a static site on **Cloudflare Pages**, published by `.github/workflows/publish.yml` every Monday after the stats refresh (manual publish also works). Vercel (`vercel.json`) and Docker (`nginx.conf`) serve the same build.
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full guide, including the `www.lakshmanp.com` redirect Worker.
+
+---
+
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
+| [CHANGELOG.md](CHANGELOG.md) | Version history and changes |
+| [SECURITY.md](SECURITY.md) | Security policy and vulnerability reporting |
+| [docs/SETUP.md](docs/SETUP.md) | Development environment setup |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Cloudflare Pages, Vercel, and Docker deployment |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Project structure and design decisions |
+| [docs/FAQ.md](docs/FAQ.md) | Frequently asked questions |
+
+---
+
+## Get in Touch
 
 <div align="center">
 
@@ -188,8 +203,6 @@ npm run build
 ---
 
 <div align="center">
-
-### Built with 💛 using [Kilocode](https://kilo.ai/) & [Opencode](https://opencode.ai/)
 
 **© 2026 Lakshman Patel. All rights reserved.**
 
