@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npm run check` runs every quick check at once
 - Lean Prover on the résumé
 - A "not found" page that answers with a real 404, where anything missing used to show the homepage
+- `www.lakshmanp.com` goes to `lakshmanp.com`
+- A weekly job that publishes the site after the GitHub stats refresh, off until its Cloudflare secrets are set
 
 ### Changed
 - Phone text is no longer scaled down: body copy is 15–17px and labels are at least 12px
@@ -28,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Following a link from far down a page opens the next page at its top instead of gliding up to it
 - Going back or reloading returns to the place you left
 - Links to a homepage section, such as Contact, land on that section from any page
+- New GitHub stat pictures show as soon as the site is published, instead of up to a day later
 - Pages still open from a tab that was already open when a new version was published
 - Cloudflare Web Analytics is allowed to run, after the security policy had been blocking it
 - Project thumbnails no longer cover their text on phones and tablets
