@@ -14,10 +14,12 @@ export default defineConfig({
       // presentational and covered indirectly via build + manual checks;
       // widen this as component tests grow.
       include: ['src/utils/**/*.js', 'src/composables/**/*.js', 'src/components/Icon.vue'],
-      // Measured 2026-12-23: stmts 51.0 / branch 47.9 / funcs 55.3 / lines 53.7.
-      // Thresholds sit just below measured values as a regression gate —
-      // raise them as useLightbox/useScrollReveal/registerSW gain tests.
-      thresholds: { statements: 48, branches: 45, functions: 52, lines: 50 }
+      // Measured 2026-12-23: stmts 39.85 / branch 37.98 / funcs 50.66 / lines 41.59.
+      // (Removing the unused, fully-tested useTypingEffect and vTilt dropped
+      // the aggregate; thresholds sit just below measured values as a
+      // regression gate — raise them as useLightbox/useScrollReveal/registerSW
+      // gain tests.)
+      thresholds: { statements: 38, branches: 36, functions: 49, lines: 40 }
     }
   },
   resolve: {
