@@ -5,6 +5,8 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main]
+  # For the weekly stats refresh, whose pull request can't start CI on its own
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -50,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Moderate advisories are tracked via Dependabot. Today's are all in test tools.
+      # Moderate advisories are tracked via Dependabot
       - name: Audit dependencies (high and critical)
         run: npm audit --audit-level=high
 

@@ -4,6 +4,11 @@ name: Refresh GitHub stats
 # to be refetched on every build (prebuild); builds are now reproducible
 # and offline from the committed snapshots, and this workflow refreshes
 # them weekly instead.
+#
+# main only takes pull requests that pass CI, so this opens one and GitHub
+# merges it once CI passes. Two repository settings make that possible:
+# "Allow auto-merge", and "Allow GitHub Actions to create and approve pull
+# requests".
 
 on:
   schedule:
@@ -11,7 +16,9 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
+  pull-requests: write
 
 concurrency:
   group: refresh-github-stats
@@ -20,6 +27,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -36,14 +44,26 @@ jobs:
       - name: Refresh stat snapshots
         run: node scripts/fetch-github-stats.mjs
 
-      - name: Commit refreshed snapshots
+      - name: Open a pull request with the refreshed snapshots
+        env:
+          BRANCH: chore/refresh-github-stats
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add public/github src/data/githubYears.json
           if git diff --cached --quiet; then
             echo 'No snapshot changes.'
-          else
-            git commit -m 'chore: refresh GitHub contribution stats'
-            git push
+            exit 0
           fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          # The checks on a pull request opened with this token wait for someone to approve them.
+          # Skip those, and start CI on the branch instead.
+          git commit -m 'chore: refresh GitHub contribution stats' -m '[skip ci]'
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" --title 'Refresh GitHub contribution stats' \
+              --body 'Weekly refresh of the GitHub stat snapshots. It merges by itself once CI passes.'
+          fi
+          gh pr merge "$BRANCH" --auto --merge
+          gh workflow run ci.yml --ref "$BRANCH"
