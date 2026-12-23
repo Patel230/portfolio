@@ -11,7 +11,6 @@ export const projects = [
     title: 'Reflect',
     release: 'v1.1.0',
     thumb: '/images/fresh/reflect-thumb.webp',
-    stars: 7,
     description: 'Switch AI models and manage plugins from one terminal coding agent.',
     tech: ['Go', 'AI Agents', 'MCP', 'CLI'],
     featured: true,
@@ -24,7 +23,6 @@ export const projects = [
     release: 'v0.4.4-alpha',
     thumb: '/images/gallery/graphdone/01-thumb.webp',
     galleryId: 'graphdone',
-    stars: 2,
     description: 'Map dependencies so people and AI agents can see which tasks are ready to start.',
     tech: ['TypeScript', 'React', 'GraphQL', 'MCP', 'Cloudflare', 'D1'],
     featured: true,
@@ -96,7 +94,6 @@ export const projects = [
   {
     title: 'Relay',
     release: 'v1.0.1',
-    stars: 4,
     description:
       'Universal LLM provider runtime — one interface for every model: authentication, routing, streaming, retries, and caching. By GrayCodeAI.',
     tech: ['Go', 'LLM Gateway', 'Streaming', 'Open Source'],
@@ -108,7 +105,6 @@ export const projects = [
     title: 'Trace',
     release: 'v0.0.1',
     thumb: '/images/fresh/trace-thumb.webp',
-    stars: 1,
     description:
       'Trace a line of code to the agent turn that changed it, then rewind or fork locally.',
     tech: ['Go', 'SQLite', 'CLI', 'MCP'],
@@ -175,7 +171,6 @@ export const projects = [
     title: 'Tracker',
     thumb: '/images/gallery/tracker/01-thumb.webp',
     galleryId: 'tracker',
-    stars: 1,
     description:
       'Kanban-style job application tracker for students — pipeline stages, salary tracking, reminders, and analytics.',
     tech: ['React', 'TypeScript', 'Hono', 'Cloudflare Workers', 'D1'],
