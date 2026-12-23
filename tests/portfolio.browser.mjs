@@ -572,13 +572,62 @@ test('opens the next page at its top after following a link far down the homepag
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })
       const start = window.scrollY
       document.querySelector('.footer a[href="/creations"]').click()
-      while (!document.querySelector('#creations-search')) await new Promise(requestAnimationFrame)
+      const limit = performance.now() + 6000
+      while (!document.querySelector('#creations-search')) {
+        if (performance.now() > limit) throw new Error('/creations did not open')
+        await new Promise(resolve => setTimeout(resolve, 10))
+      }
       // The page is still fading in. A smooth scroll would need about a second to arrive.
       await new Promise(resolve => setTimeout(resolve, 100))
       return [start, window.scrollY]
     })
     assert.ok(from > 2000)
     assert.equal(to, 0)
+  } finally {
+    await page.close()
+  }
+})
+
+test('returns to the same place on the homepage after going back', async () => {
+  for (const reducedMotion of ['reduce', 'no-preference']) {
+    const page = await browser.newPage({ reducedMotion, serviceWorkers: 'block' })
+    page.setDefaultTimeout(8000)
+    try {
+      await page.goto(origin)
+      await page.locator('#gallery .feature').waitFor()
+      const left = await page.evaluate(() => {
+        document.querySelector('#github').scrollIntoView({ behavior: 'instant' })
+        return window.scrollY
+      })
+      await page.locator('.footer a[href="/creations"]').evaluate(link => link.click())
+      await page.locator('#creations-search').waitFor()
+      // Being further down than this page is long is what used to lose the place.
+      assert.ok(left > (await page.evaluate(() => document.body.scrollHeight - innerHeight)))
+      await page.goBack()
+      await page.locator('#gallery .feature').waitFor()
+      await page.waitForFunction(y => Math.abs(window.scrollY - y) < 2, left)
+    } finally {
+      await page.close()
+    }
+  }
+})
+
+test('highlights the section being read after a jump down the homepage', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce', serviceWorkers: 'block' })
+  page.setDefaultTimeout(8000)
+  try {
+    await page.goto(origin)
+    await page.locator('#gallery .feature').waitFor()
+    const active = page.locator('.nav-link.active')
+    await active.getByText('Home').waitFor()
+    // The banners sit between the gallery and the open source section.
+    await page.evaluate(() => {
+      const { top, height } = document.querySelector('.promo').getBoundingClientRect()
+      window.scrollTo(0, window.scrollY + top + height / 2 - innerHeight * 0.25)
+    })
+    await active.getByText('Projects').waitFor()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await active.getByText('Home').waitFor()
   } finally {
     await page.close()
   }
@@ -858,7 +907,9 @@ test('routes local prompts to interactive diagrams and runs terminal commands', 
     // Reopen before the browser delivers the previous dialog's queued close event.
     await search.evaluate(async input => {
       const dialog = input.closest('dialog')
-      const closed = new Promise(resolve => dialog.addEventListener('close', resolve, { once: true }))
+      const closed = new Promise(resolve =>
+        dialog.addEventListener('close', resolve, { once: true })
+      )
       dialog.close()
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))
       await closed
