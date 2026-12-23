@@ -54,7 +54,7 @@
             <img
               v-if="!statsError"
               v-show="statsLoaded"
-              src="/github/stats.svg"
+              :src="`/github/stats.svg?v=${updated}`"
               alt="Public repositories, followers, following, and repository stars for Patel230"
               class="stats-img"
               decoding="async"
@@ -83,7 +83,7 @@
             <img
               v-if="!streakError"
               v-show="streakLoaded"
-              src="/github/streak.svg"
+              :src="`/github/streak.svg?v=${updated}`"
               alt="GitHub streak for Patel230"
               class="stats-img"
               decoding="async"
@@ -185,7 +185,7 @@
             <img
               v-if="!langsError"
               v-show="langsLoaded"
-              src="/github/top-langs.svg"
+              :src="`/github/top-langs.svg?v=${updated}`"
               alt="Primary languages across original public repositories for Patel230"
               class="stats-img"
               decoding="async"
@@ -218,8 +218,12 @@ import {
   Building2 as LucideBuilding2
 } from 'lucide-vue-next'
 import { githubOrgs, githubLinks } from '@/data/github.js'
+import years from '@/data/githubYears.json'
 
 import { projects } from '@/data/projects.js'
+
+// Cloudflare and browsers keep each picture for a day. A new date makes them fetch the new one.
+const updated = years[0].through
 
 const notes = new Map([
   ['Reflect', 'Configure plugin profiles and manage running services from the terminal.'],
