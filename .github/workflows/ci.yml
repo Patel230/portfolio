@@ -18,7 +18,7 @@ concurrency:
 jobs:
   no-ai-credits:
     # Backs up the commit-msg hook, which can be skipped or missing on another machine.
-    if: github.event_name == 'pull_request'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -31,8 +31,8 @@ jobs:
 
       - name: Check commits for AI co-authors
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: sh scripts/ai-credits.sh check "$BASE..$HEAD"
 
   lint-and-test:
@@ -82,3 +82,27 @@ jobs:
 
       - name: Run browser smoke tests
         run: npm run test:browser
+
+  report:
+    # A pull request doesn't count the checks of a run started by hand or by another workflow, but
+    # it does count commit statuses. The weekly stats pull request waits for these two.
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    needs: [no-ai-credits, lint-and-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+
+    steps:
+      - name: Post the results on the commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for job in $(jq -r 'keys[]' <<< "$RESULTS"); do
+            result=$(jq -r --arg job "$job" '.[$job].result' <<< "$RESULTS")
+            if [ "$result" = success ]; then state=success; else state=failure; fi
+            gh api --silent "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f context="$job" \
+              -f state="$state" -f description="Result: $result" -f target_url="$RUN_URL"
+          done
