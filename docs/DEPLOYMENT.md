@@ -177,17 +177,8 @@ The project uses Vite with these build settings:
 
 ### 404 errors on refresh (GitHub Pages)
 
-Add `404.html` that redirects to `index.html`:
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <meta http-equiv="refresh" content="0; url=./" />
-</head>
-<body></body>
-</html>
-```
+`npm run build` writes a page for each address, and a `404.html` for everything else. Check that
+the whole `dist` folder was uploaded.
 
 ### Assets not loading
 

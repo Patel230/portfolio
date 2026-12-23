@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { getPageMetadata, pageMetadata } from './src/data/pageMetadata.js'
+import { getPageMetadata, notFoundMetadata, pageMetadata } from './src/data/pageMetadata.js'
 
 const now = new Date()
 const { version: appVersion } = JSON.parse(
@@ -13,8 +13,8 @@ const { version: appVersion } = JSON.parse(
 const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 const escapeHtml = value => value.replace(/[&<>"']/g, char => htmlEntities[char])
 
-function renderMetadata(html, path) {
-  const { title, description, url, image, imageAlt } = getPageMetadata(path, pageMetadata[path])
+function renderMetadata(html, path, page = pageMetadata[path]) {
+  const { title, description, url, image, imageAlt } = getPageMetadata(path, page)
   const values = {
     TITLE: title,
     DESCRIPTION: description,
@@ -54,6 +54,12 @@ function publishStaticPages() {
           writeFileSync(resolve(directory, file), html)
           hash.update(html)
         }
+        // Without this file, Cloudflare answers for anything missing with the homepage and a 200,
+        // and may keep that answer for a day.
+        writeFileSync(
+          resolve(directory, '404.html'),
+          renderMetadata(shell, '/404', notFoundMetadata)
+        )
 
         for (const [file, entry] of Object.entries(bundle).sort(([a], [b]) => a.localeCompare(b))) {
           if (entry.type === 'chunk') {

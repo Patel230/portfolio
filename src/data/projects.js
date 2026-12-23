@@ -129,7 +129,7 @@ export const projects = [
   },
   {
     title: 'Lean Prover',
-    thumb: '/images/fresh/lean-prover-thumb.webp',
+    thumb: '/images/fresh/lean-prover-site-thumb.webp',
     description:
       'Theorem-proving agent for Lean 4 — give it a theorem and it drafts, compiles and repairs a proof until it type-checks. Terminal app and MCP server.',
     tech: ['Python', 'Lean 4', 'LLM', 'MCP'],
