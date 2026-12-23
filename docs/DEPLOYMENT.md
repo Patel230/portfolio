@@ -135,27 +135,35 @@ as `<username>.github.io/portfolio/` doesn't work.
 
 ## Docker Deployment
 
-### Build Docker Image
+The image is published to GitHub Container Registry as
+`ghcr.io/patel230/portfolio`, tagged with the release version (for example
+`ghcr.io/patel230/portfolio:v0.5.0`) and the commit SHA. `.github/workflows/docker.yml`
+builds and pushes it whenever a `v*` tag is pushed, or when started by hand
+from the Actions tab. The `main` branch is not built on every push, so only
+versioned releases appear in Packages.
+
+### Pull and Run
+
+```bash
+docker run --rm -p 4173:80 ghcr.io/patel230/portfolio:v0.5.0
+# then open http://localhost:4173
+```
+
+### Build Locally
 
 ```bash
 docker build -t portfolio .
-```
-
-### Run Container
-
-```bash
-docker run -p 80:80 portfolio
+docker run --rm -p 4173:80 portfolio
 ```
 
 ### Docker Compose
 
 ```yaml
-version: '3'
 services:
   portfolio:
     build: .
     ports:
-      - "80:80"
+      - "4173:80"
     restart: unless-stopped
 ```
 

@@ -1,8 +1,6 @@
-version: '3.8'
-
 services:
   portfolio:
     build: .
     ports:
-      - '80:4173'
+      - '80:80'
     restart: unless-stopped
