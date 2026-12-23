@@ -48,3 +48,6 @@ coverage
 # ESLint
 .eslintcache
 .vercel
+
+# Cloudflare CLI local state
+.wrangler/
