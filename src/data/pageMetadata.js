@@ -38,12 +38,13 @@ export const notFoundMetadata = {
   title: '404 - Page Not Found | Lakshman Patel',
   description: 'The page you are looking for does not exist.',
   ogImage: DEFAULT_SHARE_IMAGE,
-  imageAlt: pageMetadata['/'].imageAlt
+  imageAlt: pageMetadata['/'].imageAlt,
+  robots: 'noindex'
 }
 
 /**
  * @param {string} path
- * @param {{title: string, description: string, ogImage: string, imageAlt?: string}} page
+ * @param {{title: string, description: string, ogImage: string, imageAlt?: string, robots?: string}} page
  */
 export function getPageMetadata(path, page) {
   return {
@@ -51,6 +52,7 @@ export function getPageMetadata(path, page) {
     description: page.description,
     url: SITE_ORIGIN + path,
     image: new URL(page.ogImage, SITE_ORIGIN).href,
-    imageAlt: page.imageAlt ?? page.title
+    imageAlt: page.imageAlt ?? page.title,
+    robots: page.robots ?? 'index, follow'
   }
 }

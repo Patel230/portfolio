@@ -92,17 +92,24 @@ const router = createRouter({
   }
 })
 
-// A tab opened before a release asks for files that are gone. Load the page as a plain link would.
+// A tab opened before a release asks for files that are gone. Load the page as a plain link would,
+// unless the visitor has opened another one since.
+/** @type {import('vue-router').RouteLocationNormalized | undefined} */
+let latest
+router.beforeEach(to => {
+  latest = to
+})
 router.onError((_error, to, from) => {
-  if (from.matched.length > 0) window.location.assign(to.fullPath)
+  if (to === latest && from.matched.length > 0) window.location.assign(to.fullPath)
 })
 
 // Keep per-route meta tags in sync after client navigation
 router.afterEach((to, _from, failure) => {
   if (failure) return
 
-  const path = to.path.replace(/\/$/, '') || '/'
-  const { title, description, url, image, imageAlt } = getPageMetadata(
+  // The router ignores case, so /Blog opens the Journey page too
+  const path = to.path.toLowerCase().replace(/\/$/, '') || '/'
+  const { title, description, url, image, imageAlt, robots } = getPageMetadata(
     path,
     Object.hasOwn(pageMetadata, path) ? pageMetadata[path] : notFoundMetadata
   )
@@ -113,6 +120,7 @@ router.afterEach((to, _from, failure) => {
   document.title = title
   setMeta('link[rel="canonical"]', 'href', url)
   setMeta('meta[name="description"]', 'content', description)
+  setMeta('meta[name="robots"]', 'content', robots)
   for (const [field, value] of Object.entries({
     title,
     description,

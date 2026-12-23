@@ -14,15 +14,16 @@ const htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'
 const escapeHtml = value => value.replace(/[&<>"']/g, char => htmlEntities[char])
 
 function renderMetadata(html, path, page = pageMetadata[path]) {
-  const { title, description, url, image, imageAlt } = getPageMetadata(path, page)
+  const { title, description, url, image, imageAlt, robots } = getPageMetadata(path, page)
   const values = {
     TITLE: title,
     DESCRIPTION: description,
     URL: url,
     IMAGE: image,
-    IMAGE_ALT: imageAlt
+    IMAGE_ALT: imageAlt,
+    ROBOTS: robots
   }
-  return html.replace(/__PAGE_(TITLE|DESCRIPTION|URL|IMAGE|IMAGE_ALT)__/g, (_, field) =>
+  return html.replace(/__PAGE_(TITLE|DESCRIPTION|URL|IMAGE|IMAGE_ALT|ROBOTS)__/g, (_, field) =>
     escapeHtml(values[field])
   )
 }

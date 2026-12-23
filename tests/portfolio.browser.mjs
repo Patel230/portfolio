@@ -43,6 +43,7 @@ test('serves route-specific metadata in HTML before JavaScript runs', async () =
     assert.ok(html.includes(`<title>${title.replaceAll('&', '&amp;')}</title>`), path)
     assert.ok(html.includes(`rel="canonical" href="${url}"`), path)
     assert.ok(html.includes(`property="og:image" content="${image}"`), path)
+    assert.ok(html.includes('name="robots" content="index, follow"'), path)
     assert.ok(!html.includes('__PAGE_'), path)
   }
 })
@@ -50,6 +51,7 @@ test('serves route-specific metadata in HTML before JavaScript runs', async () =
 test('publishes a not-found page for everything else', async () => {
   const html = await readFile(join(output, '404.html'), 'utf8')
   assert.ok(html.includes('<title>404 - Page Not Found | Lakshman Patel</title>'))
+  assert.ok(html.includes('name="robots" content="noindex"'))
   assert.ok(!html.includes('__PAGE_'))
 })
 
