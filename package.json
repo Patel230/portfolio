@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
-    "@vitejs/plugin-vue": "^6.0.7",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/ui": "^4.1.12",
     "@vue/test-utils": "^2.6.0",
